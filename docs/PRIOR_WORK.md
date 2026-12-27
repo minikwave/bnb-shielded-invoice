@@ -25,6 +25,8 @@
   - Hinkal pre-approval gate, Flap testnet stub, Four.meme simulation (`src/*.mjs`)
   - 52 unit tests, dry-run reports, docs.
 
+On 27 December the project added an interactive six-row allocation audit, a hypothetical cap comparison and a [synthetic OpenFour launch binding](FOURMEME_SIM.md). The input field names follow the public [OpenFour integration guide](https://github.com/four-meme-community/openfour-docs/blob/main/docs/integration-guide.md). The local rule checks and examples are project work. No third-party launch contract is bundled.
+
 ## Independence from the other BNB Privacy Hackathon products
 
 | Product | Track | Own repo / demo / narrative | Shared code with this scaffold |

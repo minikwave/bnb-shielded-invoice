@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {payInvoiceWithShieldedZec} from '../src/zcash-adapter.mjs';
-import {allocateProRataWithCap} from '../src/fourmeme-sim.mjs';
+import {allocateProRataWithCap, runSealedBidSimulation} from '../src/fourmeme-sim.mjs';
+import {fixtureRoundId} from '../adapters/openfour-round.mjs';
 import {computeReceiptHash,validatePublicReceipt} from '../src/receipt.mjs';
 import {buildAnchorCalldata,decodeAnchorCalldata} from '../src/bnb-anchor.mjs';
 import {HINKAL} from '../src/config.mjs';
@@ -56,4 +57,34 @@ test('receipt core, calldata, simulation input and generated public digest agree
   assert.deepEqual(decodeAnchorCalldata(encoded),args);
   assert.equal(keccak256(encoded),receipt.bnbAnchor.calldataHash);
   assert.equal((encoded.length-2)/2,68);
+});
+
+test('OpenFour model rejects incompatible synthetic creation, runtime and policy fields', () => {
+  const sample = readData('adapters/openfour.fixture.json');
+  for (const change of [
+    x => x.mode = 'live', x => x.chainId = 56, x => x.created.address = x.created.args.token,
+    x => x.read.result.paused = true, x => x.read.result.exists = false,
+    x => x.read.token = x.core, x => x.read.result.presetId = '8',
+    x => x.read.result.vault = x.core, x => x.read.result.createBlock = '102',
+    x => x.read.result.saleAmount = '7', x => x.rules.revealUntil = '150',
+    x => x.rules.supplyWei = '2500000000000000001', x => x.rules.capWei = '0',
+  ]) {
+    const copy = structuredClone(sample);
+    change(copy);
+    assert.throws(() => fixtureRoundId(copy));
+  }
+});
+
+test('A synthetic OpenFour round binds the launch and cap to the bid commitment', () => {
+  const sample = readData('adapters/openfour.fixture.json');
+  const roundId = fixtureRoundId(sample);
+  assert.match(roundId, /^0x[a-f0-9]{64}$/);
+  const participants = [{bidder:sample.created.args.token, bidAmountWei:123n, salt:'0x'+'44'.repeat(32)}];
+  const run = id => runSealedBidSimulation({roundId:id, participants}).participants[0];
+  assert.equal(run(roundId).revealed, true);
+  const different = structuredClone(sample);
+  different.rules.capWei = '400000000000000000';
+  assert.notEqual(run(roundId).commitment, run(fixtureRoundId(different)).commitment);
+  sample.read.token = sample.created.args.token = '0x'+'55'.repeat(20);
+  assert.notEqual(run(roundId).commitment, run(fixtureRoundId(sample)).commitment);
 });

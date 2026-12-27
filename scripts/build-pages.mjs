@@ -15,3 +15,11 @@ function forWeb(file) {
 emit('.nojekyll', '');
 emit('index.html', forWeb('index.html'));
 for (const asset of ['snapshot.js', 'demo.js', 'style.css']) emit(asset, forWeb(asset));
+
+/* The reviewed film and chapter data travel with the source. */
+if (existsSync('video/demo.mp4')) {
+  for (const name of ['index.html', 'player.js', 'style.css', 'poster.png', 'demo.mp4', 'captions.en.srt']) {
+    const path = 'video/' + name;
+    emit(path, readFileSync(path));
+  }
+}

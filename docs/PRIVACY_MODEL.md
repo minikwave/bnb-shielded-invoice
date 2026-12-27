@@ -1,5 +1,13 @@
 # What the demonstration discloses
 
+### Four.meme launch review
+
+The browser hides amounts at the start solely to illustrate a workflow. Anyone can inspect all six synthetic bids in the bundled data. Node recorded the commitment checks. The browser recalculates shares and verifies supply and cap limits.
+
+In a proposed launch, the bidder would keep the bid and fresh salt private until the reveal window. A public commitment can still expose a wallet address and timing. Revealing makes the amount public. Reusing a wallet can link multiple launches, and multiple wallets can defeat a per-wallet cap. The [OpenFour fixture](FOURMEME_SIM.md) tests a proposed launch binding only.
+
+### Separate invoice and network examples
+
 | Observer | Visible | Limit |
 | --- | --- | --- |
 | Merchant, payer, anyone with the full invoice link | Amount, recipient, description and terms | The URL fragment stays out of a normal HTTP request. It is encoded, readable by page scripts and shareable by copying the link |
@@ -7,7 +15,6 @@
 | Chosen reviewer | Invoice ID, amount, recipient and salt if disclosed | The reviewer can share these again. This dry run checks the envelope in memory and discards it |
 | Chain observer after a future broadcast | Two hashes, anchorer address, block metadata and time | The public sender may identify a participant. First publication is permissionless |
 | Testnet RPC today | Network metadata, public contract code, two synthetic hashes and Portal queries | The RPC can associate requests with one source |
-| Launch simulation viewer | Public commitments, then synthetic reveals and allocations | The recording includes the answers. Hiding fields in the browser illustrates stages only |
 
 ### Receipt interpretation
 

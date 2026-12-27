@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { runSealedBidSimulation, allocateProRataWithCap } from '../src/fourmeme-sim.mjs';
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const html = read('index.html');
@@ -82,4 +83,47 @@ test('Classic preview matches the offline Helper3 fixture', () => {
   assert.ok(el.preview.textContent.includes('V' + asset.version));
   assert.ok(el.preview.textContent.includes(asset.quoteAsset));
   assert.ok(el.preview.textContent.includes(asset.liquidityAdded ? 'Migrated' : 'Bonding curve'));
+});
+
+test('All six browser rows, supply and leftovers match the Node simulation in four cases', () => {
+  const el = openDemo();
+  assert.ok(read('snapshot.js').includes(allocateProRataWithCap.toString()));
+  assert.ok(el.audit.hidden);
+  el.reveal.onclick();
+  assert.equal(el.audit.hidden, false);
+  for (const cap of [800000000000000000n, 400000000000000000n]) {
+    if (cap === 400000000000000000n) el.lowerCap.onclick();
+    for (const tamperIndex of [null, 1]) {
+      (tamperIndex === null ? el.baseCase : el.alteredCase).onclick();
+      const expected = runSealedBidSimulation({
+        roundId: simulation.roundId, seed: 42, tamperIndex, capPerBidderWei: cap,
+      });
+      expected.participants.forEach((row, i) => {
+        assert.equal(el['share' + (i + 1)].textContent, row.allocationWei);
+        const amount = BigInt(simulation.participants[i].revealedAmountWei);
+        assert.equal(el['bid' + (i + 1)].textContent, String(amount + (tamperIndex === i ? 1n : 0n)));
+      });
+      assert.equal(el.unallocated.textContent, expected.unallocatedWei);
+      assert.equal(el.assigned.textContent, expected.totalAllocatedWei);
+      assert.equal(el.allocation.textContent, expected.participants[1].allocationWei);
+    }
+  }
+});
+
+test('Demo resets the hypothetical cap and restores the recorded round', () => {
+  const el = openDemo();
+  el.reveal.onclick();
+  el.tamper.onclick();
+  assert.equal(el.result2.textContent, 'Rejected');
+  assert.equal(el.result4.textContent, 'Capped');
+  assert.equal(el.share4.textContent, simulation.capPerBidderWei);
+  assert.equal(el.unallocated.textContent, '132397120585362219');
+  el.lowerCap.onclick();
+  assert.equal(el.unallocated.textContent, '875991580964370403');
+  el.reset.onclick();
+  assert.ok(el.audit.hidden);
+  assert.equal(el.cap.textContent, '0.8 units');
+  el.reveal.onclick();
+  assert.equal(el.unallocated.textContent, '0');
+  assert.equal(el.share2.textContent, bid.allocationWei);
 });

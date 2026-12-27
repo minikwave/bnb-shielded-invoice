@@ -1,26 +1,41 @@
-# Shielded Invoice Settlement
+# Shielded Invoice Settlement · Four.meme sealed bids
 
-**[Launch interactive demo ↗](https://minikwave.github.io/bnb-shielded-invoice/)** · [Source for this demo](demo/)
+**[Audit a synthetic launch](https://minikwave.github.io/bnb-shielded-invoice/)** · [Two-minute video](https://minikwave.github.io/bnb-shielded-invoice/video/) · [OpenFour design and test vectors](docs/FOURMEME_SIM.md) · [Source](demo/)
 
-A community treasury wants reviewers to check an invoice without publishing the amount or the recipient. This prototype prepares a receipt from a simulated shielded ZEC payment and tests its two public hashes on BSC testnet. A second example applies commitments to a Four.meme launch simulation, where changing one wei invalidates a bid.
+**Can a bidder change an offer after seeing the competition?** In this Four.meme launch simulation, six bidders commit to their amounts before anyone reveals. A reviewer can change bid 2 by one wei and see exactly who receives each share of a 2.5-unit pool.
 
-Reveal a synthetic bid, change it by one wei and inspect the rejection. Switch to Public anchor to see the two hashes and the pending status. The demo cannot broadcast transactions.
+**Simulation only.** Node verifies synthetic commitments. The browser replays those results and computes all six allocations using the same integer algorithm. The full example is public, including the amounts. No tokens were launched or purchased. No wallet, funds or OpenFour connection are needed.
 
 [Open the offline demo](demo/index.html) · [Two-minute script](docs/DEMO.md) · [Privacy model](docs/PRIVACY_MODEL.md) · [Testnet evidence](docs/TESTNET.md)
 
-**Status on 27 December 2026.** The original Solidity contract compiled and ran in temporary state on two BSC testnet endpoints. There is no deployed anchor address, transaction hash or payment. ZEC and Hinkal remain locked. The web page replays public results and never connects to a wallet.
+## Try it in a minute
 
-## Try the two examples
+1. Choose **Reveal bid**. Bid 2 receives `216039123392180420` wei of the synthetic pool. Scroll to **Audit the allocation** for all six rows.
+2. Choose **+1 wei · 5 valid**. The changed reveal fails. Bid 2 receives zero and bid 4 hits its 0.8-unit cap.
+3. Select **Try 0.4 cap** and switch between the two sets of reveals. Watch the unused balance change. Each recalculation checks the supply, per-bidder cap and amount requested.
 
-1. Open the downloaded `demo/index.html`. Select **Reveal bid** to see an accepted synthetic bid. Select **Tamper +1 wei** to see the failed reveal and the resulting zero allocation. The asset panel uses a simulated Four.meme Classic response.
-2. Select **Reset round** and **Public anchor**. Follow the two hashes in the [simulated receipt](report/dryrun.receipt.json) to the [BSC execution result](evidence/anchor-simulation.json). Both files refer to the same saved invoice. The sealed-bid example is separate from the receipt.
+| Recorded reveal | Cap (units) | Bid 2 share (wei) | Assigned (wei) | Unallocated (wei) |
+|---|---:|---:|---:|---:|
+| All six valid | 0.8 | 216039123392180420 | 2500000000000000000 | 0 |
+| One wei added to bid 2 | 0.8 | 0 | 2367602879414637781 | 132397120585362219 |
+| Same rejected reveal, hypothetical cap | 0.4 | 0 | 1624008419035629597 | 875991580964370403 |
+
+Each unit has 18 decimals. Once the valid requests fit within supply, each wallet receives at most the smaller of its request and the cap. This explains the remaining balance after rejection. [Compare the allocation code](src/fourmeme-sim.mjs) with [the browser tests](demo/demo.test.mjs).
+
+### Four.meme integration boundary
+
+The Classic [Helper3 adapter](adapters/four.mjs) displays a synthetic asset label. A separate [OpenFour model](adapters/openfour-round.mjs) compares synthetic creation and runtime fields before binding the launch, allocation rules and deadlines to a round. Its local tests use a [fixture](adapters/openfour.fixture.json). The displayed round retains its original ID for reproducibility. No live token or module has been verified.
+
+### Separate invoice use case
+
+A community treasury can also review an invoice without including its private terms in a proposed public record. Select **Public anchor** to compare the two hashes from the [mock ZEC receipt](report/dryrun.receipt.json) with the [BSC testnet simulation](evidence/anchor-simulation.json). The anchor has no persistent address or transaction hash. ZEC and Hinkal stay locked.
 
 ## What ran
 
 | Component | Result | What it establishes |
 | --- | --- | --- |
 | Original MVP | [52/52](evidence/original-52.txt) tests, [8/8](report/dryrun.summary.json) dry steps | Real NoirWallet adapter package with a mock provider. The synthetic txid and the mock chain label represent no network transaction |
-| Release regressions | [73/73 Node](evidence/release.tap), [7/7 Foundry](evidence/forge.txt) | 52 original + 10 adapter + 5 UI + 6 integration checks. Solidity adds seven tests including one with 256 fuzz cases |
+| Release regressions | [77/77 Node](evidence/allocation.tap), [7/7 Foundry](evidence/forge.txt) | 52 original + 10 adapter + 7 UI + 8 integration checks. Solidity adds seven tests including one with 256 fuzz cases |
 | [ShieldedInvoiceAnchor.sol](contracts/ShieldedInvoiceAnchor.sol) | [BSC block 150882073](https://testnet.bscscan.com/block/150882073), matching 433-byte runtime on two RPCs | Temporary creation, timestamp readback and duplicate/zero rejection with a synthetic receipt. No persisted state |
 | [Flap Portal](adapters/flap.testnet.json) | Three BSC testnet RPCs agreed at [block 150879574](https://testnet.bscscan.com/block/150879574) on v1.3.0 and a 2,787-byte proxy | Existing [Pool Launch Portal](https://testnet.bscscan.com/address/0x000042108465206185A077Edc3F3fd2b49060000#code) read only. No launch |
 | [Four.meme](report/fourmeme-sim.json) | Six synthetic bids, 2.5 units allocated with a 0.8 cap. One altered reveal rejected | Local commit and reveal, no OpenFour transaction. The [Helper3 adapter](adapters/ADAPTERS.md) decodes a fixture for display |
@@ -51,6 +66,13 @@ To generate a fresh local sample, run `npm run refresh` **in a copy**. It runs t
 
 ```mermaid
 flowchart LR
+  Q["Six synthetic bids"] --> C1["Commit and verify in Node"]
+  C1 --> Z["Original and altered reveal outcomes"]
+  Z --> U["Browser recalculates all six allocations"]
+  K["0.8 or hypothetical 0.4 cap"] --> U
+  U --> T1["Check assigned plus unused equals supply"]
+  F["Four.meme Helper3 fixture"] --> P["Display-only token preview"]
+  M1["Synthetic OpenFour event and token config"] --> M2["Separate launch binding test"]
   I["Synthetic invoice"] --> C["Canonical terms and criteriaHash"]
   C --> N["NoirWallet adapter with in-memory provider"]
   N --> R["Simulated receipt and receiptHash"]
@@ -61,15 +83,13 @@ flowchart LR
   R --> V
   A --> B["Testnet eth_call, temporary state"]
   B --> T["Timestamp and error checks"]
-  F["Four.meme Helper3 fixture"] --> P["Read-only asset preview"]
-  Q["Six synthetic bids"] --> Z["Reveal and capped allocation"]
-  P --> U["Offline replay"]
-  Z --> U
-  A --> U
+  A --> U1["Separate anchor preview"]
   L["Flap Portal on BSC 97"] --> M["Separate code and version check"]
 ```
 
 ## Public and private information
+
+In the proposed launch, a fresh secret salt would keep a bidder’s amount hidden until reveal. Public commitments and timing could still identify participants. After reveal, the accepted amounts and allocations are public. The deterministic fixtures provide no secrecy. A production system would also need a policy for missing reveals and for bidders splitting across wallets.
 
 The public receipt contains an invoice ID, commitments, a synthetic txid and timestamps. Its separate salted disclosure can be verified in memory. The receipt omits amount, recipient, payer, memo and salt. The example report includes **synthetic** transaction fields for inspection. Never publish a real report or invoice fragment.
 
@@ -77,7 +97,7 @@ The contract records the first timestamp per receipt hash. Its event exposes the
 
 ## Release scope
 
-The [HackQuest brief](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) describes a possible Four.meme simulation entry subject to final rules. [The proposed OpenFour integration](docs/FOURMEME_SIM.md) is a design. A Flap code read alone does not demonstrate a launch. A verifiable ZEC flow and the Hinkal mainnet flow remain outside this recording.
+The [HackQuest brief](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) allows for clearly labelled simulations subject to final rules. The next milestone is to test the [proposed OpenFour binding](docs/FOURMEME_SIM.md) against a verified deployment in an isolated environment. An actual launch, ZEC payment and Hinkal mainnet flow remain outside this demo.
 
 [Original work and dependencies](docs/PRIOR_WORK.md) · [MIT license](LICENSE) · [Manual approval checklist](docs/HINKAL_APPROVAL_CHECKLIST.md) · [Flap design](docs/FLAP_PRIVATE_PARTICIPATION.md)
 

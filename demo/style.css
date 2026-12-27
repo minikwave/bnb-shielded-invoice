@@ -104,6 +104,44 @@ footer { padding: 15px 3px; font-weight: 500; }
 .record > code { color: #9bf7d3; font-size: clamp(14px, 1.8vw, 20px); max-width: none; margin-top: 2px; }
 .note p { margin-top: 6px; color: var(--muted); }
 .subtle { padding-top: 15px; border-top: 1px solid var(--line); font-size: 13px; }
+.audit { grid-column: 1 / -1; gap: 13px; padding: 20px 25px; }
+.audit-title, .audit-actions, .limits, .totals { flex-wrap: wrap; }
+.check { color: #066044; background: #def8ec; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
+.audit-actions > div { display: flex; gap: 6px; }
+.audit-actions [aria-pressed="true"] { background: #1948d3; color: white; border-color: #1948d3; }
+.audit-actions [aria-pressed="true"]:hover { background: #0b39ba; color: white; }
+.limits, .totals { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); }
+#limit { color: #214bb3; font-weight: 600; }
+.audit table { border-collapse: collapse; width: 100%; font-size: 14px; text-align: left; }
+.audit th, .audit td { padding: 5px 12px; border-bottom: 1px solid #e2e9ef; }
+.audit th { font-weight: 600; }
+.audit th:nth-child(2), .audit th:last-child, .audit td:nth-child(2), .audit td:last-child { text-align: right; }
+.audit th:nth-child(3), .audit td:nth-child(3) { text-align: center; }
+.audit td:nth-child(2), .audit td:last-child { font: 15px Consolas, monospace; }
+.audit thead { color: var(--muted); background: var(--paper); }
+.audit tbody tr:nth-child(2) { background: #ecf4ff; color: #1342bf; }
+.audit tbody tr.invalid { background: #fff0e6; color: #9f331b; }
+.audit tr.capped td:nth-child(3) { color: #085f46; font-weight: bold; }
+.totals { background: #122740; border-radius: 10px; padding: 11px 17px; color: #c5d3f3; }
+.totals code { display: block; font-size: 16px; color: #fff; }
+#unallocated { color: #9bf7d3; }
+#auditNote { color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) {
+  .audit-actions button { padding: 6px 9px; font-size: 13px; }
+  .audit-actions div, .audit-actions { flex-wrap: wrap; }
+  .audit table, .audit tbody { display: block; }
+  .audit thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .audit tbody tr { display: grid; grid-template-columns: auto 1fr; padding: 8px; border-bottom: 1px solid var(--line); }
+  .audit tbody th, .audit tbody td { padding: 1px 0; border: none; }
+  .audit tbody th::before { content: "Bid "; }
+  .audit tbody td:nth-child(3) { grid-row: 1; grid-column: 2; text-align: right; }
+  .audit tbody td:nth-child(2), .audit tbody td:last-child { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 13px; }
+  .audit tbody td:nth-child(2)::before { content: "Amount"; }
+  .audit tbody td:last-child::before { content: "Share"; }
+  .totals div { display: flex; width:100%; gap: 6px; flex-wrap: wrap; justify-content: space-between; }
+  .totals code { font-size: 13px; }
+  .tags a { font-size: 12px; }
+}
 @media (max-height: 820px) and (min-width: 761px) {
   header .wrap { min-height: 55px; }
   .heading { margin: 17px 0; }
