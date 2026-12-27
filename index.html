@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
-  <title>Shielded Invoice · Offline demo</title>
+  <title>Shielded Invoice · Four.meme sealed bids</title>
   <script defer src="snapshot.js"></script>
   <script defer src="demo.js"></script>
 </head>
@@ -22,16 +22,16 @@
   <header>
     <div class="wrap row">
       <div class="brand"><span class="mark"><svg><use href="#shield"/></svg></span>Shielded Invoice</div>
-      <div class="tags"><span class="network">BSC testnet <span>97</span></span><span class="offline">Offline demo</span></div>
+      <div class="tags"><a href="https://minikwave.github.io/bnb-shielded-invoice/video/">Watch 2-minute demo ↗</a></div>
     </div>
   </header>
   <main class="wrap">
     <div class="heading row">
       <div>
-        <p class="eyebrow" id="context">Four.meme / OpenFour · Simulation only</p>
-        <h1 id="title">Sealed-bid replay</h1>
+        <p class="eyebrow" id="context">Simulation only · Synthetic bids</p>
+        <h1 id="title">Four.meme sealed bids</h1>
       </div>
-      <nav aria-label="Choose a recorded demo">
+      <nav aria-label="Choose a demonstration">
         <button id="privateButton" aria-pressed="true"><svg><use href="#lock"/></svg>Sealed bids</button>
         <button id="publicButton" aria-pressed="false"><svg><use href="#eye"/></svg>Public anchor</button>
       </nav>
@@ -55,7 +55,7 @@
         </div>
         <div class="actions">
           <button id="reveal"><svg><use href="#eye"/></svg>Reveal bid</button>
-          <span>Recorded simulation · No token</span>
+          <span>Recorded reveals · No token sale</span>
         </div>
       </article>
       <article class="card reviewer">
@@ -77,10 +77,42 @@
           <button id="reset"><svg><use href="#refresh"/></svg>Reset round</button>
         </div>
       </article>
+      <article class="card audit" id="audit" hidden>
+        <div class="row audit-title">
+          <h2><span class="step">03</span> Audit the allocation</h2>
+          <span class="check" id="conservation" role="status"></span>
+        </div>
+        <div class="row audit-actions">
+          <div role="group" aria-label="Use a recorded reveal">
+            <button id="baseCase" aria-pressed="true">Original · 6 valid</button>
+            <button id="alteredCase" aria-pressed="false">+1 wei · 5 valid</button>
+          </div>
+          <button id="lowerCap" aria-pressed="false">Try 0.4 cap</button>
+        </div>
+        <div class="limits"><span id="limit"></span><span>Exact values in wei · 10¹⁸ wei per unit</span></div>
+        <table aria-label="All six synthetic reveals and recalculated allocations in wei">
+          <thead><tr><th scope="col">Bid</th><th scope="col">Revealed amount</th><th scope="col">Result</th><th scope="col">Allocation</th></tr></thead>
+          <tbody>
+            <tr id="bidRow1"><th scope="row">1</th><td id="bid1"></td><td id="result1"></td><td id="share1"></td></tr>
+            <tr id="bidRow2"><th scope="row">2</th><td id="bid2"></td><td id="result2"></td><td id="share2"></td></tr>
+            <tr id="bidRow3"><th scope="row">3</th><td id="bid3"></td><td id="result3"></td><td id="share3"></td></tr>
+            <tr id="bidRow4"><th scope="row">4</th><td id="bid4"></td><td id="result4"></td><td id="share4"></td></tr>
+            <tr id="bidRow5"><th scope="row">5</th><td id="bid5"></td><td id="result5"></td><td id="share5"></td></tr>
+            <tr id="bidRow6"><th scope="row">6</th><td id="bid6"></td><td id="result6"></td><td id="share6"></td></tr>
+          </tbody>
+        </table>
+        <div class="totals">
+          <div>Assigned <code id="assigned"></code></div>
+          <div>Unallocated <code id="unallocated"></code></div>
+          <div>Round supply <code id="roundSupply"></code></div>
+        </div>
+        <p id="auditNote"></p>
+      </article>
       <details>
         <summary>Separate asset preview · Four.meme Classic fixture</summary>
         <p id="preview"></p>
-        <p>Helper3 metadata is display-only. The sealed-bid simulation uses synthetic participants.</p>
+        <p>Helper3 supplies a synthetic token label only. A future OpenFour launch would bind each commitment to a verified launch ID, token and rule set. No OpenFour call runs here.</p>
+        <p>A real round would need fresh, private salts. This public example uses deterministic data and provides no secrecy.</p>
       </details>
     </section>
     <section class="card public" id="publicView" hidden>
