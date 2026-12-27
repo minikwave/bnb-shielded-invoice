@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <title>Shielded Invoice · Offline demo</title>
+  <script defer src="snapshot.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2-5L4 9m0-6v6h6"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap row">
+      <div class="brand"><span class="mark"><svg><use href="#shield"/></svg></span>Shielded Invoice</div>
+      <div class="tags"><span class="network">BSC testnet <span>97</span></span><span class="offline">Offline demo</span></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading row">
+      <div>
+        <p class="eyebrow" id="context">Four.meme / OpenFour · Simulation only</p>
+        <h1 id="title">Sealed-bid replay</h1>
+      </div>
+      <nav aria-label="Choose a recorded demo">
+        <button id="privateButton" aria-pressed="true"><svg><use href="#lock"/></svg>Sealed bids</button>
+        <button id="publicButton" aria-pressed="false"><svg><use href="#eye"/></svg>Public anchor</button>
+      </nav>
+    </div>
+    <noscript>Enable JavaScript in Chrome to run this local demo.</noscript>
+    <section class="pair" id="privateView" hidden>
+      <article class="card issuer">
+        <div class="row"><h2><span class="step">01</span> Commit</h2><span class="label" id="roundId"></span></div>
+        <div class="value">
+          <div class="label">Synthetic launch round</div>
+          <div><strong id="count"></strong> sealed bids</div>
+        </div>
+        <div class="asset">
+          <div class="row"><b>Pro-rata allocation</b><span class="chip">18 decimals</span></div>
+          <div class="row"><span>Round supply</span><b id="supply"></b></div>
+          <div class="row"><span>Cap per bidder</span><b id="cap"></b></div>
+        </div>
+        <div class="hash">
+          <div class="row"><b>Bid 2 commitment</b><span>Keccak-256</span></div>
+          <code id="originalHash"></code>
+        </div>
+        <div class="actions">
+          <button id="reveal"><svg><use href="#eye"/></svg>Reveal bid</button>
+          <span>Recorded simulation · No token</span>
+        </div>
+      </article>
+      <article class="card reviewer">
+        <div class="row"><h2><span class="step">02</span> Reveal</h2><span class="label" id="accepted"></span></div>
+        <div class="value">
+          <div class="label">Bid 2 · Amount in wei</div>
+          <div><strong id="amount"></strong></div>
+        </div>
+        <div id="outcome" role="status" aria-live="polite">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path id="glyph" d="M7 12l3 3 7-7"/></svg>
+          <div><h3 id="verdict"></h3><p id="reason"></p></div>
+        </div>
+        <div class="hash result">
+          <div class="row"><b>Bidder</b><code id="bidder"></code></div>
+          <div class="row"><b>Allocation in wei</b><code id="allocation"></code></div>
+        </div>
+        <div class="actions">
+          <button id="tamper">Tamper +1 wei</button>
+          <button id="reset"><svg><use href="#refresh"/></svg>Reset round</button>
+        </div>
+      </article>
+      <details>
+        <summary>Separate asset preview · Four.meme Classic fixture</summary>
+        <p id="preview"></p>
+        <p>Helper3 metadata is display-only. The sealed-bid simulation uses synthetic participants.</p>
+      </details>
+    </section>
+    <section class="card public" id="publicView" hidden>
+      <div class="row"><h2><svg><use href="#eye"/></svg> ShieldedInvoiceAnchor</h2><span class="chip" id="status"></span></div>
+      <p>A separate mock ZEC invoice supplies both hashes. This preview sends no transaction.</p>
+      <div class="record">
+        <div class="row"><code>anchor(bytes32,bytes32)</code><span>BSC testnet · 97</span></div>
+        <p>01 &nbsp; receiptHash</p><code id="receiptHash"></code>
+        <p>02 &nbsp; invoiceCommitment ← invoice.criteriaHash</p><code id="criteriaHash"></code>
+      </div>
+      <div class="note">
+        <div><b>Visible if anchored</b><p>The two hashes, sender address and block timestamp.</p></div>
+        <div><b>Outside the anchor</b><p>Invoice amount, recipient and memo.</p></div>
+      </div>
+      <p class="subtle">An anchor records the existence of a receipt. Payment verification requires separate evidence.</p>
+    </section>
+    <aside>
+      <div class="row">
+        <span class="label">Flap Pool Launch Portal · Saved testnet read</span>
+        <a href="https://testnet.bscscan.com/address/0x000042108465206185A077Edc3F3fd2b49060000#code" target="_blank" rel="noreferrer noopener">Explorer<svg><use href="#link"/></svg></a>
+      </div>
+      <div class="facts"><b>2,787 B proxy</b><span>v1.3.0</span><span>Block 150,879,574</span><span>3 matching RPCs</span><span>27 Dec 2026 UTC</span></div>
+    </aside>
+    <footer class="row"><span><svg><use href="#lock"/></svg>ZEC and Hinkal locked</span><span>No wallet · No broadcasts · No settlement</span><a class="repo-link" href="https://github.com/minikwave/bnb-shielded-invoice" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></footer>
+  </main>
+</body>
+</html>
