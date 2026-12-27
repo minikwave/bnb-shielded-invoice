@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: Four V2 invoice preview sends a token address only
+ok 1 - Four V2 invoice preview sends a token address only
+  ---
+  duration_ms: 26.5455
+  ...
+# Subtest: Four V1 migrated pair displays the BEP20 quote asset
+ok 2 - Four V1 migrated pair displays the BEP20 quote asset
+  ---
+  duration_ms: 0.7508
+  ...
+# Subtest: Four refuses chain 56 before reading the token
+ok 3 - Four refuses chain 56 before reading the token
+  ---
+  duration_ms: 1.3459
+  ...
+# Subtest: Four refuses invalid or zero inputs before any RPC
+ok 4 - Four refuses invalid or zero inputs before any RPC
+  ---
+  duration_ms: 2.6729
+  ...
+# Subtest: Four rejects empty, truncated and overlong ABI payloads
+ok 5 - Four rejects empty, truncated and overlong ABI payloads
+  ---
+  duration_ms: 0.6794
+  ...
+# Subtest: Four rejects inconsistent Helper3 metadata
+ok 6 - Four rejects inconsistent Helper3 metadata
+  ---
+  duration_ms: 0.6207
+  ...
+# Subtest: Flap pins all reads to the lowest finalized height
+ok 7 - Flap pins all reads to the lowest finalized height
+  ---
+  duration_ms: 14.1551
+  ...
+# Subtest: Flap rejects mainnet
+ok 8 - Flap rejects mainnet
+  ---
+  duration_ms: 0.8581
+  ...
+# Subtest: Flap rejects missing code and a different runtime size
+ok 9 - Flap rejects missing code and a different runtime size
+  ---
+  duration_ms: 3.2177
+  ...
+# Subtest: Flap rejects different block hashes
+ok 10 - Flap rejects different block hashes
+  ---
+  duration_ms: 3.1705
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 450.7374

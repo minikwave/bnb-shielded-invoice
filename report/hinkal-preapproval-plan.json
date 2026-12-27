@@ -1,0 +1,104 @@
+{
+  "label": "DRY-RUN — pre-approval gate only; no funds move",
+  "plan": {
+    "kind": "hinkal-pre-approval-plan",
+    "createdAt": "2026-12-27T07:54:56.898Z",
+    "valid": true,
+    "problems": [],
+    "chainId": 56,
+    "flowType": "public-to-private",
+    "token": {
+      "symbol": "USDT",
+      "address": "0x55d398326f99059fF775485246999027B3197955",
+      "decimals": 18
+    },
+    "amountUsd": 2,
+    "amountUnits": "2000000000000000000",
+    "walletAddress": "0x000000000000000000000000000000000000bEEF",
+    "recipientAddress": null,
+    "recipientInfo": null,
+    "invoiceId": "sis_dryrun_0001",
+    "realFundsAllowed": false,
+    "executionEnabled": false,
+    "gate": {
+      "state": "AWAITING_APPROVAL",
+      "requiresExplicitApproval": true,
+      "approved": false,
+      "approver": null,
+      "maxAmountUsd": null
+    },
+    "dryRun": {
+      "sdk": "hinkal.deposit(56, [token], [amountUnits])",
+      "api": "POST /deposit",
+      "whatIsPrivate": "after the deposit confirms, the private balance is not visible on public ledgers"
+    },
+    "checklist": [
+      {
+        "id": "approval",
+        "required": true,
+        "text": "미닉님 explicit approval recorded (approval record: approver, approvedAt, expiresAt ≤ 24h, maxAmountUsd, invoiceId, scope=hinkal-bnb-mainnet-e2e)"
+      },
+      {
+        "id": "amount-cap",
+        "required": true,
+        "text": "amount within $1~$5 cap (plan: $2) — no larger mainnet test"
+      },
+      {
+        "id": "chain",
+        "required": true,
+        "text": "wallet network = BNB Smart Chain mainnet (chainId 56, e.g. https://bsc-dataseed.bnbchain.org)"
+      },
+      {
+        "id": "wallet-funds",
+        "required": true,
+        "text": "wallet 0x000000000000000000000000000000000000bEEF holds the probe token + a small BNB gas balance; do not reuse the main wallet"
+      },
+      {
+        "id": "token",
+        "required": true,
+        "text": "token USDT (0x55d398326f99059fF775485246999027B3197955) confirmed in GET https://api.hinkal.io/supported-tokens for chain 56"
+      },
+      {
+        "id": "session",
+        "required": true,
+        "text": "Hinkal session ready: SDK prepareEthersHinkal(signer, config) / prepareEthersHinkalWithEnclaveSignIn, or API POST /create-session (secp256k1 payload signature)"
+      },
+      {
+        "id": "flow",
+        "required": true,
+        "text": "flow public-to-private — call per docs: hinkal.deposit(56, [token], [amountUnits])"
+      },
+      {
+        "id": "recipient",
+        "required": false,
+        "text": "recipient: (private balance / see flow) — for private-to-private pass hinkal.getRecipientInfo() as-is (never reformat)"
+      },
+      {
+        "id": "record-tx",
+        "required": true,
+        "text": "record tx hash + BscScan link (https://bscscan.com/tx/<hash>), flow, token, amountUnits, timestamp in the settlement report"
+      },
+      {
+        "id": "receipt",
+        "required": true,
+        "text": "issue a receipt whose payment rail is the Hinkal mainnet txid (extends the shielded receipt with a second rail after the ZEC core flow works)"
+      },
+      {
+        "id": "secrets",
+        "required": true,
+        "text": "no private key / seed phrase / session signature in repo, docs, chat or logs; signing stays inside the wallet"
+      }
+    ],
+    "notes": [
+      "No transaction is signed or sent by this scaffold. Execution stays disabled until a real approval record exists AND an operator runs the documented steps by hand.",
+      "BNB Chain mainnet only (Hinkal has no BNB testnet). Keep the probe at $1~5 and use a wallet that holds only that amount + a little BNB for gas."
+    ]
+  },
+  "gate": {
+    "decision": "AWAITING_APPROVAL",
+    "canExecute": false,
+    "reasons": [
+      "no approval record — provide { approver, approvedAt, expiresAt, maxAmountUsd, scope }"
+    ]
+  }
+}

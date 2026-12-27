@@ -1,0 +1,42 @@
+{
+  "observedAt": "2026-12-27T07:36:19.040Z",
+  "network": "BSC testnet",
+  "chainId": 97,
+  "target": "Flap Pool Launch Portal",
+  "mode": "read-only",
+  "txHash": null,
+  "block": 150879574,
+  "blockTag": "0x8fe3d56",
+  "blockHash": "0x555b943f66c6f639b936bf9e3d802de32ab2beb12925155949f9e284b0a830f9",
+  "blockTime": "2026-12-27T07:36:17.000Z",
+  "proxy": {
+    "address": "0x000042108465206185A077Edc3F3fd2b49060000",
+    "bytes": 2787,
+    "sha256": "744120f1c7a1a69e4d61b788c6ab2037efdb2d1eb428cfbf95c4c9f268b6d25f"
+  },
+  "version": "v1.3.0",
+  "implementation": {
+    "address": "0x1918b818cb7b175b23e643660da77ca827b74d14",
+    "bytes": 19040,
+    "sha256": "9c00a0d3fe137706e4341da0c68d865f6ee371116f4eff7731291d937d035143"
+  },
+  "endpoints": [
+    {
+      "url": "https://bsc-testnet-dataseed.bnbchain.org",
+      "finalizedAtStart": 150879574
+    },
+    {
+      "url": "https://bsc-testnet.bnbchain.org",
+      "finalizedAtStart": 150879574
+    },
+    {
+      "url": "https://bsc-prebsc-dataseed.bnbchain.org",
+      "finalizedAtStart": 150879575
+    }
+  ],
+  "allReadingsMatch": true,
+  "explorer": {
+    "address": "https://testnet.bscscan.com/address/0x000042108465206185A077Edc3F3fd2b49060000#code",
+    "block": "https://testnet.bscscan.com/block/150879574"
+  }
+}

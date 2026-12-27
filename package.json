@@ -1,0 +1,26 @@
+{
+  "name": "shielded-invoice-settlement",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shielded Invoice Settlement — simulated ZEC invoice receipts, Four.meme sealed bids and BSC testnet anchor verification. No payment execution.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:release": "node --test tests/*.test.mjs adapters/adapters.test.mjs test/integration.test.mjs demo/demo.test.mjs",
+    "refresh": "node scripts/dry-run.mjs && node scripts/fourmeme-sim-run.mjs && node demo/refresh.mjs",
+    "dry-run": "node scripts/dry-run.mjs",
+    "env-check": "node scripts/env-check.mjs",
+    "chain-check": "node scripts/chain-check.mjs",
+    "hinkal-gate": "node scripts/hinkal-gate-run.mjs",
+    "flap-plan": "node scripts/flap-plan-run.mjs",
+    "fourmeme-sim": "node scripts/fourmeme-sim-run.mjs"
+  },
+  "dependencies": {
+    "@rhea-finance/zcash-wallet-adapter": "0.2.14",
+    "viem": "^2.53.1",
+    "zod": "^4.1.13"
+  }
+}

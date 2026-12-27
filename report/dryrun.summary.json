@@ -1,0 +1,99 @@
+{
+  "app": "Shielded Invoice Settlement",
+  "version": "0.1.0",
+  "runAt": "2026-12-27T07:54:56.844Z",
+  "label": "SIMULATED DRY RUN — mock wallet provider, no real payment, no network transaction",
+  "allStepsOk": true,
+  "network": "mainnet",
+  "steps": [
+    {
+      "step": "invoice",
+      "ok": true,
+      "invoiceId": "sis_dryrun_0001",
+      "criteriaHash": "0x6d5d14318ee5ad5176ec4ac9dde59d04ee84d05cfa92d3e61da9f78871fcc6c3",
+      "memo": "SIS1:6d5d14318ee5ad5176ec4ac9dde59d04",
+      "linkHasQueryString": false,
+      "linkFragmentBytes": 731
+    },
+    {
+      "step": "zcash_sendTransaction",
+      "ok": true,
+      "wallet": "noir-zcash-wallet",
+      "chainId": "zcash:mainnet",
+      "rpcMethod": "zcash_sendTransaction",
+      "requestShape": {
+        "to": "(invoice recipient)",
+        "amount": "0.025",
+        "memo": "SIS1:6d5d14318ee5ad5176ec4ac9dde59d04",
+        "fundingSource": "shielded"
+      },
+      "txid": "e63f3895af606785159df292a5655fb29401420d536674e062658cfc08619404",
+      "submittedAt": "2026-12-27T07:54:56.844Z",
+      "simulated": true
+    },
+    {
+      "step": "receipt",
+      "ok": true,
+      "receiptId": "rcpt_e15fa62a5697c98b",
+      "status": "SUBMITTED",
+      "receiptHash": "0x65034979bad2c8dc06e3d56d3dff363845ef2819345084bd6ca66baf694081de",
+      "disclosureCommitment": "0x241fe3ac212194c291695affc37299ac91454f52f5fe891f383e467840c6b08f",
+      "publicJsonContainsAmount": false,
+      "publicJsonContainsRecipient": false,
+      "disclosureVerifies": true,
+      "tamperedDisclosureRejected": true,
+      "problems": []
+    },
+    {
+      "step": "verify",
+      "ok": true,
+      "withoutLookup": "SUBMITTED",
+      "withDemoLookup": "VERIFIED",
+      "verifiedFlagWithDemoLookup": false,
+      "note": "verified stays false because receipt.simulated=true (demo lookup is not a real confirmation)"
+    },
+    {
+      "step": "bnb_anchor_intent",
+      "ok": true,
+      "chainId": 97,
+      "contract": null,
+      "calldataBytes": 68,
+      "calldataHash": "0xb87e949b3074992fd82e489e05df7b8f9faa87c9b46a1a011fb4d7ce9f65c413",
+      "txSent": false
+    },
+    {
+      "step": "hinkal_preapproval_gate",
+      "ok": true,
+      "decision": "AWAITING_APPROVAL",
+      "realFundsAllowed": false,
+      "checklistItems": 11
+    },
+    {
+      "step": "flap_testnet_preview_stub",
+      "ok": true,
+      "previewUrl": "https://flap.sh/create/launcher?chain=bnb-testnet&factory=0x000000000000000000000000000000000000dEaD",
+      "commitment": "0xd3f15a9055a214bd823441398bf1cd784f2b80d5371c9089f56bc59d0aa0993b",
+      "nullifier": "0x7508be28d513148094c08186edc097f093115320ce4d875b209bdeebee6ddcd3",
+      "calldataTo": "0x000042108465206185A077Edc3F3fd2b49060000"
+    },
+    {
+      "step": "fourmeme_simulation",
+      "ok": true,
+      "fixtureAsset": {
+        "provider": "Four.meme Classic",
+        "chainId": 97,
+        "token": "0x1111111111111111111111111111111111111111",
+        "helper": "0x2222222222222222222222222222222222222222",
+        "version": 2,
+        "tokenManager": "0x3333333333333333333333333333333333333333",
+        "quoteAsset": "tBNB",
+        "liquidityAdded": false,
+        "displayOnly": true
+      },
+      "label": "SIMULATION_ONLY",
+      "participants": 6,
+      "oversubscribed": true,
+      "totalAllocatedWei": "2500000000000000000"
+    }
+  ]
+}

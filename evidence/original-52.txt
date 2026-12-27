@@ -1,0 +1,64 @@
+
+> shielded-invoice-settlement@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ anchor calldata encodes anchor(receiptHash, criteriaHash) and decodes back (17.3941ms)
+✔ createAnchorRecord is PENDING_ANCHOR with no txHash / contract (nothing deployed) (16.4898ms)
+✔ createAnchoredRecord marks ANCHORED after a (future) confirmed testnet tx (2.9837ms)
+✔ bad inputs are rejected (1.1934ms)
+✔ Pool Launch Portal constant is the official address on both chains (2.5096ms)
+✔ testnet preview URL uses chain=bnb-testnet and factory param (2.1229ms)
+✔ newLauncher calldata targets the Portal and decodes back (8.382ms)
+✔ participation commitment and nullifier are deterministic and salt-bound (2.8916ms)
+✔ private participation plan is SIMULATED and carries guards (10.9066ms)
+✔ checkFlapPortalReadOnly: parses chainId + bytecode via injected fetch (11.6179ms)
+✔ bid commitment is deterministic and slot-bound (8.3548ms)
+✔ allocateProRataWithCap: respects cap, total and dust (7.1187ms)
+✔ sealed-bid simulation is labelled SIMULATION_ONLY and follows its own rule (19.58ms)
+✔ tampered reveal is rejected and gets no allocation (2.8938ms)
+✔ holdings selective disclosure proof verifies only with exact payload (1.721ms)
+✔ scaffold hard disables real funds and exposes no execution function (6.3956ms)
+✔ valid $2 plan on BNB mainnet is built but stays AWAITING_APPROVAL (20.8466ms)
+✔ amount outside $1~$5 is rejected (2.4732ms)
+✔ non-mainnet chainId is rejected (no BNB testnet for Hinkal) (1.0045ms)
+✔ flow-specific recipient requirements (1.2336ms)
+✔ amountUnits must match amountUsd × 10^decimals (0.5074ms)
+✔ approval record: valid approval → APPROVED_DRYRUN_ONLY, still cannot execute (0.5813ms)
+✔ approval record: expired / wrong scope / over max / mismatched invoice → AWAITING_APPROVAL (0.3905ms)
+✔ checkHinkalReadOnly parses ping + supported-chains (fake fetch, no network) (2.4032ms)
+✔ canonicalJson is key-order independent (9.4177ms)
+✔ createInvoice produces a deterministic commitment and memo (21.3949ms)
+✔ criteriaHash changes when terms change (4.2054ms)
+✔ amount validation: positive decimal string with at most 8 decimals (4.2803ms)
+✔ transparent recipients are rejected unless explicitly allowed (2.6956ms)
+✔ dueAt must be after issuedAt (0.534ms)
+✔ invoice link carries terms only in the URL fragment (never the query) (5.1102ms)
+✔ tampered invoice link is rejected (5.0125ms)
+✔ expired invoice is caught by assertInvoiceNotExpired (2.8646ms)
+✔ verifyInvoice fingerprints tampering (3.408ms)
+✔ issued receipt proves payment facts and hides amount / recipient / payer (25.7331ms)
+✔ receiptHash covers the immutable core and detects tampering (2.9999ms)
+✔ disclosure commitment verifies only with the exact envelope (2.539ms)
+✔ verifyReceipt without txLookup stays SUBMITTED (never claims confirmation) (4.2939ms)
+✔ verifyReceipt with a confirming txLookup becomes VERIFIED (3.2887ms)
+✔ verifyReceipt: unconfirmed → SUBMITTED, not found → FAILED, lookup error → SUBMITTED (4.3441ms)
+✔ simulated receipts never report verified=true (1.8637ms)
+✔ verifyReceipt fails on tampered receipt, wrong invoice, and leaked fields (5.1713ms)
+✔ attachAnchor adds the anchor record without changing receiptHash (6.1695ms)
+✔ real NoirZcashWalletAdapter + mock provider: connect exposes the shielded address first (3.8108ms)
+✔ payInvoiceWithShieldedZec sends zcash_sendTransaction with fundingSource shielded + invoice memo (16.4139ms)
+✔ payment request is built only for a verified invoice (9.4109ms)
+✔ paying without a connected wallet fails fast (1.5629ms)
+✔ expired invoice is rejected before any zcash_sendTransaction call (1.2417ms)
+✔ user rejection (code 4001) surfaces as SEND_FAILED and keeps the connection (3.2434ms)
+✔ invalid txid from the provider is rejected (1.6157ms)
+✔ adapter explicitly refuses PCZT signing (no pretending EVM-style signing) (1.2664ms)
+✔ WalletStore connects the adapter by name and exposes the shielded snapshot (1.8409ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8061.4633

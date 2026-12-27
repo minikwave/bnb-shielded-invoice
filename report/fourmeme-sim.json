@@ -1,0 +1,144 @@
+{
+  "label": "SIMULATION_ONLY — synthetic data, no token, no transaction, no mainnet deployment",
+  "fixtureAsset": {
+    "provider": "Four.meme Classic",
+    "chainId": 97,
+    "token": "0x1111111111111111111111111111111111111111",
+    "helper": "0x2222222222222222222222222222222222222222",
+    "version": 2,
+    "tokenManager": "0x3333333333333333333333333333333333333333",
+    "quoteAsset": "tBNB",
+    "liquidityAdded": false,
+    "displayOnly": true
+  },
+  "simulation": {
+    "kind": "fourmeme-sealed-bid-simulation",
+    "simulated": true,
+    "label": "SIMULATION_ONLY — synthetic data, no token, no transaction, no mainnet deployment",
+    "createdAt": "2026-12-27T07:54:58.642Z",
+    "roundId": "dryrun-round-1",
+    "rule": "sealed-bid commit → reveal → pro-rata allocation capped per bidder",
+    "totalAllocationWei": "2500000000000000000",
+    "capPerBidderWei": "800000000000000000",
+    "totalValidBidWei": "2620186214911323215",
+    "oversubscribed": true,
+    "totalAllocatedWei": "2500000000000000000",
+    "unallocatedWei": "0",
+    "participants": [
+      {
+        "bidder": "0x5C0C63e5D2f78CA345e72b5F60cE9B54A9b88bCA",
+        "commitment": "0xe668ac87a9c7069b4eeb2c08996db5640882790eaff9e6432dcbc81f2f2ad702",
+        "revealed": true,
+        "revealedAmountWei": "158599912138374622",
+        "allocationWei": "151325038689799982"
+      },
+      {
+        "bidder": "0x6715dFfDD2f4a30151a7CC9dE1523A03F9b6d118",
+        "commitment": "0x0e41185eea06eb86b9f55576d9f2ff9ee11504b1f52b6f61ba10ffe4ab86840d",
+        "revealed": true,
+        "revealedAmountWei": "226425093197487008",
+        "allocationWei": "216039123392180420"
+      },
+      {
+        "bidder": "0x08B0829dB9802Ede743bc3b4E296aC1B721FAb01",
+        "commitment": "0xd5c0cc0f9c56b83769648124a77ab4771da5d758aa5d9683fab095a09d6f3dd7",
+        "revealed": true,
+        "revealedAmountWei": "642634059533940034",
+        "allocationWei": "613156858734646409"
+      },
+      {
+        "bidder": "0xA1Dfcad1a6c63B06De1d70f8625FE5B2466a0e93",
+        "commitment": "0x9e528a930397204a03bd2f88cf378f96b4f1a6338a632e30ae6851e6de28ce5f",
+        "revealed": true,
+        "revealedAmountWei": "826158242299198426",
+        "allocationWei": "788262908183377602"
+      },
+      {
+        "bidder": "0x2B3842E70f6dbd0C2f9b527951C8a99961dC8df1",
+        "commitment": "0x376a3d918c30c93056498ae0571a2b6ba655207bd35cb554deae02412ac1b285",
+        "revealed": true,
+        "revealedAmountWei": "500960400845068150",
+        "allocationWei": "477981677403434570"
+      },
+      {
+        "bidder": "0x8a00F3eC08e5C200cc1c8Cb45B69d6648269B52B",
+        "commitment": "0x4bbf3166fc275f2bb48391c02f1750459839f900dc8778bc0455d35bca4fc23f",
+        "revealed": true,
+        "revealedAmountWei": "265408506897254975",
+        "allocationWei": "253234393596561017"
+      }
+    ],
+    "reveals": [
+      {
+        "bidder": "0x8a00F3eC08e5C200cc1c8Cb45B69d6648269B52B",
+        "valid": true
+      },
+      {
+        "bidder": "0x2B3842E70f6dbd0C2f9b527951C8a99961dC8df1",
+        "valid": true
+      },
+      {
+        "bidder": "0xA1Dfcad1a6c63B06De1d70f8625FE5B2466a0e93",
+        "valid": true
+      },
+      {
+        "bidder": "0x08B0829dB9802Ede743bc3b4E296aC1B721FAb01",
+        "valid": true
+      },
+      {
+        "bidder": "0x6715dFfDD2f4a30151a7CC9dE1523A03F9b6d118",
+        "valid": true
+      },
+      {
+        "bidder": "0x5C0C63e5D2f78CA345e72b5F60cE9B54A9b88bCA",
+        "valid": true
+      }
+    ],
+    "tampered": null,
+    "privacyModel": {
+      "privateUntilReveal": [
+        "bidder ↔ bid amount link (hash commitment only on the public list)"
+      ],
+      "publicAlways": [
+        "commitment hashes",
+        "allocation rule",
+        "revealed bids after the reveal window",
+        "final allocation"
+      ],
+      "notProvided": [
+        "transaction privacy",
+        "on-chain anonymity — this is a launch-mechanism design, not a mixer"
+      ]
+    }
+  },
+  "tamperCheck": {
+    "tamperedRevealRejected": true,
+    "reveals": [
+      {
+        "bidder": "0x8a00F3eC08e5C200cc1c8Cb45B69d6648269B52B",
+        "valid": true
+      },
+      {
+        "bidder": "0x2B3842E70f6dbd0C2f9b527951C8a99961dC8df1",
+        "valid": true
+      },
+      {
+        "bidder": "0xA1Dfcad1a6c63B06De1d70f8625FE5B2466a0e93",
+        "valid": true
+      },
+      {
+        "bidder": "0x08B0829dB9802Ede743bc3b4E296aC1B721FAb01",
+        "valid": true
+      },
+      {
+        "bidder": "0x6715dFfDD2f4a30151a7CC9dE1523A03F9b6d118",
+        "valid": false
+      },
+      {
+        "bidder": "0x5C0C63e5D2f78CA345e72b5F60cE9B54A9b88bCA",
+        "valid": true
+      }
+    ],
+    "rejectedAllocationWei": "0"
+  }
+}

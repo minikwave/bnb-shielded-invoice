@@ -1,0 +1,448 @@
+TAP version 13
+# Subtest: Four V2 invoice preview sends a token address only
+ok 1 - Four V2 invoice preview sends a token address only
+  ---
+  duration_ms: 5.4217
+  type: 'test'
+  ...
+# Subtest: Four V1 migrated pair displays the BEP20 quote asset
+ok 2 - Four V1 migrated pair displays the BEP20 quote asset
+  ---
+  duration_ms: 0.9133
+  type: 'test'
+  ...
+# Subtest: Four refuses chain 56 before reading the token
+ok 3 - Four refuses chain 56 before reading the token
+  ---
+  duration_ms: 1.3527
+  type: 'test'
+  ...
+# Subtest: Four refuses invalid or zero inputs before any RPC
+ok 4 - Four refuses invalid or zero inputs before any RPC
+  ---
+  duration_ms: 1.5054
+  type: 'test'
+  ...
+# Subtest: Four rejects empty, truncated and overlong ABI payloads
+ok 5 - Four rejects empty, truncated and overlong ABI payloads
+  ---
+  duration_ms: 0.6457
+  type: 'test'
+  ...
+# Subtest: Four rejects inconsistent Helper3 metadata
+ok 6 - Four rejects inconsistent Helper3 metadata
+  ---
+  duration_ms: 5.9039
+  type: 'test'
+  ...
+# Subtest: Flap pins all reads to the lowest finalized height
+ok 7 - Flap pins all reads to the lowest finalized height
+  ---
+  duration_ms: 18.2167
+  type: 'test'
+  ...
+# Subtest: Flap rejects mainnet
+ok 8 - Flap rejects mainnet
+  ---
+  duration_ms: 0.4958
+  type: 'test'
+  ...
+# Subtest: Flap rejects missing code and a different runtime size
+ok 9 - Flap rejects missing code and a different runtime size
+  ---
+  duration_ms: 1.9893
+  type: 'test'
+  ...
+# Subtest: Flap rejects different block hashes
+ok 10 - Flap rejects different block hashes
+  ---
+  duration_ms: 1.2878
+  type: 'test'
+  ...
+# Subtest: Sealed view shows only the bid commitment before reveal
+ok 11 - Sealed view shows only the bid commitment before reveal
+  ---
+  duration_ms: 6.2159
+  type: 'test'
+  ...
+# Subtest: Reveal replays exact synthetic wei and allocation values
+ok 12 - Reveal replays exact synthetic wei and allocation values
+  ---
+  duration_ms: 3.3784
+  type: 'test'
+  ...
+# Subtest: Tamper replays the rejection of the second bidder, then resets
+ok 13 - Tamper replays the rejection of the second bidder, then resets
+  ---
+  duration_ms: 9.1811
+  type: 'test'
+  ...
+# Subtest: Public anchor contains the two dry-run hashes and no wallet payload
+ok 14 - Public anchor contains the two dry-run hashes and no wallet payload
+  ---
+  duration_ms: 7.3475
+  type: 'test'
+  ...
+# Subtest: Classic preview matches the offline Helper3 fixture
+ok 15 - Classic preview matches the offline Helper3 fixture
+  ---
+  duration_ms: 6.9266
+  type: 'test'
+  ...
+# Subtest: arbitrary wallet objects stop before any send, including mock labels
+ok 16 - arbitrary wallet objects stop before any send, including mock labels
+  ---
+  duration_ms: 3.7845
+  type: 'test'
+  ...
+# Subtest: both payment reviews remain disabled, including after editing a flag
+ok 17 - both payment reviews remain disabled, including after editing a flag
+  ---
+  duration_ms: 5.3438
+  type: 'test'
+  ...
+# Subtest: a capped bid gets no rounding dust above its cap
+ok 18 - a capped bid gets no rounding dust above its cap
+  ---
+  duration_ms: 0.6505
+  type: 'test'
+  ...
+# Subtest: small synthetic rounds conserve supply and honor every cap
+ok 19 - small synthetic rounds conserve supply and honor every cap
+  ---
+  duration_ms: 2.0975
+  type: 'test'
+  ...
+# Subtest: Helper3 fixture feeds both the round and the invoice dry run
+ok 20 - Helper3 fixture feeds both the round and the invoice dry run
+  ---
+  duration_ms: 3.564
+  type: 'test'
+  ...
+# Subtest: receipt core, calldata, simulation input and generated public digest agree
+ok 21 - receipt core, calldata, simulation input and generated public digest agree
+  ---
+  duration_ms: 20.3496
+  type: 'test'
+  ...
+# Subtest: anchor calldata encodes anchor(receiptHash, criteriaHash) and decodes back
+ok 22 - anchor calldata encodes anchor(receiptHash, criteriaHash) and decodes back
+  ---
+  duration_ms: 16.7591
+  type: 'test'
+  ...
+# Subtest: createAnchorRecord is PENDING_ANCHOR with no txHash / contract (nothing deployed)
+ok 23 - createAnchorRecord is PENDING_ANCHOR with no txHash / contract (nothing deployed)
+  ---
+  duration_ms: 17.8593
+  type: 'test'
+  ...
+# Subtest: createAnchoredRecord marks ANCHORED after a (future) confirmed testnet tx
+ok 24 - createAnchoredRecord marks ANCHORED after a (future) confirmed testnet tx
+  ---
+  duration_ms: 2.4555
+  type: 'test'
+  ...
+# Subtest: bad inputs are rejected
+ok 25 - bad inputs are rejected
+  ---
+  duration_ms: 1.3641
+  type: 'test'
+  ...
+# Subtest: Pool Launch Portal constant is the official address on both chains
+ok 26 - Pool Launch Portal constant is the official address on both chains
+  ---
+  duration_ms: 1.8216
+  type: 'test'
+  ...
+# Subtest: testnet preview URL uses chain=bnb-testnet and factory param
+ok 27 - testnet preview URL uses chain=bnb-testnet and factory param
+  ---
+  duration_ms: 2.3609
+  type: 'test'
+  ...
+# Subtest: newLauncher calldata targets the Portal and decodes back
+ok 28 - newLauncher calldata targets the Portal and decodes back
+  ---
+  duration_ms: 5.2221
+  type: 'test'
+  ...
+# Subtest: participation commitment and nullifier are deterministic and salt-bound
+ok 29 - participation commitment and nullifier are deterministic and salt-bound
+  ---
+  duration_ms: 3.3671
+  type: 'test'
+  ...
+# Subtest: private participation plan is SIMULATED and carries guards
+ok 30 - private participation plan is SIMULATED and carries guards
+  ---
+  duration_ms: 6.463
+  type: 'test'
+  ...
+# Subtest: checkFlapPortalReadOnly: parses chainId + bytecode via injected fetch
+ok 31 - checkFlapPortalReadOnly: parses chainId + bytecode via injected fetch
+  ---
+  duration_ms: 4.2529
+  type: 'test'
+  ...
+# Subtest: bid commitment is deterministic and slot-bound
+ok 32 - bid commitment is deterministic and slot-bound
+  ---
+  duration_ms: 8.2587
+  type: 'test'
+  ...
+# Subtest: allocateProRataWithCap: respects cap, total and dust
+ok 33 - allocateProRataWithCap: respects cap, total and dust
+  ---
+  duration_ms: 2.7807
+  type: 'test'
+  ...
+# Subtest: sealed-bid simulation is labelled SIMULATION_ONLY and follows its own rule
+ok 34 - sealed-bid simulation is labelled SIMULATION_ONLY and follows its own rule
+  ---
+  duration_ms: 20.0712
+  type: 'test'
+  ...
+# Subtest: tampered reveal is rejected and gets no allocation
+ok 35 - tampered reveal is rejected and gets no allocation
+  ---
+  duration_ms: 6.884
+  type: 'test'
+  ...
+# Subtest: holdings selective disclosure proof verifies only with exact payload
+ok 36 - holdings selective disclosure proof verifies only with exact payload
+  ---
+  duration_ms: 1.5438
+  type: 'test'
+  ...
+# Subtest: scaffold hard disables real funds and exposes no execution function
+ok 37 - scaffold hard disables real funds and exposes no execution function
+  ---
+  duration_ms: 4.4
+  type: 'test'
+  ...
+# Subtest: valid $2 plan on BNB mainnet is built but stays AWAITING_APPROVAL
+ok 38 - valid $2 plan on BNB mainnet is built but stays AWAITING_APPROVAL
+  ---
+  duration_ms: 14.0978
+  type: 'test'
+  ...
+# Subtest: amount outside $1~$5 is rejected
+ok 39 - amount outside $1~$5 is rejected
+  ---
+  duration_ms: 2.5314
+  type: 'test'
+  ...
+# Subtest: non-mainnet chainId is rejected (no BNB testnet for Hinkal)
+ok 40 - non-mainnet chainId is rejected (no BNB testnet for Hinkal)
+  ---
+  duration_ms: 0.9199
+  type: 'test'
+  ...
+# Subtest: flow-specific recipient requirements
+ok 41 - flow-specific recipient requirements
+  ---
+  duration_ms: 9.1818
+  type: 'test'
+  ...
+# Subtest: amountUnits must match amountUsd × 10^decimals
+ok 42 - amountUnits must match amountUsd × 10^decimals
+  ---
+  duration_ms: 0.824
+  type: 'test'
+  ...
+# Subtest: approval record: valid approval → APPROVED_DRYRUN_ONLY, still cannot execute
+ok 43 - approval record: valid approval → APPROVED_DRYRUN_ONLY, still cannot execute
+  ---
+  duration_ms: 0.7272
+  type: 'test'
+  ...
+# Subtest: approval record: expired / wrong scope / over max / mismatched invoice → AWAITING_APPROVAL
+ok 44 - approval record: expired / wrong scope / over max / mismatched invoice → AWAITING_APPROVAL
+  ---
+  duration_ms: 0.6409
+  type: 'test'
+  ...
+# Subtest: checkHinkalReadOnly parses ping + supported-chains (fake fetch, no network)
+ok 45 - checkHinkalReadOnly parses ping + supported-chains (fake fetch, no network)
+  ---
+  duration_ms: 1.3876
+  type: 'test'
+  ...
+# Subtest: canonicalJson is key-order independent
+ok 46 - canonicalJson is key-order independent
+  ---
+  duration_ms: 2.5671
+  type: 'test'
+  ...
+# Subtest: createInvoice produces a deterministic commitment and memo
+ok 47 - createInvoice produces a deterministic commitment and memo
+  ---
+  duration_ms: 8.552
+  type: 'test'
+  ...
+# Subtest: criteriaHash changes when terms change
+ok 48 - criteriaHash changes when terms change
+  ---
+  duration_ms: 2.4203
+  type: 'test'
+  ...
+# Subtest: amount validation: positive decimal string with at most 8 decimals
+ok 49 - amount validation: positive decimal string with at most 8 decimals
+  ---
+  duration_ms: 1.7204
+  type: 'test'
+  ...
+# Subtest: transparent recipients are rejected unless explicitly allowed
+ok 50 - transparent recipients are rejected unless explicitly allowed
+  ---
+  duration_ms: 1.0266
+  type: 'test'
+  ...
+# Subtest: dueAt must be after issuedAt
+ok 51 - dueAt must be after issuedAt
+  ---
+  duration_ms: 0.5862
+  type: 'test'
+  ...
+# Subtest: invoice link carries terms only in the URL fragment (never the query)
+ok 52 - invoice link carries terms only in the URL fragment (never the query)
+  ---
+  duration_ms: 2.1849
+  type: 'test'
+  ...
+# Subtest: tampered invoice link is rejected
+ok 53 - tampered invoice link is rejected
+  ---
+  duration_ms: 1.4635
+  type: 'test'
+  ...
+# Subtest: expired invoice is caught by assertInvoiceNotExpired
+ok 54 - expired invoice is caught by assertInvoiceNotExpired
+  ---
+  duration_ms: 2.0449
+  type: 'test'
+  ...
+# Subtest: verifyInvoice fingerprints tampering
+ok 55 - verifyInvoice fingerprints tampering
+  ---
+  duration_ms: 5.4498
+  type: 'test'
+  ...
+# Subtest: issued receipt proves payment facts and hides amount / recipient / payer
+ok 56 - issued receipt proves payment facts and hides amount / recipient / payer
+  ---
+  duration_ms: 21.7197
+  type: 'test'
+  ...
+# Subtest: receiptHash covers the immutable core and detects tampering
+ok 57 - receiptHash covers the immutable core and detects tampering
+  ---
+  duration_ms: 3.1824
+  type: 'test'
+  ...
+# Subtest: disclosure commitment verifies only with the exact envelope
+ok 58 - disclosure commitment verifies only with the exact envelope
+  ---
+  duration_ms: 2.7458
+  type: 'test'
+  ...
+# Subtest: verifyReceipt without txLookup stays SUBMITTED (never claims confirmation)
+ok 59 - verifyReceipt without txLookup stays SUBMITTED (never claims confirmation)
+  ---
+  duration_ms: 3.393
+  type: 'test'
+  ...
+# Subtest: verifyReceipt with a confirming txLookup becomes VERIFIED
+ok 60 - verifyReceipt with a confirming txLookup becomes VERIFIED
+  ---
+  duration_ms: 2.9372
+  type: 'test'
+  ...
+# Subtest: verifyReceipt: unconfirmed → SUBMITTED, not found → FAILED, lookup error → SUBMITTED
+ok 61 - verifyReceipt: unconfirmed → SUBMITTED, not found → FAILED, lookup error → SUBMITTED
+  ---
+  duration_ms: 4.2229
+  type: 'test'
+  ...
+# Subtest: simulated receipts never report verified=true
+ok 62 - simulated receipts never report verified=true
+  ---
+  duration_ms: 2.5531
+  type: 'test'
+  ...
+# Subtest: verifyReceipt fails on tampered receipt, wrong invoice, and leaked fields
+ok 63 - verifyReceipt fails on tampered receipt, wrong invoice, and leaked fields
+  ---
+  duration_ms: 4.642
+  type: 'test'
+  ...
+# Subtest: attachAnchor adds the anchor record without changing receiptHash
+ok 64 - attachAnchor adds the anchor record without changing receiptHash
+  ---
+  duration_ms: 8.4841
+  type: 'test'
+  ...
+# Subtest: real NoirZcashWalletAdapter + mock provider: connect exposes the shielded address first
+ok 65 - real NoirZcashWalletAdapter + mock provider: connect exposes the shielded address first
+  ---
+  duration_ms: 4.2378
+  type: 'test'
+  ...
+# Subtest: payInvoiceWithShieldedZec sends zcash_sendTransaction with fundingSource shielded + invoice memo
+ok 66 - payInvoiceWithShieldedZec sends zcash_sendTransaction with fundingSource shielded + invoice memo
+  ---
+  duration_ms: 15.1585
+  type: 'test'
+  ...
+# Subtest: payment request is built only for a verified invoice
+ok 67 - payment request is built only for a verified invoice
+  ---
+  duration_ms: 3.3265
+  type: 'test'
+  ...
+# Subtest: paying without a connected wallet fails fast
+ok 68 - paying without a connected wallet fails fast
+  ---
+  duration_ms: 1.365
+  type: 'test'
+  ...
+# Subtest: expired invoice is rejected before any zcash_sendTransaction call
+ok 69 - expired invoice is rejected before any zcash_sendTransaction call
+  ---
+  duration_ms: 7.9041
+  type: 'test'
+  ...
+# Subtest: user rejection (code 4001) surfaces as SEND_FAILED and keeps the connection
+ok 70 - user rejection (code 4001) surfaces as SEND_FAILED and keeps the connection
+  ---
+  duration_ms: 2.3505
+  type: 'test'
+  ...
+# Subtest: invalid txid from the provider is rejected
+ok 71 - invalid txid from the provider is rejected
+  ---
+  duration_ms: 1.5012
+  type: 'test'
+  ...
+# Subtest: adapter explicitly refuses PCZT signing (no pretending EVM-style signing)
+ok 72 - adapter explicitly refuses PCZT signing (no pretending EVM-style signing)
+  ---
+  duration_ms: 0.8158
+  type: 'test'
+  ...
+# Subtest: WalletStore connects the adapter by name and exposes the shielded snapshot
+ok 73 - WalletStore connects the adapter by name and exposes the shielded snapshot
+  ---
+  duration_ms: 2.3867
+  type: 'test'
+  ...
+1..73
+# tests 73
+# suites 0
+# pass 73
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3822.378

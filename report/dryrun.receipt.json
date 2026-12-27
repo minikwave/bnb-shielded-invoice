@@ -1,0 +1,49 @@
+{
+  "label": "SIMULATED DRY RUN — mock wallet provider, no real payment, no network transaction",
+  "receipt": {
+    "receiptVersion": "sis-receipt/v1",
+    "receiptId": "rcpt_e15fa62a5697c98b",
+    "status": "SUBMITTED",
+    "simulated": true,
+    "invoice": {
+      "invoiceId": "sis_dryrun_0001",
+      "criteriaHash": "0x6d5d14318ee5ad5176ec4ac9dde59d04ee84d05cfa92d3e61da9f78871fcc6c3"
+    },
+    "payment": {
+      "rail": "zcash-shielded",
+      "network": "zcash:mainnet",
+      "fundingSource": "shielded",
+      "txid": "e63f3895af606785159df292a5655fb29401420d536674e062658cfc08619404",
+      "submittedAt": "2026-12-27T07:54:56.844Z",
+      "proof": "shielded-txid"
+    },
+    "privacy": {
+      "amountDisclosed": false,
+      "recipientDisclosed": false,
+      "payerDisclosed": false,
+      "disclosureCommitment": "0x241fe3ac212194c291695affc37299ac91454f52f5fe891f383e467840c6b08f"
+    },
+    "verification": {
+      "criteriaHashValid": true,
+      "txidFormatValid": true,
+      "onchainConfirmed": false,
+      "onchainCheckedAt": null,
+      "onchainBlockHeight": null
+    },
+    "issuedAt": "2026-12-27T07:54:56.844Z",
+    "issuedBy": "Shielded Invoice Settlement v0.1.0",
+    "receiptHash": "0x65034979bad2c8dc06e3d56d3dff363845ef2819345084bd6ca66baf694081de",
+    "bnbAnchor": {
+      "status": "PENDING_ANCHOR",
+      "chainId": 97,
+      "contract": null,
+      "functionName": "anchor",
+      "receiptHash": "0x65034979bad2c8dc06e3d56d3dff363845ef2819345084bd6ca66baf694081de",
+      "criteriaHash": "0x6d5d14318ee5ad5176ec4ac9dde59d04ee84d05cfa92d3e61da9f78871fcc6c3",
+      "calldataHash": "0xb87e949b3074992fd82e489e05df7b8f9faa87c9b46a1a011fb4d7ce9f65c413",
+      "txHash": null,
+      "blockNumber": null,
+      "anchoredAt": null
+    }
+  }
+}

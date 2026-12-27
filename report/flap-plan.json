@@ -1,0 +1,43 @@
+{
+  "label": "SIMULATED — testnet preview stub, no transaction",
+  "plan": {
+    "kind": "flap-private-participation-plan",
+    "simulated": true,
+    "createdAt": "2026-12-27T07:54:56.900Z",
+    "chainId": 97,
+    "protocol": "Flap Pool Launch (testnet preview)",
+    "portal": "0x000042108465206185A077Edc3F3fd2b49060000",
+    "previewUrl": "https://flap.sh/create/launcher?chain=bnb-testnet&factory=0x000000000000000000000000000000000000dEaD",
+    "factory": "0x000000000000000000000000000000000000dEaD",
+    "roundId": "dryrun-round-1",
+    "commitment": "0xd3f15a9055a214bd823441398bf1cd784f2b80d5371c9089f56bc59d0aa0993b",
+    "nullifier": "0x7508be28d513148094c08186edc097f093115320ce4d875b209bdeebee6ddcd3",
+    "reveal": {
+      "roundId": "dryrun-round-1",
+      "participant": "0x000000000000000000000000000000000000cafe",
+      "contributionWei": "10000000000000000",
+      "salt": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "commitCalldataPreview": {
+      "chainId": 97,
+      "to": "0x000042108465206185A077Edc3F3fd2b49060000",
+      "value": "0",
+      "calldata": "0x2d9bc0de000000000000000000000000000000000000000000000000000000000000dead00000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+      "calldataHash": "0x9ba01d9f611f584930f7dd0e230e82e40d9663ba62faa9330dc32ae010f4ad07",
+      "note": "SIMULATED — built locally, NOT broadcast. Mainnet requires Flap audit + Portal enablement."
+    },
+    "guards": [
+      "Commit phase publishes ONLY the commitment (keccak256 of roundId, participant, contributionWei, salt). Keep salt and participant private until reveal.",
+      "Use a fresh, previously unused wallet for this round so the participation is not linked to your main / KYC address.",
+      "Nullifier = keccak256(\"flap-private-participation|roundId|salt\") — record it to reject double participation in the same round.",
+      "What stays PUBLIC: launcher creation tx, any native BNB contributed on-chain, pool trades after launch. This hides the identity/intent link, not on-chain value.",
+      "Mainnet beta: never call Portal.newLauncher on mainnet until Flap has audited and enabled your factory. Use the BNB Chain Testnet preview URL only.",
+      "Create launchers ONLY via Portal.newLauncher (never call the factory directly). description() JSON must disclose fees and every revenue party. A launcher launches once (LauncherAlreadyLaunched).",
+      "Launcher sets (extensionID, extensionData) = LaunchExtensionHelper.encodeCreator(creator) so the launch event shows the real creator."
+    ],
+    "limits": [
+      "Testnet preview only — not a mainnet integration until Flap enables the factory.",
+      "No transaction is signed or sent by this scaffold."
+    ]
+  }
+}

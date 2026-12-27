@@ -1,0 +1,6 @@
+{
+  "mode": "dry-run",
+  "zec": {"manualApproval": false, "reviewRangeUSD": [1,5]},
+  "hinkal": {"manualApproval": false, "reviewRangeUSD": [1,5]},
+  "allowBroadcast": false
+}
