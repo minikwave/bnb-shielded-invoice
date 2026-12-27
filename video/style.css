@@ -39,3 +39,4 @@ footer a{font-weight:600;color:#d5e2ef}
 footer nav{display:flex;gap:22px}
 @media(max-width:960px){.grid{grid-template-columns:1fr}.heading{display:block}.meta{justify-content:flex-start;margin-top:12px}.chapters button{padding:15px 0}.wrap{width:min(92%,820px)}footer{margin-top:24px}.stage{border-radius:8px}}
 @media(max-width:580px){.wrap{width:91%}.logo span{display:none}.heading{padding:24px 0 20px}.open{font-size:14px}header{padding:15px 0}.meta{font-size:12px;gap:9px}h1{font-size:clamp(29px,8vw,38px)}footer{gap:12px}p{font-size:15px;margin-top:16px}.launch{width:47px}.launch svg{width:60%;height:60%}}
+footer nav{flex-wrap:wrap;row-gap:12px}
