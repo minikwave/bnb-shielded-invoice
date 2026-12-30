@@ -8,6 +8,17 @@
 
 [Open the offline demo](demo/index.html) · [Two-minute script](docs/DEMO.md) · [Privacy model](docs/PRIVACY_MODEL.md) · [Testnet evidence](docs/TESTNET.md)
 
+## Two public testnet cases · 30 December 2026 UTC
+
+**Can a sealed round allocate an asset that is already sold out?** Our local checker uses two other teams' public testnet transactions to exercise the safeguards. We did not launch either asset. The existing browser example still uses synthetic bids.
+
+| Case | On-chain input | What our code did |
+|---|---|---|
+| [OpenFour · MORE](docs/OPENFOUR_LAUNCH.md) | [Creation event](https://testnet.bscscan.com/tx/0x5930b568de88f2a5e665d56973c0951085dd2a05b28a2563dbc6a2307f0982b3), Core record and vault at [151525163](https://testnet.bscscan.com/block/151525163) | The vault had migrated and was sold out. We allocated zero to every bidder. A separate historical simulation used synthetic supply and rejected a reveal altered by one wei. [Capture](evidence/openfour-launch.json) |
+| [Flap · Shielded Launch](docs/flap-round.md) | [SHLD creation](https://testnet.bscscan.com/tx/0x8eb0a79e55332216b917c745e320b2c4a1250a42ca2078acc1b4ff1149effc2b), Portal event and launcher fields at [151525296](https://testnet.bscscan.com/block/151525296) | The helper reproduced the original call data. The factory was disabled at the read block. The 3 tBNB target sized a local 0.03 tBNB example without moving funds. [Capture](evidence/flap-round.json) |
+
+After installation, `node scripts/openfour-launch.mjs --replay` and `node --test tests/flap-round.test.mjs tests/openfour-launch.test.mjs` work offline. For fresh public reads run `node scripts/openfour-launch.mjs --live` and `node scripts/flap-round.mjs`. Neither command requires a signer. [Full Node test log](evidence/launch-tests.txt).
+
 ## Try it in a minute
 
 1. Choose **Reveal bid**. Bid 2 receives `216039123392180420` wei of the synthetic pool. Scroll to **Audit the allocation** for all six rows.
