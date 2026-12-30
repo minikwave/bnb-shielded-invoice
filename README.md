@@ -24,7 +24,19 @@ Each unit has 18 decimals. Once the valid requests fit within supply, each walle
 
 ### Four.meme integration boundary
 
-The Classic [Helper3 adapter](adapters/four.mjs) displays a synthetic asset label. A separate [OpenFour model](adapters/openfour-round.mjs) compares synthetic creation and runtime fields before binding the launch, allocation rules and deadlines to a round. Its local tests use a [fixture](adapters/openfour.fixture.json). The displayed round retains its original ID for reproducibility. No live token or module has been verified.
+The Classic [Helper3 adapter](adapters/four.mjs) displays a synthetic asset label. A separate [OpenFour model](adapters/openfour-round.mjs) compares synthetic creation and runtime fields before binding the launch, allocation rules and deadlines to a round. Its local tests use a [fixture](adapters/openfour.fixture.json). The displayed round retains its original ID for reproducibility. The browser uses no live token or module.
+
+### OpenFour testnet check · 30 December 2026 UTC
+
+[Local test run · 85/85 passed](evidence/integration-tests.txt) with Node.js 24.22.3.
+
+The [read-only adapter](docs/OPENFOUR_TESTNET.md) queried Registry and Core at [BSC testnet block 151519759](https://testnet.bscscan.com/block/151519759). The contracts referenced each other. The active Bonding V1 preset resolved five modules, and Core reported that the example token did not exist. The [six saved responses](evidence/openfour-testnet.json) bind a separate local round to that block and preset. Changing the second reveal by one atomic unit reduced valid bids from six to five and set that bid's allocation to zero.
+
+After installation, run `node scripts/openfour-testnet.mjs` for offline verification. The [capture instructions](docs/OPENFOUR_TESTNET.md) use unsigned reads. Bid acceptance and allocation run locally. The [second capture](evidence/openfour-followup.json) at [block 151520387](https://testnet.bscscan.com/block/151520387) produced a new round with the same five modules. Bid 2 again received zero after the altered reveal. No OpenFour token was issued or traded.
+
+### Flap Portal and factory check
+
+At [block 151520225](https://testnet.bscscan.com/block/151520225), three testnet RPCs agreed on the [Flap Portal and factory status](docs/FLAP-EVIDENCE.md). The v1.3.0 proxy and implementation matched the earlier capture. The example factory had no code and was disabled. This limits the existing round to a preview. See the [read-only comparison](evidence/flap-fixture.json) or run `node scripts/flap-fixture.mjs` to check a new finalized block.
 
 ### Separate invoice use case
 
@@ -35,7 +47,7 @@ A community treasury can also review an invoice without including its private te
 | Component | Result | What it establishes |
 | --- | --- | --- |
 | Original MVP | [52/52](evidence/original-52.txt) tests, [8/8](report/dryrun.summary.json) dry steps | Real NoirWallet adapter package with a mock provider. The synthetic txid and the mock chain label represent no network transaction |
-| Release regressions | [77/77 Node](evidence/allocation.tap), [7/7 Foundry](evidence/forge.txt) | 52 original + 10 adapter + 7 UI + 8 integration checks. Solidity adds seven tests including one with 256 fuzz cases |
+| Original release regressions | [77/77 Node](evidence/allocation.tap), [7/7 Foundry](evidence/forge.txt) | 52 original + 10 adapter + 7 UI + 8 integration checks. Solidity adds seven tests including one with 256 fuzz cases |
 | [ShieldedInvoiceAnchor.sol](contracts/ShieldedInvoiceAnchor.sol) | [BSC block 150882073](https://testnet.bscscan.com/block/150882073), matching 433-byte runtime on two RPCs | Temporary creation, timestamp readback and duplicate/zero rejection with a synthetic receipt. No persisted state |
 | [Flap Portal](adapters/flap.testnet.json) | Three BSC testnet RPCs agreed at [block 150879574](https://testnet.bscscan.com/block/150879574) on v1.3.0 and a 2,787-byte proxy | Existing [Pool Launch Portal](https://testnet.bscscan.com/address/0x000042108465206185A077Edc3F3fd2b49060000#code) read only. No launch |
 | [Four.meme](report/fourmeme-sim.json) | Six synthetic bids, 2.5 units allocated with a 0.8 cap. One altered reveal rejected | Local commit and reveal, no OpenFour transaction. The [Helper3 adapter](adapters/ADAPTERS.md) decodes a fixture for display |
@@ -97,7 +109,7 @@ The contract records the first timestamp per receipt hash. Its event exposes the
 
 ## Release scope
 
-The [HackQuest brief](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) allows for clearly labelled simulations subject to final rules. The next milestone is to test the [proposed OpenFour binding](docs/FOURMEME_SIM.md) against a verified deployment in an isolated environment. An actual launch, ZEC payment and Hinkal mainnet flow remain outside this demo.
+The [HackQuest brief](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) allows for clearly labelled simulations subject to final rules. The next milestone is to verify real launch events, vault phase and inventory for the [proposed OpenFour binding](docs/FOURMEME_SIM.md). An actual launch, ZEC payment and Hinkal mainnet flow remain outside this demo.
 
 [Original work and dependencies](docs/PRIOR_WORK.md) · [MIT license](LICENSE) · [Manual approval checklist](docs/HINKAL_APPROVAL_CHECKLIST.md) · [Flap design](docs/FLAP_PRIVATE_PARTICIPATION.md)
 

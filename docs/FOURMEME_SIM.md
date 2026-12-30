@@ -14,7 +14,7 @@ For the altered case, eligible bids total 2393761121713836207 wei. Bid 4 asks fo
 
 The published amounts and deterministic salts provide no real confidentiality. A real system would need private fresh randomness, authenticated inclusion, explicit reveal deadlines and a non-reveal rule. Public senders and timing may reveal participation even before the amounts are disclosed. After reveal a reviewer should be able to reproduce the final shares. One user splitting across wallets remains a risk.
 
-The new read-only Helper3 adapter decodes asset metadata from a fixture. It feeds both the invoice dry run and the round display. The asset label does not affect the bids. No live Helper3 or OpenFour interaction is claimed.
+The new read-only Helper3 adapter decodes asset metadata from a fixture. It feeds both the invoice dry run and the round display. The asset label does not affect the bids. This browser fixture makes no live calls. The separate [OpenFour testnet check](OPENFOUR_TESTNET.md) reads the Registry, Core and preset, then tests the allocation rules locally.
 
 ## OpenFour launch binding
 

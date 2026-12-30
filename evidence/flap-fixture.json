@@ -1,0 +1,61 @@
+{
+  "portal": {
+    "observedAt": "2026-12-30T15:50:57.915Z",
+    "network": "BSC testnet",
+    "chainId": 97,
+    "target": "Flap Pool Launch Portal",
+    "mode": "read-only",
+    "txHash": null,
+    "block": 151520225,
+    "blockTag": "0x90803e1",
+    "blockHash": "0x56c3b62633f0d11180606de67ef5961bba35d0380029b5a72d080ccde0702864",
+    "blockTime": "2026-12-30T15:50:56.000Z",
+    "proxy": {
+      "address": "0x000042108465206185A077Edc3F3fd2b49060000",
+      "bytes": 2787,
+      "sha256": "744120f1c7a1a69e4d61b788c6ab2037efdb2d1eb428cfbf95c4c9f268b6d25f"
+    },
+    "version": "v1.3.0",
+    "implementation": {
+      "address": "0x1918b818cb7b175b23e643660da77ca827b74d14",
+      "bytes": 19040,
+      "sha256": "9c00a0d3fe137706e4341da0c68d865f6ee371116f4eff7731291d937d035143"
+    },
+    "endpoints": [
+      {
+        "url": "https://bsc-testnet-dataseed.bnbchain.org",
+        "finalizedAtStart": 151520225
+      },
+      {
+        "url": "https://bsc-testnet.bnbchain.org",
+        "finalizedAtStart": 151520225
+      },
+      {
+        "url": "https://bsc-prebsc-dataseed.bnbchain.org",
+        "finalizedAtStart": 151520225
+      }
+    ],
+    "allReadingsMatch": true,
+    "explorer": {
+      "address": "https://testnet.bscscan.com/address/0x000042108465206185A077Edc3F3fd2b49060000#code",
+      "block": "https://testnet.bscscan.com/block/151520225"
+    }
+  },
+  "comparison": {
+    "priorBlock": 150879574,
+    "sameProxy": true,
+    "sameVersion": true,
+    "sameImplementation": true
+  },
+  "factory": {
+    "roundId": "dryrun-round-1",
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "calldata": "0xa42ee793000000000000000000000000000000000000000000000000000000000000dead",
+    "codeBytes": 0,
+    "raw": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002710",
+    "enabled": false,
+    "multiplierBps": 10000,
+    "matchingEndpoints": 3,
+    "mode": "preview only"
+  }
+}
