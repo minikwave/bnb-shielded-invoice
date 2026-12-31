@@ -43,8 +43,12 @@ On 27 December the project added an interactive six-row allocation audit, a hypo
   license** yet (README: "license pending a maintainer decision") — so its code
   is NOT copied or vendored into this repo.
 
-## Alpha stubs — explicitly labelled
+## Third-party testnet examples added on 31 December
+
+The [OpenBell guest flow](https://github.com/sidecoo/openbell/blob/d673ded217b15ee83f0308b80842b8daf1d3c82b/scripts/live-chain97/verify-guest-loop.mjs) supplied the auction, two automated counterparties and settlement. We participated once and built [a read-only check](OPENBELL.md) for the order, execution and claim. The separate [STRAW5 entry](STRAW-FUNDING.md) used Long Straw’s launcher on Flap. Neither project runs inside the six-bid simulation.
+
+## Original simulation and previews
 
 - Hinkal: pre-approval gate + checklist only — **no funds, no execution code**.
-- Flap: testnet preview URL/calldata + commit-reveal plan — **no transaction**.
+- Flap: the SHLD preview only builds calldata. The STRAW5 ticket has a separate testnet receipt.
 - Four.meme: sealed-bid **simulation only** (synthetic data).

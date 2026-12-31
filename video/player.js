@@ -1,4 +1,4 @@
-const captions = [[0, 5.92, "Can a bidder change a sealed offer? Try it in this Four.meme simulation."], [6, 10.92, "Six synthetic bidders share 2.5 units. Each bidder can receive up to 0.8."], [11, 12.92, "Reveal bid 2."], [13, 17.92, "The recorded reveal matches the commitment. All six bids pass."], [18, 22.92, "The browser assigns bid 2 about 0.216 units."], [23, 24.92, "Now add one wei."], [25, 29.92, "The amount now ends in 009. The commitment stays the same, so the reveal fails."], [30, 34.92, "Check row 2. Its entire allocation drops to zero."], [35, 39.92, "Bid 4 reaches the 0.8 cap. Unused units stay in the pool."], [40, 41.92, "Open Review evidence."], [42, 47.92, "A separate Solidity test used a temporary contract on BSC testnet. It accepted a 0.4-unit reveal."], [48, 49.92, "Add one wei here too."], [50, 53.92, "The contract rejected the change."], [54, 55.92, "Repeat a valid reveal."], [56, 59.92, "The second attempt failed. A bid can count only once."], [60, 61.92, "Choose OpenFour."], [62, 65.92, "The MORE vault had sold out. Zero units remained."], [66, 67.92, "Choose Compare Cores."], [68, 72.92, "At block 151,661,260, the official Core had no record of MORE."], [73, 77.92, "The Core that emitted the launch event had a matching record at the same block."], [78, 79.92, "Open Recent checks."], [80, 84.92, "At block 151,662,654, MORE was still sold out."], [85, 86.92, "Switch to Flap."], [87, 91.92, "SHLD required six commitments of 0.5 tBNB each."], [92, 94.92, "Our sample was only 0.03 tBNB."], [95, 97.92, "We skipped the SHLD deposit."], [98, 99.92, "Now select STRAW5."], [100, 103.92, "Long Straw runs this separate draw on Flap’s BSC testnet."], [104, 109.92, "We paid 500 test USD and 0.0004 tBNB, plus gas. The token allowance fell to zero."], [110, 113.92, "Block 151,680,463 confirms entry 13."], [114, 119.92, "The draw had six seats. The result and our claim were still pending at capture."]];
+const captions = [[0, 4.92, "Can a bidder change a sealed offer? Try this Four.meme simulation."], [5, 8.92, "Six bidders share 2.5 units. Each can receive up to 0.8."], [9, 10.92, "Reveal bid 2."], [11, 15.92, "All six sample bids pass. Bid 2 matches its commitment."], [16, 19.92, "The browser assigns bid 2 about 0.216 units."], [20, 21.92, "Now add one wei."], [22, 25.92, "The commitment stays the same. The new amount fails the check."], [26, 29.92, "Check row 2. Its allocation drops to zero."], [30, 33.92, "Bid 4 reaches the cap of 0.8 units."], [34, 35.92, "Open Review evidence."], [36, 40.92, "A temporary Solidity contract on BSC testnet accepted a 0.4-unit reveal."], [41, 42.92, "Add one wei here too."], [43, 45.92, "The contract rejected the change."], [46, 47.92, "Repeat a valid reveal."], [48, 51.92, "The second attempt failed. A bid can count only once."], [52, 53.92, "Choose OpenFour."], [54, 56.92, "The MORE vault had sold out."], [57, 58.92, "Compare the two Cores."], [59, 62.92, "The official Core had no record of MORE at block 151,661,260."], [63, 66.92, "The Core that launched MORE had a match at that same block."], [67, 68.92, "Open Recent checks."], [69, 71.92, "MORE still had zero units available."], [72, 73.92, "Switch to Flap."], [74, 77.92, "SHLD required six commitments of 0.5 tBNB each."], [78, 80.92, "Our 0.03 tBNB sample fell short. We skipped SHLD."], [81, 82.92, "Now select STRAW5."], [83, 86.92, "We entered a separate draw run by Long Straw on Flap."], [87, 91.92, "Our ticket cost 500 test USD and 0.0004 tBNB, plus gas."], [92, 95.92, "Block 151,680,463 confirms entry 13. The draw was pending."], [96, 97.92, "Choose OpenBell."], [98, 102.92, "In this third-party testnet demo, our guest submitted buy order 0."], [103, 107.92, "OpenBell settled batch 1. OpenFour recorded the purchase."], [108, 112.92, "The claim for order 0 took two steps. Follow both transaction links."], [113, 114.92, "Two nodes confirmed the claim."], [115, 119.92, "Only our local receipt showed a positive fill. Public logs show the batch purchase."]];
 'use strict';
 const video = document.querySelector('video');
 const launch = document.querySelector('.launch');
@@ -33,6 +33,18 @@ for (const button of chapters) button.addEventListener('click', () => {
 });
 video.addEventListener('timeupdate', update);
 video.addEventListener('seeked', update);
+// Select a chapter without starting autoplay or making any network request for evidence.
+function cueFromLink() {
+  const name = location.hash.slice(1);
+  const t = name === 'straw5' ? 81 : name === 'openbell' ? 96 : undefined;
+  if (t === undefined || video.readyState < 1) return;
+  video.currentTime = t;
+  if (!video.ended) launch.hidden = !video.paused;
+  update();
+}
+video.addEventListener('loadedmetadata', cueFromLink, {once:true});
+window.addEventListener('hashchange', cueFromLink);
+cueFromLink();
 update();
 nav.hidden = false;
 launch.hidden = !!video.error || !video.paused;

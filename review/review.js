@@ -2,6 +2,7 @@
 // All displayed scenarios come from a local, generated file. Nothing is posted.
 (() => {
   const id = name => document.getElementById(name);
+  const defaultIntro = id('intro').textContent;
   const make = (tag, text, className) => {
     const e = document.createElement(tag);
     if (text != null) e.textContent = text;
@@ -22,19 +23,34 @@
   function showGroup(index, initial = 0) {
     const group = reviewCases[index];
     mark(id('groups'), index);
+    id('intro').textContent = group.intro || defaultIntro;
+    id('choices').hidden = group.cases.length === 1;
     id('question').textContent = group.question;
     function showCase(selected) {
       const item = group.cases[selected];
       mark(id('choices'), selected);
       const ticket = group.id === 'flap' && item.label === 'STRAW5';
       id('receipt').hidden = !ticket;
-      document.querySelector('h1').textContent = ticket ? 'STRAW5 ticket receipt' : group.id === 'flap' ? 'Flap launch records' : group.id === 'inventory' ? 'OpenFour inventory' : 'Which bids survive?';
+      document.querySelector('h1').textContent = group.heading || (ticket ? 'STRAW5 ticket receipt' : group.id === 'flap' ? 'Flap launch records' : group.id === 'inventory' ? 'OpenFour inventory' : 'Which bids survive?');
       if (group.id === 'flap') history.replaceState(null, '', ticket ? '#straw5' : '#flap');
-      id('steps').replaceChildren(...item.steps.map(([title, detail], i) => {
+      id('steps').replaceChildren(...item.steps.map(([title, detail, receipts], i) => {
         const line = make('div', null, 'step');
         const number = make('span', '0' + (i + 1), 'num');
         const body = make('div');
         body.append(make('h3', title), make('p', detail));
+        if (receipts) {
+          const links = make('div', null, 'tx-links');
+          for (const {label, url, block} of receipts) {
+            const link = make('a', label + ' ↗');
+            link.href = url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.title = label + ' on BscScan · Block ' + block.toLocaleString('en-US');
+            link.setAttribute('aria-label', link.title);
+            links.append(link);
+          }
+          body.append(links);
+        }
         line.append(number, body);
         return line;
       }));

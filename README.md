@@ -4,9 +4,23 @@
 
 **Can a bidder change an offer after seeing the competition?** In this Four.meme launch simulation, six bidders commit to their amounts before anyone reveals. A reviewer can change bid 2 by one wei and see exactly who receives each share of a 2.5-unit pool.
 
+## Follow one guest order through settlement
+
+**[Trace OpenBell order 0](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#openbell)** · [Six transaction receipts](docs/OPENBELL.md) · [Public record](evidence/openbell-guest.json) · [Watch at 01:36](https://minikwave.github.io/bnb-shielded-invoice/video/#openbell)
+
+We joined [OpenBell’s guest auction](https://github.com/sidecoo/openbell/blob/d673ded217b15ee83f0308b80842b8daf1d3c82b/scripts/live-chain97/verify-guest-loop.mjs) on BSC testnet. OpenBell supplied two demo orders alongside our guest bid. Shielded Invoice checks how the public receipts fit together. You can inspect the results without connecting a wallet.
+
+| Question | Evidence from 31 December 2026 |
+| --- | --- |
+| Whose order was it? | The [buy order](https://testnet.bscscan.com/tx/0xb018daf89e9160861a40cc26b8cff393ce8ae78d009174aeb5a3f89413d4608b) assigned ID 0 to the sender. The stored order owner matched. |
+| Did the batch trade? | OpenBell [settled batch 1](https://testnet.bscscan.com/tx/0x1725487c9e22e931f62d78cd0f6aeaf1fd63a1c3acb6486f30579c4b216bb5cf). The [execution](https://testnet.bscscan.com/tx/0xb4ef6448b59d0273a2eab5e02e8a8823f610eca26f17866d581d191efdc5d074) recorded a purchase on OpenBell’s OpenFour Core for the same token. |
+| Did order 0 reach claim? | The [claim](https://testnet.bscscan.com/tx/0x33bc2e1c26ed5d4de64695c74cab19e492e1aa29f111308fe99d054344ef9e9b) emitted `Claimed(0, false)`. Both nodes confirmed `receipt(0).claimed = true` at block 151684003. |
+
+Only the original guest session could confirm a positive individual fill from its decrypted receipt. The public evidence establishes the batch purchase and claim status. The [read-only verifier](scripts/openbell-guest.mjs) never requests a key or places an order. Our six-bid simulation, OpenBell's guest auction and Long Straw's draw are independent.
+
 ## What the ticket receipt proves
 
-**[Inspect entry 13](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#straw5)** · [Open the transaction](https://testnet.bscscan.com/tx/0x3b99553a5e355e256ca678bfce58e4158763b510cf2a8276663073548657aa33) · [Watch the walkthrough](https://minikwave.github.io/bnb-shielded-invoice/video/) at 01:38
+**[Inspect entry 13](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#straw5)** · [Open the transaction](https://testnet.bscscan.com/tx/0x3b99553a5e355e256ca678bfce58e4158763b510cf2a8276663073548657aa33) · [Watch at 01:21](https://minikwave.github.io/bnb-shielded-invoice/video/#straw5)
 
 We used a dedicated BSC testnet wallet to enter [Long Straw’s STRAW5 draw](https://sontrh.github.io/long-straw/#/draw/0x5dc57579028b8ed1705083ec72a00b2698538e65) on Flap. On 31 December 2026 at 11:55:05 UTC, the launcher accepted our ticket in block 151680463. Shielded Invoice checks the evidence. The Long Straw team built the launcher.
 
@@ -42,7 +56,7 @@ Open [review/index.html](review/index.html) in a local checkout or choose **Revi
 
 Our [Solidity probe](contracts/OpenFourBidProbe.sol) ran as a temporary contract in two unsigned BSC testnet calls at [block 151599172](https://testnet.bscscan.com/block/151599172). Both returned identical results. The probe rejected a commitment against the sold-out third-party vault. Its synthetic bid book accepted the correct reveal once and rejected altered, duplicate and out-of-window operations. Nothing was deployed or traded.
 
-[Reproduction guide](docs/OPENFOUR-EVM.md) · [Captured EVM results](evidence/openfour-evm.json) · [Earlier Node suite · 101 passed](evidence/review-tests.txt). Run `node scripts/openfour-evm.mjs --replay` to verify the stored responses, and `node scripts/build-review.mjs` to refresh the eleven review examples. The [hosted comparison](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#inventory) and [Flap scenarios](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#flap) replay the selected records without a wallet. The [Foundry suite](evidence/review-foundry.txt) runs ten checks with `forge test --offline` and solc 0.8.28, including two independent bidders and 256 randomized amount cases.
+[Reproduction guide](docs/OPENFOUR-EVM.md) · [Captured EVM results](evidence/openfour-evm.json) · [Earlier Node suite · 101 passed](evidence/review-tests.txt). Run `node scripts/openfour-evm.mjs --replay` to verify the stored responses, and `node scripts/build-review.mjs` to refresh the twelve review examples. The [hosted comparison](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#inventory) and [Flap scenarios](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#flap) replay the selected records without a wallet. The [Foundry suite](evidence/review-foundry.txt) runs ten checks with `forge test --offline` and solc 0.8.28, including two independent bidders and 256 randomized amount cases.
 
 **Six-bid simulation.** Node verifies synthetic commitments. The browser replays those results and computes all six allocations using the same integer algorithm. The full example is public, including the amounts. The simulator launches no tokens. It needs no wallet, funds or OpenFour connection.
 
@@ -110,6 +124,8 @@ A community treasury can also review an invoice without including its private te
 
 | Component | Result | What it establishes |
 | --- | --- | --- |
+| [OpenBell guest order](docs/OPENBELL.md) | Six BSC testnet transactions across one guest auction | Order 0, execution of batch 1 and a recorded claim. Individual fill information stayed local |
+| [Long Straw on Flap](docs/STRAW-FUNDING.md) | Ticket 13 on BSC testnet | The launcher accepted the entry. The recorded draw was pending |
 | Original MVP | [52/52](evidence/original-52.txt) tests, [8/8](report/dryrun.summary.json) dry steps | Real NoirWallet adapter package with a mock provider. The synthetic txid and the mock chain label represent no network transaction |
 | Original release regressions | [77/77 Node](evidence/allocation.tap), [7/7 Foundry](evidence/forge.txt) | 52 original + 10 adapter + 7 UI + 8 integration checks. Solidity adds seven tests including one with 256 fuzz cases |
 | [ShieldedInvoiceAnchor.sol](contracts/ShieldedInvoiceAnchor.sol) | [BSC block 150882073](https://testnet.bscscan.com/block/150882073), matching 433-byte runtime on two RPCs | Temporary creation, timestamp readback and duplicate/zero rejection with a synthetic receipt. No persisted state |
@@ -161,6 +177,10 @@ flowchart LR
   B --> T["Timestamp and error checks"]
   A --> U1["Separate anchor preview"]
   L["Flap Portal on BSC 97"] --> M["Separate code and version check"]
+  O["OpenBell guest auction on BSC 97"] --> X["Check order, batch and claim"]
+  W["Long Straw draw on BSC 97"] --> Y["Check ticket and allowance"]
+  X --> G["Read-only evidence review"]
+  Y --> G
 ```
 
 ## Public and private information

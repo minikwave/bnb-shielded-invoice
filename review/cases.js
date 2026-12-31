@@ -321,5 +321,77 @@ const reviewCases = [
         "measure": "0.03 tBNB · simulated"
       }
     ]
+  },
+  {
+    "id": "openbell",
+    "label": "OpenBell",
+    "heading": "OpenBell guest auction",
+    "intro": "Follow our guest order through a third-party practice auction. Each link opens a public BSC testnet transaction.",
+    "question": "What can the six receipts prove?",
+    "files": [
+      [
+        "Guest auction record",
+        "openbell-guest"
+      ]
+    ],
+    "boundary": "31 Dec 2026 · OpenBell ran this auction with its own OpenFour Core. Shielded Invoice did not execute the trade. The STRAW5 draw is separate.",
+    "cases": [
+      {
+        "label": "Guest order",
+        "steps": [
+          [
+            "Guest buy order 0",
+            "OpenBell registered the token. The order book recorded our guest as the buyer.",
+            [
+              {
+                "label": "Launch",
+                "url": "https://testnet.bscscan.com/tx/0xb9cf3747a66388170e471595613401b67f38c35b353607632776765c6822bc80",
+                "block": 151683035
+              },
+              {
+                "label": "Submit buy",
+                "url": "https://testnet.bscscan.com/tx/0xb018daf89e9160861a40cc26b8cff393ce8ae78d009174aeb5a3f89413d4608b",
+                "block": 151683126
+              }
+            ]
+          ],
+          [
+            "Batch 1 settled and executed",
+            "The order book and OpenFour both recorded a purchase of the same token.",
+            [
+              {
+                "label": "Settle",
+                "url": "https://testnet.bscscan.com/tx/0x1725487c9e22e931f62d78cd0f6aeaf1fd63a1c3acb6486f30579c4b216bb5cf",
+                "block": 151683427
+              },
+              {
+                "label": "Execute",
+                "url": "https://testnet.bscscan.com/tx/0xb4ef6448b59d0273a2eab5e02e8a8823f610eca26f17866d581d191efdc5d074",
+                "block": 151683480
+              }
+            ]
+          ],
+          [
+            "Claim for order 0",
+            "The claim matched our order. The contract marked the receipt as claimed.",
+            [
+              {
+                "label": "Prepare claim",
+                "url": "https://testnet.bscscan.com/tx/0x56d8664715b4f9239128ac19c0136f3ce0c7869e920791f67d16b72b41ad16e7",
+                "block": 151683493
+              },
+              {
+                "label": "Claim",
+                "url": "https://testnet.bscscan.com/tx/0x33bc2e1c26ed5d4de64695c74cab19e492e1aa29f111308fe99d054344ef9e9b",
+                "block": 151683499
+              }
+            ]
+          ]
+        ],
+        "verdict": "Claim recorded",
+        "why": "The public receipts show a batch purchase and our claim. Only the local guest session confirmed a positive fill for our order.",
+        "measure": "Order 0 · Batch 1"
+      }
+    ]
   }
 ];

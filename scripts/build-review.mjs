@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { verifyEntry } from './straw5-entry.mjs';
+import { verifyGuest } from './openbell-guest.mjs';
 import { check as checkEntries } from './flap-entries.mjs';
 import { check as checkMarkets } from './flap-status.mjs';
 import { validate as flapWindow } from './flap-window.mjs';
@@ -20,6 +21,13 @@ export function buildCases(load = read) {
   assert.ok(open.active && open.createEnabled && !open.fixtureTokenExists);
   assert.equal(Object.keys(open.modules).length,5);
   const scan = reviewWindow(load('openfour-window'));
+  const guest = verifyGuest(load('openbell-guest'));
+  const {evidence, checks} = guest.publicVerification;
+  const guestLink = (step, label) => {
+    const tx = evidence.find(row => row.step === step);
+    assert.equal(tx.url, 'https://testnet.bscscan.com/tx/' + tx.txHash);
+    return {label, url: tx.url, block: tx.block};
+  };
   const entry = verifyEntry(load('straw5-entry'));
   assert.equal(entry.entryTx, '0x3b99553a5e355e256ca678bfce58e4158763b510cf2a8276663073548657aa33');
   assert.equal(entry.entered, true);
@@ -95,7 +103,21 @@ export function buildCases(load = read) {
         ['Size a sample request','One percent of the recorded 3 tBNB target is 0.03 tBNB.'],
         ['Bind the round','The local commitment ties the example to this launcher and creation event.'],
         ['Reuse it elsewhere','A different round or amount failed the local check. A repeat also failed.']
-      ],'Reuse blocked','No contribution left a wallet. The check only compared synthetic input with the recorded launch terms.','0.03 tBNB · simulated')]}
+      ],'Reuse blocked','No contribution left a wallet. The check only compared synthetic input with the recorded launch terms.','0.03 tBNB · simulated')]},
+    {id:'openbell',label:'OpenBell',heading:'OpenBell guest auction',
+      intro:'Follow our guest order through a third-party practice auction. Each link opens a public BSC testnet transaction.',
+      question:'What can the six receipts prove?',
+      files:[['Guest auction record','openbell-guest']],
+      boundary:'31 Dec 2026 · OpenBell ran this auction with its own OpenFour Core. Shielded Invoice did not execute the trade. The STRAW5 draw is separate.',
+      cases:[scenario('Guest order',[
+        ['Guest buy order ' + checks.orderId, 'OpenBell registered the token. The order book recorded our guest as the buyer.',
+          [guestLink('launch','Launch'), guestLink('submitBuy','Submit buy')]],
+        ['Batch ' + checks.batch + ' settled and executed', 'The order book and OpenFour both recorded a purchase of the same token.',
+          [guestLink('settle','Settle'), guestLink('execute','Execute')]],
+        ['Claim for order ' + checks.orderId, 'The claim matched our order. The contract marked the receipt as claimed.',
+          [guestLink('prepareClaim','Prepare claim'), guestLink('claim','Claim')]]
+      ],'Claim recorded','The public receipts show a batch purchase and our claim. Only the local guest session confirmed a positive fill for our order.',
+        'Order ' + checks.orderId + ' · Batch ' + checks.batch)]}
   ];
 }
 
