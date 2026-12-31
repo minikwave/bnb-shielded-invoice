@@ -1,0 +1,59 @@
+'use strict';
+// All displayed scenarios come from a local, generated file. Nothing is posted.
+(() => {
+  const id = name => document.getElementById(name);
+  const make = (tag, text, className) => {
+    const e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (className) e.className = className;
+    return e;
+  };
+  function choices(target, items, choose) {
+    target.replaceChildren(...items.map((item, i) => {
+      const button = make('button', item.label);
+      button.type = 'button';
+      button.addEventListener('click', () => choose(i));
+      return button;
+    }));
+  }
+  function mark(target, index) {
+    Array.from(target.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  }
+  function showGroup(index) {
+    const group = reviewCases[index];
+    mark(id('groups'), index);
+    id('question').textContent = group.question;
+    function showCase(selected) {
+      const item = group.cases[selected];
+      mark(id('choices'), selected);
+      id('steps').replaceChildren(...item.steps.map(([title, detail], i) => {
+        const line = make('div', null, 'step');
+        const number = make('span', '0' + (i + 1), 'num');
+        const body = make('div');
+        body.append(make('h3', title), make('p', detail));
+        line.append(number, body);
+        return line;
+      }));
+      id('sources').replaceChildren(make('span','Evidence','label'), ...group.files.map(([label, path]) => {
+        const link = make('a', label + ' ↗');
+        link.href = '../evidence/' + path + '.json';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        return link;
+      }));
+      id('verdict').textContent = item.verdict;
+      id('why').textContent = item.why;
+      id('measure').textContent = item.measure;
+      id('detail').textContent = group.boundary;
+    }
+    choices(id('choices'), group.cases, showCase);
+    showCase(0);
+  }
+  choices(id('groups'), reviewCases, i => {
+    history.replaceState(null, '', '#' + reviewCases[i].id);
+    showGroup(i);
+  });
+  const fromURL = () => showGroup(Math.max(0, reviewCases.findIndex(g => g.id === location.hash.slice(1))));
+  window.addEventListener('hashchange', fromURL);
+  fromURL();
+})();

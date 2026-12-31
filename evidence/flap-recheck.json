@@ -1,0 +1,57 @@
+{
+  "schema": "flap-round/v1",
+  "observedAt": "2026-12-31T03:09:29.698Z",
+  "chainId": 97,
+  "rpc": "https://bsc-testnet.bnbchain.org",
+  "portal": "0x000042108465206185A077Edc3F3fd2b49060000",
+  "externalSource": "https://github.com/gaengji7512/flap-shielded-launch/blob/main/README.md",
+  "externalCreation": {
+    "thirdParty": true,
+    "txHash": "0x8eb0a79e55332216b917c745e320b2c4a1250a42ca2078acc1b4ff1149effc2b",
+    "block": 150114662,
+    "blockHash": "0xbeda7b4949c6961429c97274757b8bbf700261adfc68a241fd43343d66083780",
+    "event": "FlapNewLauncherCreated",
+    "logIndex": 5,
+    "launcher": "0x8D85185C003399Af0c75e1946fE68C0a111c5916",
+    "factory": "0xA7e901f89b46d771E83Cce30C93CEcbB431bA5DB",
+    "valueWei": "5000000000000000",
+    "payloadBytes": 512,
+    "calldataHash": "0x28007064c37bdbbe8261a36236d432fb7bddb2cc8b5bd1e7a512797d9cb8dad3",
+    "localCalldataMatches": true,
+    "localPreviewValueWei": "0"
+  },
+  "state": {
+    "block": 151610520,
+    "blockHash": "0xa6a4a6d8e85556277c32a1cb98ddf36b13073654bb1edaf54fd225f4df8398d3",
+    "registeredFactory": "0xA7e901f89b46d771E83Cce30C93CEcbB431bA5DB",
+    "version": "lf-v1",
+    "factoryBytes": 6357,
+    "launcherBytes": 82,
+    "enabled": false,
+    "multiplierBps": 10000,
+    "featureFlags": "0",
+    "creationPauseBit": false,
+    "saltLockFeeWei": "5000000000000000",
+    "descriptionMatchesEventTerms": true,
+    "terms": {
+      "v": 1,
+      "symbol": "SHLD",
+      "quoteToken": "0x0000000000000000000000000000000000000000",
+      "targetRaise": "3000000000000000000",
+      "poolTokenRatio": "500000000000000000"
+    }
+  },
+  "local": {
+    "simulated": true,
+    "txHash": null,
+    "roundId": "flap:97:0x8D85185C003399Af0c75e1946fE68C0a111c5916:0x8eb0a79e55332216b917c745e320b2c4a1250a42ca2078acc1b4ff1149effc2b",
+    "contributionWei": "30000000000000000",
+    "commitment": "0x61834350898508d6f7bcb5999257927c479f7cc689d3bce092f329085256f4b6",
+    "nullifier": "0xaad06680ce1865bd23885f2f7b4f5d8e2bacd478804863cec1dcabb2873d664b",
+    "changedAmountRejected": true,
+    "changedRoundRejected": true,
+    "validAccepted": true,
+    "repeatRejected": true,
+    "previewCalldataHash": "0x28007064c37bdbbe8261a36236d432fb7bddb2cc8b5bd1e7a512797d9cb8dad3"
+  }
+}

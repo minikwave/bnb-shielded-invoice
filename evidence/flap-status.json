@@ -1,0 +1,64 @@
+{
+  "schema": "flap-status/v1",
+  "chainId": 97,
+  "rpc": "https://bsc-testnet-rpc.publicnode.com",
+  "portal": "0x000042108465206185A077Edc3F3fd2b49060000",
+  "block": 151663417,
+  "blockHash": "0xe99a9f49190abfa7b3380b1ce228e73aa5d588d6ceb437b432c62f3ebbe66b4e",
+  "blockTime": "2026-12-31T09:47:02.000Z",
+  "fromBlock": 151657593,
+  "reserved": [
+    {
+      "symbol": "SHLD",
+      "token": "0x5398fa242f6ef0fea878b176c80536921cd87777",
+      "codeBytes": 0,
+      "result": "LaunchTokenNotFound"
+    },
+    {
+      "symbol": "JJJJ",
+      "token": "0xe09ba0eb0059b9adf4e6971c154cac31dc547777",
+      "codeBytes": 0,
+      "result": "LaunchTokenNotFound"
+    }
+  ],
+  "unlinked": [
+    "FEW",
+    "STRAW5"
+  ],
+  "dex": [
+    {
+      "symbol": "STRAW1",
+      "token": "0x0de847e68c9ac6256302c0ab8765e15e44147777",
+      "block": 151660306,
+      "txHash": "0x94115dd79372d60b7dd043f7327f20ee399eb6cef0bc491fcb31a6ea3aec3d8e",
+      "status": 4,
+      "pool": "0xbbc9c586ba5ea2937d1f6507c9ca9f184ef90212",
+      "poolQuote": "3000000000000000000000"
+    },
+    {
+      "symbol": "STRAW2",
+      "token": "0xa72c8fa7daa2851103107ea5f07e39a56d2c7777",
+      "block": 151660451,
+      "txHash": "0x7c26e670452071cb2074d96f1783b6b48947953322f01702a10325633c6cfba2",
+      "status": 4,
+      "pool": "0x1c3961b6f137837a5279919acf5f38a66f6d775b",
+      "poolQuote": "3000000000000000000000"
+    },
+    {
+      "symbol": "SEEN",
+      "token": "0xbc8e3eb44e25110801f6b559afec6e9799877777",
+      "block": 151661091,
+      "txHash": "0x5d0efa447d990755225cd432282ab8253ea8fcdcd5ca05dbb1bed12fa1d7af66",
+      "status": 4,
+      "pool": "0x03129ceb95820ea823dbb3d72c132c2ee6ca15c2",
+      "poolQuote": "2000000000000000000000"
+    }
+  ],
+  "quoteEnabled": {
+    "native": true,
+    "testUSD": true
+  },
+  "participationConfirmed": false,
+  "txHash": null,
+  "source": "https://docs.flap.sh/en/flap/v2/developers/pool-launch/build-an-indexer"
+}
