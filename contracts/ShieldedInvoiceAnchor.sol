@@ -5,9 +5,8 @@ pragma solidity ^0.8.24;
 /// @notice Anchors a Shielded Invoice receipt hash on BNB Chain so anyone can
 ///         verify that a receipt existed at a certain time — without learning
 ///         the invoice amount, the recipient, or the payer.
-/// @dev    NOT deployed. Source only (no compiler run, no key, no funds).
-///         Permissionless: anyone may anchor a receiptHash once. The contract
-///         stores no amount, no address, no memo — only two 32-byte hashes.
+/// @dev    Permissionless. The first writer sets the receipt timestamp.
+///         The event makes both hashes and the writer address public.
 contract ShieldedInvoiceAnchor {
     error AlreadyAnchored(bytes32 receiptHash);
     error ZeroHash();

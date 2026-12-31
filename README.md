@@ -4,6 +4,8 @@
 
 **Can a bidder change an offer after seeing the competition?** In this Four.meme launch simulation, six bidders commit to their amounts before anyone reveals. A reviewer can change bid 2 by one wei and see exactly who receives each share of a 2.5-unit pool.
 
+**BSC testnet** · [Our timestamp contract](https://testnet.bscscan.com/address/0x201b71b83e49efd540f20ad5eb8ba277b1766afa) · [Deployment](https://testnet.bscscan.com/tx/0xa0ab9ab44084a25ebc9427ce40c9dcf5a8de29f2fe5b3b776f40a54caa3c3a13) · [Synthetic receipt anchor](https://testnet.bscscan.com/tx/0x71933306b48e96ef77d653a580bf74ae38c8510c47a4164c20122904bc6bc172) · [Verify both transactions](docs/TESTNET.md). This contract timestamps a mock invoice. The six-bid auction remains simulated.
+
 ## Follow one guest order through settlement
 
 **[Trace OpenBell order 0](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#openbell)** · [Six transaction receipts](docs/OPENBELL.md) · [Public record](evidence/openbell-guest.json) · [Watch at 01:36](https://minikwave.github.io/bnb-shielded-invoice/video/#openbell)
@@ -118,7 +120,7 @@ At [block 151520225](https://testnet.bscscan.com/block/151520225), three testnet
 
 ### Separate invoice use case
 
-A community treasury can also review an invoice without including its private terms in a proposed public record. Select **Public anchor** to compare the two hashes from the [mock ZEC receipt](report/dryrun.receipt.json) with the [BSC testnet simulation](evidence/anchor-simulation.json). The anchor has no persistent address or transaction hash. ZEC and Hinkal stay locked.
+A community treasury can also review an invoice without including its private terms in a proposed public record. Select **Public anchor** to compare the two hashes from the [mock ZEC receipt](report/dryrun.receipt.json) with the [initial simulation](evidence/anchor-simulation.json). We subsequently recorded these hashes on [BSC testnet](evidence/anchor-testnet.json). The browser preview stays local. ZEC and Hinkal remain locked.
 
 ## What ran
 
@@ -128,7 +130,7 @@ A community treasury can also review an invoice without including its private te
 | [Long Straw on Flap](docs/STRAW-FUNDING.md) | Ticket 13 on BSC testnet | The launcher accepted the entry. The recorded draw was pending |
 | Original MVP | [52/52](evidence/original-52.txt) tests, [8/8](report/dryrun.summary.json) dry steps | Real NoirWallet adapter package with a mock provider. The synthetic txid and the mock chain label represent no network transaction |
 | Original release regressions | [77/77 Node](evidence/allocation.tap), [7/7 Foundry](evidence/forge.txt) | 52 original + 10 adapter + 7 UI + 8 integration checks. Solidity adds seven tests including one with 256 fuzz cases |
-| [ShieldedInvoiceAnchor.sol](contracts/ShieldedInvoiceAnchor.sol) | [BSC block 150882073](https://testnet.bscscan.com/block/150882073), matching 433-byte runtime on two RPCs | Temporary creation, timestamp readback and duplicate/zero rejection with a synthetic receipt. No persisted state |
+| [ShieldedInvoiceAnchor.sol](contracts/ShieldedInvoiceAnchor.sol) | [Deployed at block 151733592](https://testnet.bscscan.com/tx/0xa0ab9ab44084a25ebc9427ce40c9dcf5a8de29f2fe5b3b776f40a54caa3c3a13) · [Anchored at block 151733763](https://testnet.bscscan.com/tx/0x71933306b48e96ef77d653a580bf74ae38c8510c47a4164c20122904bc6bc172) | Two nodes matched the 433-byte runtime, synthetic hashes, event and stored timestamp |
 | [Flap Portal](adapters/flap.testnet.json) | Three BSC testnet RPCs agreed at [block 150879574](https://testnet.bscscan.com/block/150879574) on v1.3.0 and a 2,787-byte proxy | Existing [Pool Launch Portal](https://testnet.bscscan.com/address/0x000042108465206185A077Edc3F3fd2b49060000#code) read only. No launch |
 | [Four.meme](report/fourmeme-sim.json) | Six synthetic bids, 2.5 units allocated with a 0.8 cap. One altered reveal rejected | Local commit and reveal, no OpenFour transaction. The [Helper3 adapter](adapters/ADAPTERS.md) decodes a fixture for display |
 | [Manual reviews](review-policy.json) | ZEC and Hinkal both false. A future review range of USD 1–5 is informational | No real-fund execution. A flag change alone cannot enable a payment |
