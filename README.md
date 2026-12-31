@@ -4,6 +4,16 @@
 
 **Can a bidder change an offer after seeing the competition?** In this Four.meme launch simulation, six bidders commit to their amounts before anyone reveals. A reviewer can change bid 2 by one wei and see exactly who receives each share of a 2.5-unit pool.
 
+## Can I enter a live launch? · 31 December 2026 UTC
+
+**No available entry was confirmed.** The [OpenFour check](docs/OPENFOUR-WINDOW.md) found no opening we could authenticate on BSC testnet. MORE had no stock. The 30 public listings lacked a chain ID. The short block sample cannot rule out other launches.
+
+Of [six Flap launches](docs/FLAP-WINDOW.md) in 5,000 blocks, only [STRAW5](https://testnet.bscscan.com/tx/0x6289f6c3496f832155397d9393ed5fb9f9ac5ca7f2f936c148c14b8d754b48e7) had an explicit closing time still ahead at observation (3 January 2027, 09:31:33 UTC). Four had passed their deadline. JJJJ was inconclusive.
+
+- **Price and activity.** A ticket requires 500 test ERC-20 tokens labelled USD. [Twelve successful third-party calls](evidence/flap-entries.json) each matched a transfer of 500 tokens and a launcher log. The six winning seats do not indicate capacity. The calls do not establish a count of unique bidders, whether another ticket can be purchased or whether a specific wallet qualifies.
+- **Market check.** At [block 151663417](https://testnet.bscscan.com/block/151663417) the [status check](evidence/flap-status.json) found pools for STRAW1, STRAW2 and SEEN. A missing market for STRAW5 does not establish that entry is open. We signed nothing and made no purchase.
+- **Reproduce.** Run `node scripts/flap-entries.mjs` and `node scripts/flap-status.mjs` to check the saved records, or append `--replay` to each command for read-only RPC checks. [Focused test results](evidence/launch-final-tests.txt).
+
 ## Run the bid checks offline
 
 **Start with `node scripts/launch-comparison.mjs`** in a fresh checkout with Node 22+. No package installation or wallet is needed. It compares both OpenFour Cores and checks the SHLD amount against the launcher. It also runs [the earlier offline checks](docs/OPENFOUR-EVM.md#offline-comparison) on the recorded EVM replies, vault inventory and SHLD observations.
@@ -19,7 +29,7 @@ Open [review/index.html](review/index.html) in a local checkout or choose **Revi
 
 Our [Solidity probe](contracts/OpenFourBidProbe.sol) ran as a temporary contract in two unsigned BSC testnet calls at [block 151599172](https://testnet.bscscan.com/block/151599172). Both returned identical results. The probe rejected a commitment against the sold-out third-party vault. Its synthetic bid book accepted the correct reveal once and rejected altered, duplicate and out-of-window operations. Nothing was deployed or traded.
 
-[Reproduction guide](docs/OPENFOUR-EVM.md) · [Captured EVM results](evidence/openfour-evm.json) · [Earlier Node suite · 101 passed](evidence/review-tests.txt). Run `node scripts/openfour-evm.mjs --replay` to verify the stored responses, and `node scripts/build-review.mjs` to refresh the eight review examples. The existing hosted page and recording predate this review. The [Foundry suite](evidence/review-foundry.txt) runs ten checks with `forge test --offline` and solc 0.8.28, including two independent bidders and 256 randomized amount cases.
+[Reproduction guide](docs/OPENFOUR-EVM.md) · [Captured EVM results](evidence/openfour-evm.json) · [Earlier Node suite · 101 passed](evidence/review-tests.txt). Run `node scripts/openfour-evm.mjs --replay` to verify the stored responses, and `node scripts/build-review.mjs` to refresh the eleven review examples. The [hosted comparison](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#inventory) and [Flap scenarios](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#flap) replay the selected records without a wallet. The [Foundry suite](evidence/review-foundry.txt) runs ten checks with `forge test --offline` and solc 0.8.28, including two independent bidders and 256 randomized amount cases.
 
 **Simulation only.** Node verifies synthetic commitments. The browser replays those results and computes all six allocations using the same integer algorithm. The full example is public, including the amounts. No tokens were launched or purchased. No wallet, funds or OpenFour connection are needed.
 

@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { check as checkEntries } from './flap-entries.mjs';
+import { check as checkMarkets } from './flap-status.mjs';
+import { validate as flapWindow } from './flap-window.mjs';
+import { reviewWindow } from './openfour-window.mjs';
 import { compareLaunches } from './launch-comparison.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL('../evidence/' + name + '.json', import.meta.url)));
@@ -14,6 +18,15 @@ export function buildCases(load = read) {
   const open = preset.verified;
   assert.ok(open.active && open.createEnabled && !open.fixtureTokenExists);
   assert.equal(Object.keys(open.modules).length,5);
+  const scan = reviewWindow(load('openfour-window'));
+  const entries = checkEntries(load('flap-entries'));
+  const markets = checkMarkets(load('flap-status'));
+  const {straw5,range,launches,shld} = flapWindow(load('flap-window'));
+  assert.equal(shld.denominationWei, unitWei);
+  assert.equal(scan.activeParticipationVerified, false);
+  assert.equal(scan.thirdParty.remainingTokenUnits, '0');
+  assert.equal(scan.window.possibleBlocks.length, 0);
+  const tickets = BigInt(straw5.ticketPriceRaw) / 10n**BigInt(straw5.quoteDecimals);
   const first = ['Commit a 0.4 unit bid', 'Our temporary contract recorded a commitment for a synthetic bidder. The sample salt is public.'];
   const window = ['Open the reveal window','The coordinator switched phases. Early reveals and late commitments were rejected.'];
   return [
@@ -28,7 +41,7 @@ export function buildCases(load = read) {
           ['Try the same reveal again','The contract refused the duplicate. It also blocked a second commitment from the same bidder.']],
           'Duplicate rejected','A repeated submission cannot count as another bid in this round.','1 accepted · 1 rejected')]},
     {id:'inventory',label:'OpenFour',question:'Is this sale still open?',
-      files:[['Both Cores','launch-comparison'],['Launch and vault','openfour-launch'],['Recheck','openfour-recheck'],['Testnet preset','openfour-testnet'],['Solidity check','openfour-evm'],['Core lookup','launch-readiness']],
+      files:[['Recent checks','openfour-window'],['Both Cores','launch-comparison'],['Launch and vault','openfour-launch'],['Recheck','openfour-recheck'],['Testnet preset','openfour-testnet'],['Solidity check','openfour-evm'],['Core lookup','launch-readiness']],
       boundary:'MORE published the launch. Inventory remained zero at block ' + block + '. OpenFour did not execute our bid rules.',
       cases:[scenario('Closed sale',[
         ['Locate the launch','The creation event for MORE’s testnet example matched its Core record.'],
@@ -39,19 +52,34 @@ export function buildCases(load = read) {
         ['Check the preset','At block ' + priorBlock + ', Bonding V1 allowed creation. All five module addresses had code.'],
         ['Query the official Core','At block ' + block + ', the official Core ' + short(later.official.core) + ' returned exists = false for MORE.'],
         ['Query the event emitter','At the same block, ' + short(later.reference.core) + ' returned exists = true for the same token. The vault and creation block matched the event.']
-      ],'External Core only','The two Cores keep separate token records. The vault pointed to the external Core and had no inventory left.','1 token · 2 Core lookups')]},
-    {id:'flap',label:'Flap',question:'Does the sample fit the SHLD round?',
-      files:[['SHLD terms','launch-comparison'],['SHLD launch','flap-round'],['Recheck','flap-recheck'],['Factory comparison','flap-fixture'],['Factory code','launch-readiness']],
-      boundary:'The independent Shielded Launch project created SHLD. We read its public testnet record and simulated participation locally.',
+      ],'External Core only','The two Cores keep separate token records. The vault pointed to the external Core and had no inventory left.','1 token · 2 Core lookups'),
+      scenario('Recent checks',[
+        ['Read the vault again','At block ' + scan.window.to + ', MORE was still sold out. Recorded proceeds matched the target.'],
+        ['Review the listing','None of the ' + scan.publicList.rows + ' public listings identified BSC testnet chain 97. A network code alone cannot identify the chain.'],
+        ['Limit the claim','The ' + scan.window.blocks + ' headers cover only 14 seconds. None included the tracked creation event. Earlier launches could still be open.']
+      ],'Access unknown','This sample does not establish an open Four.meme launch. No bids were placed.','31 Dec 2026 · public reads')]},
+    {id:'flap',label:'Flap',question:'Which launches can we verify?',
+      files:[['Launch times','flap-window'],['Activity','flap-entries'],['Token status','flap-status'],['SHLD terms','launch-comparison'],['SHLD launch','flap-round'],['Recheck','flap-recheck'],['Factory comparison','flap-fixture'],['Factory code','launch-readiness']],
+      boundary:'Third-party launches on BSC testnet. Checked on 31 Dec 2026 at 09:40 UTC. No tickets purchased or funds moved.',
       cases:[scenario('Compare amounts',[
         ['Read the launcher','At block ' + block + ', SHLD specified a fixed ' + unit + ' tBNB per commitment. The minimum and maximum were both ' + count + '.'],
         ['Check the target',count + ' × ' + unit + ' tBNB matches the 3 tBNB target. These settings do not show how many people joined or whether the round is open.'],
         ['Compare the local sample','Our ' + sample + ' tBNB example passes the local commitment check but falls below the fixed amount.']
       ],'Amount mismatch','Only the amounts were compared. No deposit was attempted and no rejection was observed on-chain.',sample + ' sample · ' + unit + ' tBNB required'),
+      scenario('STRAW5',[
+        ['Check the closing time','Of ' + launches.length + ' Portal launches in ' + (range.toBlock-range.fromBlock+1).toLocaleString('en-US') + ' blocks, STRAW5 had an explicit close after the check. Four had closed and one was unclear.'],
+        ['Read the ticket price',tickets + ' ERC-20 test tokens labelled ' + straw5.quoteSymbol + ' per ticket. The token symbol does not establish monetary value.'],
+        ['Check availability','The contract specifies ' + straw5.seats + ' winning seats. The launcher balance does not tell us how many entries remain.']
+      ],'Access unknown','The closing time was still ahead. Wallet eligibility and remaining capacity were unverified. No entry was attempted.',straw5.closesAt.slice(0,10)+' · '+straw5.closesAt.slice(11,19)+' UTC'),
+      scenario('Activity',[
+        ['Match receipt logs',entries.successfulLauncherCalls + ' successful third-party calls each matched a launcher log and a transfer of ' + tickets + ' test tokens.'],
+        ['Separate calls from bidders','A wallet can make more than one call. Six winning seats do not tell us how many entries remain.'],
+        ['Check market status',markets.dex.map(item=>item.symbol).join(', ') + ' had pools at block ' + markets.block + '. STRAW5 had no mapped pool. Entry conditions remain unknown.']
+      ],'Activity verified','We checked prior transactions only. No ticket purchase, signature or deposit was made by this demo.',entries.transferCount + ' calls · access unknown'),
       scenario('Check launch',[
         ['Decode SHLD creation','The Portal event and launch input identified the same factory.'],
         ['Rebuild the input','The locally encoded call data matched the original input. The preview sent no value.'],
-        ['Check the factory','At block ' + block + ' Portal still linked SHLD to its original factory. The factory was disabled. Its flag alone cannot determine if the existing round is open.']
+        ['Check the factory','Portal still linked SHLD to the disabled factory. Creation time plus the configured 30 days suggests a close on ' + shld.estimatedClose.slice(0,10) + '. Actual access is unknown.']
       ],'Preview only','The factory record does not confirm permission to launch or participate.','Factory disabled'),
       scenario('Change round',[
         ['Size a sample request','One percent of the recorded 3 tBNB target is 0.03 tBNB.'],

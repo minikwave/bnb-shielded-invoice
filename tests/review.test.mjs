@@ -10,7 +10,7 @@ test('the offline review matches the captures, with traceable sources for each d
   const groups = buildCases();
   assert.equal(serialize(groups), read('review/cases.js'));
   assert.equal(groups.length,3);
-  assert.equal(groups.flatMap(g=>g.cases).length,8);
+  assert.equal(groups.flatMap(g=>g.cases).length,11);
   for (const group of groups) {
     for (const [,name] of group.files) {
       assert.match(name,/^[a-z0-9-]+$/);

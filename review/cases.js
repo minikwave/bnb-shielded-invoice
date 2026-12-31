@@ -84,6 +84,10 @@ const reviewCases = [
     "question": "Is this sale still open?",
     "files": [
       [
+        "Recent checks",
+        "openfour-window"
+      ],
+      [
         "Both Cores",
         "launch-comparison"
       ],
@@ -149,14 +153,46 @@ const reviewCases = [
         "verdict": "External Core only",
         "why": "The two Cores keep separate token records. The vault pointed to the external Core and had no inventory left.",
         "measure": "1 token · 2 Core lookups"
+      },
+      {
+        "label": "Recent checks",
+        "steps": [
+          [
+            "Read the vault again",
+            "At block 151662654, MORE was still sold out. Recorded proceeds matched the target."
+          ],
+          [
+            "Review the listing",
+            "None of the 30 public listings identified BSC testnet chain 97. A network code alone cannot identify the chain."
+          ],
+          [
+            "Limit the claim",
+            "The 32 headers cover only 14 seconds. None included the tracked creation event. Earlier launches could still be open."
+          ]
+        ],
+        "verdict": "Access unknown",
+        "why": "This sample does not establish an open Four.meme launch. No bids were placed.",
+        "measure": "31 Dec 2026 · public reads"
       }
     ]
   },
   {
     "id": "flap",
     "label": "Flap",
-    "question": "Does the sample fit the SHLD round?",
+    "question": "Which launches can we verify?",
     "files": [
+      [
+        "Launch times",
+        "flap-window"
+      ],
+      [
+        "Activity",
+        "flap-entries"
+      ],
+      [
+        "Token status",
+        "flap-status"
+      ],
       [
         "SHLD terms",
         "launch-comparison"
@@ -178,7 +214,7 @@ const reviewCases = [
         "launch-readiness"
       ]
     ],
-    "boundary": "The independent Shielded Launch project created SHLD. We read its public testnet record and simulated participation locally.",
+    "boundary": "Third-party launches on BSC testnet. Checked on 31 Dec 2026 at 09:40 UTC. No tickets purchased or funds moved.",
     "cases": [
       {
         "label": "Compare amounts",
@@ -201,6 +237,46 @@ const reviewCases = [
         "measure": "0.03 sample · 0.5 tBNB required"
       },
       {
+        "label": "STRAW5",
+        "steps": [
+          [
+            "Check the closing time",
+            "Of 6 Portal launches in 5,000 blocks, STRAW5 had an explicit close after the check. Four had closed and one was unclear."
+          ],
+          [
+            "Read the ticket price",
+            "500 ERC-20 test tokens labelled USD per ticket. The token symbol does not establish monetary value."
+          ],
+          [
+            "Check availability",
+            "The contract specifies 6 winning seats. The launcher balance does not tell us how many entries remain."
+          ]
+        ],
+        "verdict": "Access unknown",
+        "why": "The closing time was still ahead. Wallet eligibility and remaining capacity were unverified. No entry was attempted.",
+        "measure": "2027-01-03 · 09:31:33 UTC"
+      },
+      {
+        "label": "Activity",
+        "steps": [
+          [
+            "Match receipt logs",
+            "12 successful third-party calls each matched a launcher log and a transfer of 500 test tokens."
+          ],
+          [
+            "Separate calls from bidders",
+            "A wallet can make more than one call. Six winning seats do not tell us how many entries remain."
+          ],
+          [
+            "Check market status",
+            "STRAW1, STRAW2, SEEN had pools at block 151663417. STRAW5 had no mapped pool. Entry conditions remain unknown."
+          ]
+        ],
+        "verdict": "Activity verified",
+        "why": "We checked prior transactions only. No ticket purchase, signature or deposit was made by this demo.",
+        "measure": "12 calls · access unknown"
+      },
+      {
         "label": "Check launch",
         "steps": [
           [
@@ -213,7 +289,7 @@ const reviewCases = [
           ],
           [
             "Check the factory",
-            "At block 151661260 Portal still linked SHLD to its original factory. The factory was disabled. Its flag alone cannot determine if the existing round is open."
+            "Portal still linked SHLD to the disabled factory. Creation time plus the configured 30 days suggests a close on 2027-01-22. Actual access is unknown."
           ]
         ],
         "verdict": "Preview only",

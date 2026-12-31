@@ -21,7 +21,10 @@ for (const asset of ['snapshot.js', 'demo.js', 'style.css']) emit(asset, forWeb(
 if (existsSync('video/demo.mp4')) {
   for (const name of ['index.html', 'player.js', 'style.css', 'poster.png', 'demo.mp4', 'captions.en.srt']) {
     const path = 'video/' + name;
-    emit(path, readFileSync(path));
+    const bytes = name === 'index.html'
+      ? read(path).replaceAll('../demo/index.html', '../index.html')
+      : readFileSync(path);
+    emit(path, bytes);
   }
 }
 
