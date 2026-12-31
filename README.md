@@ -4,19 +4,28 @@
 
 **Can a bidder change an offer after seeing the competition?** In this Four.meme launch simulation, six bidders commit to their amounts before anyone reveals. A reviewer can change bid 2 by one wei and see exactly who receives each share of a 2.5-unit pool.
 
-## Can I enter a live launch? · 31 December 2026 UTC
+## What the ticket receipt proves
 
-**[STRAW5 funding check](docs/STRAW-FUNDING.md).** The [testnet faucet](https://abc.flap.sh/faucet) lists the matching USD contract under USDT. Three RPC endpoints agreed on a simulated 1,000-token mint, a 500-token allowance and its reset to zero. Twelve historical calls from distinct addresses each attached 0.0004 tBNB in addition to the test tokens. The page did not expose a ticket action in our session. We could not confirm access or a mandatory fee.
+**[Inspect entry 13](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#straw5)** · [Open the transaction](https://testnet.bscscan.com/tx/0x3b99553a5e355e256ca678bfce58e4158763b510cf2a8276663073548657aa33) · [Watch the walkthrough](https://minikwave.github.io/bnb-shielded-invoice/video/) at 01:38
 
-**[OpenFour search](docs/OPENFOUR-WEEK.md).** Across 1,355,000 BSC testnet blocks, the documented developer Core and MORE Core emitted no matching creation events. Run `node scripts/openfour-week.mjs --latest` for newer candidates. [72 focused tests passed](evidence/participation-tests.txt).
+We used a dedicated BSC testnet wallet to enter [Long Straw’s STRAW5 draw](https://sontrh.github.io/long-straw/#/draw/0x5dc57579028b8ed1705083ec72a00b2698538e65) on Flap. On 31 December 2026 at 11:55:05 UTC, the launcher accepted our ticket in block 151680463. Shielded Invoice checks the evidence. The Long Straw team built the launcher.
 
-**No available entry was confirmed.** The [OpenFour check](docs/OPENFOUR-WINDOW.md) found no opening we could authenticate on BSC testnet. MORE had no stock. The 30 public listings lacked a chain ID. The short block sample cannot rule out other launches.
+| Check | Result |
+| --- | --- |
+| Price | 500 test USD plus 0.0004 tBNB. The entry transaction used another 0.000025976625 tBNB in gas. |
+| Ticket | The token transfer and `Entered` event share a successful receipt. The contract stored the same public ticket key in slot 12, the 13th entry. |
+| Allowance | We [approved exactly 500 test USD](https://testnet.bscscan.com/tx/0x9d5fb0d4623f8643691cfd0dd0c095b8130382a32b0ffde993924839af938300). The remaining allowance was zero at block 151680474. |
+| Outcome | The draw was pending at that block. Six seats were available to winners. This receipt establishes entry only. |
 
-Of [six Flap launches](docs/FLAP-WINDOW.md) in 5,000 blocks, only [STRAW5](https://testnet.bscscan.com/tx/0x6289f6c3496f832155397d9393ed5fb9f9ac5ca7f2f936c148c14b8d754b48e7) had an explicit closing time still ahead at observation (3 January 2027, 09:31:33 UTC). Four had passed their deadline. JJJJ was inconclusive.
+The entry wallet is public. We publish no ticket secrets, claim data or payout address. There was no real-money payment. The six-bid Four.meme demo remains a simulation.
 
-- **Price and activity.** A ticket requires 500 test ERC-20 tokens labelled USD. [Twelve successful third-party calls](evidence/flap-entries.json) each matched a transfer of 500 tokens and a launcher log. The six winning seats do not indicate capacity. The calls do not establish a count of unique bidders, whether another ticket can be purchased or whether a specific wallet qualifies.
-- **Market check.** At [block 151663417](https://testnet.bscscan.com/block/151663417) the [status check](evidence/flap-status.json) found pools for STRAW1, STRAW2 and SEEN. A missing market for STRAW5 does not establish that entry is open. We signed nothing and made no purchase.
-- **Reproduce.** Run `node scripts/flap-entries.mjs` and `node scripts/flap-status.mjs` to check the saved records, or append `--replay` to each command for read-only RPC checks. [Focused test results](evidence/launch-final-tests.txt).
+Run `node scripts/straw5-entry.mjs` to check the [archived record](evidence/straw5-entry.json) offline. Use `node scripts/straw5-entry.mjs --replay` for a read-only comparison of both receipts on two RPCs and historical contract state on an archive node. Neither command requires a wallet. [Methods and limits](docs/STRAW-FUNDING.md).
+
+### Earlier market checks
+
+The [first Flap review](docs/FLAP-WINDOW.md) recorded [12 earlier calls](evidence/flap-entries.json). At the time, the launcher balance alone could not establish availability. We verified our own entry later using the receipt above.
+
+The [OpenFour survey](docs/OPENFOUR-WEEK.md) found no new creation on the developer Core or MORE across the specified 1,355,000 blocks. The [MORE vault](docs/OPENFOUR-WINDOW.md) was sold out. Those observations cover specific deployments and blocks. Other forks can have different inventory.
 
 ## Run the bid checks offline
 
@@ -35,7 +44,7 @@ Our [Solidity probe](contracts/OpenFourBidProbe.sol) ran as a temporary contract
 
 [Reproduction guide](docs/OPENFOUR-EVM.md) · [Captured EVM results](evidence/openfour-evm.json) · [Earlier Node suite · 101 passed](evidence/review-tests.txt). Run `node scripts/openfour-evm.mjs --replay` to verify the stored responses, and `node scripts/build-review.mjs` to refresh the eleven review examples. The [hosted comparison](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#inventory) and [Flap scenarios](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#flap) replay the selected records without a wallet. The [Foundry suite](evidence/review-foundry.txt) runs ten checks with `forge test --offline` and solc 0.8.28, including two independent bidders and 256 randomized amount cases.
 
-**Simulation only.** Node verifies synthetic commitments. The browser replays those results and computes all six allocations using the same integer algorithm. The full example is public, including the amounts. No tokens were launched or purchased. No wallet, funds or OpenFour connection are needed.
+**Six-bid simulation.** Node verifies synthetic commitments. The browser replays those results and computes all six allocations using the same integer algorithm. The full example is public, including the amounts. The simulator launches no tokens. It needs no wallet, funds or OpenFour connection.
 
 [Open the offline demo](demo/index.html) · [Two-minute script](docs/DEMO.md) · [Privacy model](docs/PRIVACY_MODEL.md) · [Testnet evidence](docs/TESTNET.md)
 

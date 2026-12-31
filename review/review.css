@@ -55,3 +55,5 @@ footer p{max-width:68ch}
   .step{padding-bottom:15px}
 }
 @media(max-width:380px){.tabs button{font-size:12px}header strong{font-size:14px}.toolbar button{padding:9px 7px}}
+
+.verdict .ticket{color:#fff;font-size:15px;margin:0 0 24px;text-underline-offset:4px}.ticket[hidden]{display:none}

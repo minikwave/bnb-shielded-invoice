@@ -182,6 +182,10 @@ const reviewCases = [
     "question": "Which launches can we verify?",
     "files": [
       [
+        "Entry receipt",
+        "straw5-entry"
+      ],
+      [
         "Launch times",
         "flap-window"
       ],
@@ -214,7 +218,7 @@ const reviewCases = [
         "launch-readiness"
       ]
     ],
-    "boundary": "Third-party launches on BSC testnet. Checked on 31 Dec 2026 at 09:40 UTC. No tickets purchased or funds moved.",
+    "boundary": "31 Dec 2026 · Our test wallet joined Long Straw on Flap. The SHLD example is simulated.",
     "cases": [
       {
         "label": "Compare amounts",
@@ -240,24 +244,24 @@ const reviewCases = [
         "label": "STRAW5",
         "steps": [
           [
-            "Check the closing time",
-            "Of 6 Portal launches in 5,000 blocks, STRAW5 had an explicit close after the check. Four had closed and one was unclear."
+            "Match the draw",
+            "We entered Practice Straw 5, a third-party Long Straw draw on Flap. Its launcher and test USD contract match the creation record."
           ],
           [
-            "Read the ticket price",
-            "500 ERC-20 test tokens labelled USD per ticket. The token symbol does not establish monetary value."
+            "Pay the exact price",
+            "The ticket cost 500 test USD plus 0.0004 tBNB. Gas was separate. The remaining allowance was zero."
           ],
           [
-            "Check availability",
-            "The contract specifies 6 winning seats. The launcher balance does not tell us how many entries remain."
+            "Verify entry 13",
+            "Block 151,680,463 recorded the transfer and the Entered event. The ticket key matched the contract record at index 12."
           ]
         ],
-        "verdict": "Access unknown",
-        "why": "The closing time was still ahead. Wallet eligibility and remaining capacity were unverified. No entry was attempted.",
-        "measure": "2027-01-03 · 09:31:33 UTC"
+        "verdict": "Ticket accepted",
+        "why": "Our test wallet joined Long Straw’s draw. The draw and any claim were still pending at this snapshot.",
+        "measure": "Entry 13 · 6 seats"
       },
       {
-        "label": "Activity",
+        "label": "Earlier activity",
         "steps": [
           [
             "Match receipt logs",
@@ -269,12 +273,12 @@ const reviewCases = [
           ],
           [
             "Check market status",
-            "STRAW1, STRAW2, SEEN had pools at block 151663417. STRAW5 had no mapped pool. Entry conditions remain unknown."
+            "STRAW1, STRAW2, SEEN had pools at block 151663417. STRAW5 had no pool yet. These checks preceded our ticket."
           ]
         ],
         "verdict": "Activity verified",
-        "why": "We checked prior transactions only. No ticket purchase, signature or deposit was made by this demo.",
-        "measure": "12 calls · access unknown"
+        "why": "These 12 calls preceded our entry. Select STRAW5 to see ticket 13.",
+        "measure": "12 calls · before entry 13"
       },
       {
         "label": "Check launch",

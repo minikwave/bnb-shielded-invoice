@@ -1,6 +1,24 @@
-# STRAW5 ticket terms and test funding
+# STRAW5 on BSC testnet
 
-**The test token was available. We could not verify a working way to enter.** The [official Flap listing](https://abc.flap.sh/board?tab=launch-pages) led to [Practice Straw 5 on BSC testnet](https://abc.flap.sh/launcher/0x5dc57579028b8ed1705083ec72a00b2698538e65?chain=bnb-testnet&lang=en). With no wallet connected, the chain-specific page displayed the description and creation details. We saw no ticket control there and could not verify a separate entry interface. A wallet connection might change that view. No account was connected, no live approval was granted and no transaction was sent.
+**[Ticket 13 was accepted](https://testnet.bscscan.com/tx/0x3b99553a5e355e256ca678bfce58e4158763b510cf2a8276663073548657aa33).** At 11:55:05 UTC on 31 December 2026 our test wallet joined [Long Straw’s third-party draw](https://sontrh.github.io/long-straw/#/draw/0x5dc57579028b8ed1705083ec72a00b2698538e65), using Flap’s testnet portal. The earlier disconnected listing and funding simulation below predate this transaction.
+
+## Reproduce the receipt check
+
+```sh
+node scripts/straw5-entry.mjs
+node scripts/straw5-entry.mjs --replay
+node --test tests/straw5-entry.test.mjs
+```
+
+The offline command checks the pinned [snapshot](../evidence/straw5-entry.json) against the launch terms. It cannot independently authenticate the blockchain. Replay reads only BSC testnet chain 97. It verifies the [approval](https://testnet.bscscan.com/tx/0x9d5fb0d4623f8643691cfd0dd0c095b8130382a32b0ffde993924839af938300) and the entry on two RPC endpoints, then uses PublicNode for historical state. A non-archive node can report missing historical state. In that case a successful receipt check alone cannot establish the later allowance.
+
+1. The [published factory and test asset](https://github.com/sontrh/long-straw/blob/aaa5249f3b4cfe8ff7efb259eccb0abf2ee0147b/js/networks.json) match the launcher’s creation record and the USD contract.
+2. A single 500 test USD debit and the launcher’s `Entered` event point to the same wallet. The emitted index was 12. The entry transaction paid 0.0002 tBNB for the carrier and 0.0002 tBNB for recipient gas. The entry gas fee itself was 0.000025976625 tBNB.
+3. At block 151680474, the wallet was registered, the public key matched slot 12, 13 tickets were recorded and the unspent allowance was zero. Two nodes agreed at capture. The [launcher](https://github.com/sontrh/long-straw/blob/aaa5249f3b4cfe8ff7efb259eccb0abf2ee0147b/src/StrawLauncher.sol) was still accepting entries. Neither a winning seat, a claim nor a payout is demonstrated.
+
+This is a test of public receipt verification against a third-party launch. It does not demonstrate a private payment, an anonymous entry or an execution of our synthetic bids. No wallet connection or ticket secret is needed to review it.
+
+## Earlier funding study
 
 ## What the launch specifies
 
@@ -12,7 +30,7 @@ At [block 151668291](https://testnet.bscscan.com/block/151668291) on 31 December
 | Gate | Zero address. The factory specifies no extra token-holding condition. This does not establish eligibility for any particular account. |
 | Entry cutoff | 3 January 2027 at 09:31:33 UTC (18:31:33 KST) |
 | Seats | Six winners. Available entries are unknown. |
-| Claim window | Configured as 600 seconds. We did not establish the start time, verify a proof or test the refund path. |
+| Claim window | 600 seconds from the draw transaction. The entry receipt cannot establish a claim or refund. |
 
 The description mentions a public randomness beacon and a separate wallet for a winner's claim. The description alone cannot guarantee a refund or successful claim. Do not send tokens to the launcher address as a substitute for a ticket.
 

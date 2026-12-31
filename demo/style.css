@@ -178,3 +178,5 @@ header .audit-link{white-space:nowrap;color:var(--accent,var(--teal));font-weigh
 .launch-review p{margin:10px 0;font-size:15px;line-height:1.55}
 .launch-review a{text-decoration:underline;text-underline-offset:3px}
 .launch-review .row{flex-wrap:wrap;gap:6px}
+@media(max-width:880px){header .tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 10px}header .wrap{padding:8px 0}}
+@media(max-width:600px){header .tags{flex-direction:column;min-width:136px}header .tags a{font-size:12px}}

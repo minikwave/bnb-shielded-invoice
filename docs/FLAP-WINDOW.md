@@ -1,5 +1,7 @@
 # Flap Pool Launch participation windows
 
+**Later result.** The launcher [accepted our STRAW5 ticket](STRAW-FUNDING.md) at block 151680463. This page preserves the earlier observations.
+
 **At 09:40:49 UTC on 31 December 2026, STRAW5 was before its published entry cutoff.** SHLD was within an estimated 30-day window. Neither result establishes that a specific account could enter. The check used public reads on BSC testnet, chain 97. It used no wallet, signature, approval, deposit or transaction submission.
 
 ## Scope

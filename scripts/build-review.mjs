@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { verifyEntry } from './straw5-entry.mjs';
 import { check as checkEntries } from './flap-entries.mjs';
 import { check as checkMarkets } from './flap-status.mjs';
 import { validate as flapWindow } from './flap-window.mjs';
@@ -19,9 +20,18 @@ export function buildCases(load = read) {
   assert.ok(open.active && open.createEnabled && !open.fixtureTokenExists);
   assert.equal(Object.keys(open.modules).length,5);
   const scan = reviewWindow(load('openfour-window'));
+  const entry = verifyEntry(load('straw5-entry'));
+  assert.equal(entry.entryTx, '0x3b99553a5e355e256ca678bfce58e4158763b510cf2a8276663073548657aa33');
+  assert.equal(entry.entered, true);
+  assert.equal(entry.ordinal, 13);
+  assert.equal(entry.entryIndex, 12);
+  assert.equal(entry.remainingAllowance, '0');
   const entries = checkEntries(load('flap-entries'));
   const markets = checkMarkets(load('flap-status'));
   const {straw5,range,launches,shld} = flapWindow(load('flap-window'));
+  assert.equal(entry.launcher, straw5.launcher);
+  assert.equal(entry.quote, straw5.quoteToken);
+  assert.equal(entry.seats, straw5.seats);
   assert.equal(shld.denominationWei, unitWei);
   assert.equal(scan.activeParticipationVerified, false);
   assert.equal(scan.thirdParty.remainingTokenUnits, '0');
@@ -59,23 +69,23 @@ export function buildCases(load = read) {
         ['Limit the claim','The ' + scan.window.blocks + ' headers cover only 14 seconds. None included the tracked creation event. Earlier launches could still be open.']
       ],'Access unknown','This sample does not establish an open Four.meme launch. No bids were placed.','31 Dec 2026 · public reads')]},
     {id:'flap',label:'Flap',question:'Which launches can we verify?',
-      files:[['Launch times','flap-window'],['Activity','flap-entries'],['Token status','flap-status'],['SHLD terms','launch-comparison'],['SHLD launch','flap-round'],['Recheck','flap-recheck'],['Factory comparison','flap-fixture'],['Factory code','launch-readiness']],
-      boundary:'Third-party launches on BSC testnet. Checked on 31 Dec 2026 at 09:40 UTC. No tickets purchased or funds moved.',
+      files:[['Entry receipt','straw5-entry'],['Launch times','flap-window'],['Activity','flap-entries'],['Token status','flap-status'],['SHLD terms','launch-comparison'],['SHLD launch','flap-round'],['Recheck','flap-recheck'],['Factory comparison','flap-fixture'],['Factory code','launch-readiness']],
+      boundary:'31 Dec 2026 · Our test wallet joined Long Straw on Flap. The SHLD example is simulated.',
       cases:[scenario('Compare amounts',[
         ['Read the launcher','At block ' + block + ', SHLD specified a fixed ' + unit + ' tBNB per commitment. The minimum and maximum were both ' + count + '.'],
         ['Check the target',count + ' × ' + unit + ' tBNB matches the 3 tBNB target. These settings do not show how many people joined or whether the round is open.'],
         ['Compare the local sample','Our ' + sample + ' tBNB example passes the local commitment check but falls below the fixed amount.']
       ],'Amount mismatch','Only the amounts were compared. No deposit was attempted and no rejection was observed on-chain.',sample + ' sample · ' + unit + ' tBNB required'),
       scenario('STRAW5',[
-        ['Check the closing time','Of ' + launches.length + ' Portal launches in ' + (range.toBlock-range.fromBlock+1).toLocaleString('en-US') + ' blocks, STRAW5 had an explicit close after the check. Four had closed and one was unclear.'],
-        ['Read the ticket price',tickets + ' ERC-20 test tokens labelled ' + straw5.quoteSymbol + ' per ticket. The token symbol does not establish monetary value.'],
-        ['Check availability','The contract specifies ' + straw5.seats + ' winning seats. The launcher balance does not tell us how many entries remain.']
-      ],'Access unknown','The closing time was still ahead. Wallet eligibility and remaining capacity were unverified. No entry was attempted.',straw5.closesAt.slice(0,10)+' · '+straw5.closesAt.slice(11,19)+' UTC'),
-      scenario('Activity',[
+        ['Match the draw','We entered Practice Straw 5, a third-party Long Straw draw on Flap. Its launcher and test USD contract match the creation record.'],
+        ['Pay the exact price','The ticket cost ' + tickets + ' test USD plus 0.0004 tBNB. Gas was separate. The remaining allowance was zero.'],
+        ['Verify entry ' + entry.ordinal,'Block ' + entry.entryBlock.toLocaleString('en-US') + ' recorded the transfer and the Entered event. The ticket key matched the contract record at index ' + entry.entryIndex + '.']
+      ],'Ticket accepted','Our test wallet joined Long Straw’s draw. The draw and any claim were still pending at this snapshot.','Entry ' + entry.ordinal + ' · ' + entry.seats + ' seats'),
+      scenario('Earlier activity',[
         ['Match receipt logs',entries.successfulLauncherCalls + ' successful third-party calls each matched a launcher log and a transfer of ' + tickets + ' test tokens.'],
         ['Separate calls from bidders','A wallet can make more than one call. Six winning seats do not tell us how many entries remain.'],
-        ['Check market status',markets.dex.map(item=>item.symbol).join(', ') + ' had pools at block ' + markets.block + '. STRAW5 had no mapped pool. Entry conditions remain unknown.']
-      ],'Activity verified','We checked prior transactions only. No ticket purchase, signature or deposit was made by this demo.',entries.transferCount + ' calls · access unknown'),
+        ['Check market status',markets.dex.map(item=>item.symbol).join(', ') + ' had pools at block ' + markets.block + '. STRAW5 had no pool yet. These checks preceded our ticket.']
+      ],'Activity verified','These 12 calls preceded our entry. Select STRAW5 to see ticket 13.',entries.transferCount + ' calls · before entry 13'),
       scenario('Check launch',[
         ['Decode SHLD creation','The Portal event and launch input identified the same factory.'],
         ['Rebuild the input','The locally encoded call data matched the original input. The preview sent no value.'],
