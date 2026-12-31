@@ -19,13 +19,17 @@
   function mark(target, index) {
     Array.from(target.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
   }
-  function showGroup(index) {
+  function showGroup(index, initial = 0) {
     const group = reviewCases[index];
     mark(id('groups'), index);
     id('question').textContent = group.question;
     function showCase(selected) {
       const item = group.cases[selected];
       mark(id('choices'), selected);
+      const ticket = group.id === 'flap' && item.label === 'STRAW5';
+      id('receipt').hidden = !ticket;
+      document.querySelector('h1').textContent = ticket ? 'STRAW5 ticket receipt' : group.id === 'flap' ? 'Flap launch records' : group.id === 'inventory' ? 'OpenFour inventory' : 'Which bids survive?';
+      if (group.id === 'flap') history.replaceState(null, '', ticket ? '#straw5' : '#flap');
       id('steps').replaceChildren(...item.steps.map(([title, detail], i) => {
         const line = make('div', null, 'step');
         const number = make('span', '0' + (i + 1), 'num');
@@ -47,13 +51,17 @@
       id('detail').textContent = group.boundary;
     }
     choices(id('choices'), group.cases, showCase);
-    showCase(0);
+    showCase(initial);
   }
   choices(id('groups'), reviewCases, i => {
     history.replaceState(null, '', '#' + reviewCases[i].id);
     showGroup(i);
   });
-  const fromURL = () => showGroup(Math.max(0, reviewCases.findIndex(g => g.id === location.hash.slice(1))));
+  const fromURL = () => {
+    const ticket = location.hash === '#straw5';
+    const index = Math.max(0, reviewCases.findIndex(g => g.id === (ticket ? 'flap' : location.hash.slice(1))));
+    showGroup(index, ticket ? reviewCases[index].cases.findIndex(c => c.label === 'STRAW5') : 0);
+  };
   window.addEventListener('hashchange', fromURL);
   fromURL();
 })();

@@ -101,34 +101,37 @@ At block 151,662,654, MORE was still sold out.
 Switch to Flap.
 
 24
-00:01:27,000 --> 00:01:32,920
-SHLD required 0.5 tBNB per commitment.
-The minimum and maximum counts were both six.
+00:01:27,000 --> 00:01:31,920
+SHLD required six commitments
+of 0.5 tBNB each.
 
 25
-00:01:33,000 --> 00:01:37,920
-The 0.03 tBNB sample passed our local check
-but fell short of the required amount.
+00:01:32,000 --> 00:01:34,920
+Our sample was only 0.03 tBNB.
 
 26
-00:01:38,000 --> 00:01:41,920
-Amount mismatch. We never attempted a deposit.
+00:01:35,000 --> 00:01:37,920
+We skipped the SHLD deposit.
 
 27
-00:01:42,000 --> 00:01:43,920
-Select STRAW5.
+00:01:38,000 --> 00:01:39,920
+Now select STRAW5.
 
 28
-00:01:44,000 --> 00:01:48,920
-The recorded closing time was January 3, 2027
-at 09:31:33 UTC.
+00:01:40,000 --> 00:01:43,920
+Long Straw runs this separate draw
+on Flap’s BSC testnet.
 
 29
-00:01:49,000 --> 00:01:53,920
-Each ticket required 500 ERC-20 test tokens
-labelled USD.
+00:01:44,000 --> 00:01:49,920
+We paid 500 test USD and 0.0004 tBNB, plus gas.
+The token allowance fell to zero.
 
 30
+00:01:50,000 --> 00:01:53,920
+Block 151,680,463 confirms entry 13.
+
+31
 00:01:54,000 --> 00:01:59,920
-Six winners were configured. Access and remaining
-capacity were unknown. We bought no tickets.
+The draw had six seats. The result and
+our claim were still pending at capture.
