@@ -1,0 +1,135 @@
+{
+  "scope": "Third-party OpenBell guest demonstration on BSC testnet. No STRAW5 or Shielded Invoice transaction.",
+  "rpcProviders": [
+    "https://bsc-testnet-rpc.publicnode.com",
+    "https://bsc-testnet.bnbchain.org"
+  ],
+  "matchedPublicReceipts": 6,
+  "publicVerification": {
+    "chainId": 97,
+    "finalizedBlock": 151684003,
+    "finalizedHash": "0x5bef8fa9d20268175eef16418c184a05bb73da78603dd1c33fe71d8713ea9e6b",
+    "asOfUTC": "2026-12-31T12:21:42.000Z",
+    "evidence": [
+      {
+        "step": "launch",
+        "txHash": "0xb9cf3747a66388170e471595613401b67f38c35b353607632776765c6822bc80",
+        "block": 151683035,
+        "blockHash": "0x189977e86755e4cb29bb750084f965a5f5282ce6f2af45d38bc384753591b3b7",
+        "utc": "2026-12-31T12:14:25.000Z",
+        "status": "success",
+        "url": "https://testnet.bscscan.com/tx/0xb9cf3747a66388170e471595613401b67f38c35b353607632776765c6822bc80"
+      },
+      {
+        "step": "submitBuy",
+        "txHash": "0xb018daf89e9160861a40cc26b8cff393ce8ae78d009174aeb5a3f89413d4608b",
+        "block": 151683126,
+        "blockHash": "0x9d38af42623f7888939a2cbf14a406ed34dc5f44b667b59700c2735c223601b6",
+        "utc": "2026-12-31T12:15:06.000Z",
+        "status": "success",
+        "url": "https://testnet.bscscan.com/tx/0xb018daf89e9160861a40cc26b8cff393ce8ae78d009174aeb5a3f89413d4608b"
+      },
+      {
+        "step": "settle",
+        "txHash": "0x1725487c9e22e931f62d78cd0f6aeaf1fd63a1c3acb6486f30579c4b216bb5cf",
+        "block": 151683427,
+        "blockHash": "0x4992f9bbb0f0b6437b412c50df438871d09dc1d1df63da2a4d63b50a2b404657",
+        "utc": "2026-12-31T12:17:22.000Z",
+        "status": "success",
+        "url": "https://testnet.bscscan.com/tx/0x1725487c9e22e931f62d78cd0f6aeaf1fd63a1c3acb6486f30579c4b216bb5cf"
+      },
+      {
+        "step": "execute",
+        "txHash": "0xb4ef6448b59d0273a2eab5e02e8a8823f610eca26f17866d581d191efdc5d074",
+        "block": 151683480,
+        "blockHash": "0xa9ec29036fc0897354ce98ac8d2f51ced6acd8ae2b6bdf4aee4119c27b3b5414",
+        "utc": "2026-12-31T12:17:46.000Z",
+        "status": "success",
+        "url": "https://testnet.bscscan.com/tx/0xb4ef6448b59d0273a2eab5e02e8a8823f610eca26f17866d581d191efdc5d074"
+      },
+      {
+        "step": "prepareClaim",
+        "txHash": "0x56d8664715b4f9239128ac19c0136f3ce0c7869e920791f67d16b72b41ad16e7",
+        "block": 151683493,
+        "blockHash": "0x7f2b0a81a5f8c5e6bbe23852a17a58b90624eb7180052b68ab189159ca7dfcb1",
+        "utc": "2026-12-31T12:17:52.000Z",
+        "status": "success",
+        "url": "https://testnet.bscscan.com/tx/0x56d8664715b4f9239128ac19c0136f3ce0c7869e920791f67d16b72b41ad16e7"
+      },
+      {
+        "step": "claim",
+        "txHash": "0x33bc2e1c26ed5d4de64695c74cab19e492e1aa29f111308fe99d054344ef9e9b",
+        "block": 151683499,
+        "blockHash": "0x97d7d870da9adb0b14a3e7a87614069093985bd08ca3fdd1f436d40ec2c44384",
+        "utc": "2026-12-31T12:17:55.000Z",
+        "status": "success",
+        "url": "https://testnet.bscscan.com/tx/0x33bc2e1c26ed5d4de64695c74cab19e492e1aa29f111308fe99d054344ef9e9b"
+      }
+    ],
+    "checks": {
+      "auctionBookTokenLinked": true,
+      "orderId": 0,
+      "batch": 1,
+      "orderCount": 3,
+      "submittedOwnerMatchesGuestAndSender": true,
+      "receiptOwnerMatchesSubmitted": true,
+      "buy": true,
+      "auctionPhase": 9,
+      "phaseName": "EXECUTED",
+      "boughtEvent": true,
+      "tradeExecutedSameToken": true,
+      "tradePresetId": 9200002,
+      "prepareClaimId": 0,
+      "claimIds": [
+        0
+      ],
+      "claimedEventId": 0,
+      "refundOnly": false,
+      "receiptClaimed": true
+    },
+    "order0States": [
+      {
+        "provider": "https://bsc-testnet-rpc.publicnode.com",
+        "states": [
+          {
+            "block": 151683126,
+            "claimed": false
+          },
+          {
+            "block": 151683480,
+            "claimed": false
+          },
+          {
+            "block": 151683499,
+            "claimed": true
+          }
+        ]
+      },
+      {
+        "provider": "https://bsc-testnet.bnbchain.org",
+        "states": [
+          {
+            "block": 151683126,
+            "unavailable": true
+          },
+          {
+            "block": 151683480,
+            "unavailable": true
+          },
+          {
+            "block": 151683499,
+            "unavailable": true
+          }
+        ]
+      }
+    ],
+    "order0StatesNote": "Only PublicNode returned historical receipt(0) calls for the three transaction blocks. Both providers returned the same finalized snapshot, public transaction statuses, events and owner checks."
+  },
+  "localObservation": {
+    "decrypted": true,
+    "hasFill": true,
+    "observedUTC": "2026-12-31T12:18:26.205Z",
+    "scope": "Reported by the original guest run only. Public RPC data alone does not establish an individual positive fill. No decrypted amounts included."
+  },
+  "reference": "https://github.com/sidecoo/openbell/blob/main/scripts/live-chain97/verify-guest-loop.mjs"
+}

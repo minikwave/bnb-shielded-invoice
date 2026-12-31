@@ -6,10 +6,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=11142614f4">
   <title>Shielded Invoice · Four.meme sealed bids</title>
-  <script defer src="snapshot.js"></script>
-  <script defer src="demo.js"></script>
+  <script defer src="snapshot.js?v=a3ab9ac198"></script>
+  <script defer src="demo.js?v=1cea45595d"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -22,7 +22,12 @@
   <header>
     <div class="wrap row">
       <div class="brand"><span class="mark"><svg><use href="#shield"/></svg></span>Shielded Invoice</div>
-      <div class="tags"><a class="audit-link" href="./review/index.html#straw5">STRAW5 receipt</a><a class="audit-link" href="./review/index.html">Review evidence</a><a href="https://minikwave.github.io/bnb-shielded-invoice/video/">Watch 2-minute demo ↗</a></div>
+      <div class="tags">
+        <a class="audit-link" href="./review/index.html#straw5">STRAW5 receipt</a>
+        <a class="audit-link" href="./review/index.html">Review evidence</a>
+        <a class="audit-link" href="./review/index.html#openbell">OpenBell auction</a>
+        <a href="https://minikwave.github.io/bnb-shielded-invoice/video/">Watch 2-minute demo ↗</a>
+      </div>
     </div>
   </header>
   <main class="wrap">
@@ -138,8 +143,18 @@
     </aside>
     <aside class="launch-review" aria-label="Testnet launch checks">
       <div class="row"><strong>Testnet launch records</strong><a href="./review/index.html#inventory">Check OpenFour ↗</a></div>
-      <p><b>STRAW5 · Entry 13 confirmed.</b> Our test wallet paid 500 test USD plus 0.0004 tBNB and gas to join Long Straw’s third-party draw. The receipt covers entry only.</p>
-      <div class="row"><a href="./review/index.html#straw5">Inspect the ticket ↗</a><a href="https://testnet.bscscan.com/tx/0x3b99553a5e355e256ca678bfce58e4158763b510cf2a8276663073548657aa33" target="_blank" rel="noreferrer noopener">View on BscScan ↗</a></div>
+      <div class="guest-records">
+        <article>
+          <h3>STRAW5 · Entry 13 confirmed</h3>
+          <p>Our test wallet joined Long Straw’s draw for 500 test USD plus 0.0004 tBNB and gas. This receipt covers entry only.</p>
+          <div class="row"><a href="./review/index.html#straw5">Inspect the ticket ↗</a><a href="https://testnet.bscscan.com/tx/0x3b99553a5e355e256ca678bfce58e4158763b510cf2a8276663073548657aa33" target="_blank" rel="noreferrer noopener">Entry on BscScan ↗</a></div>
+        </article>
+        <article>
+          <h3>OpenBell · Order 0 claimed</h3>
+          <p>We joined a third-party practice auction. Six receipts trace our guest order, batch settlement and claim. Only our local session confirmed an individual fill.</p>
+          <div class="row"><a href="./review/index.html#openbell">Inspect six receipts ↗</a><a href="https://testnet.bscscan.com/tx/0x33bc2e1c26ed5d4de64695c74cab19e492e1aa29f111308fe99d054344ef9e9b" target="_blank" rel="noreferrer noopener">Claim on BscScan ↗</a></div>
+        </article>
+      </div>
     </aside>
     <footer class="row"><span><svg><use href="#lock"/></svg>ZEC and Hinkal locked</span><span>This demo sends no transactions</span><a class="repo-link" href="https://github.com/minikwave/bnb-shielded-invoice/tree/evidence/20261231-integration" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></footer>
   </main>

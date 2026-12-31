@@ -25,6 +25,10 @@ button:hover{color:var(--accent)}
 .sheet,.verdict{border:1px solid var(--line);border-radius:16px;padding:26px;background:white;min-width:0}
 h2{letter-spacing:-.025em;font-size:24px;line-height:1.2}
 .toolbar{margin:18px 0 24px;gap:7px}
+.toolbar[hidden]{display:none}
+.toolbar[hidden]+.timeline{margin-top:20px}
+.tx-links{display:flex;gap:4px 22px;flex-wrap:wrap;font-size:14px;margin-top:4px}
+.tx-links a{padding:3px 0}
 .toolbar button{font-size:14px;padding:10px 14px;border:1px solid var(--line);border-radius:8px}
 .toolbar button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .timeline{display:grid;gap:0}
@@ -53,7 +57,9 @@ footer p{max-width:68ch}
   h1{font-size:35px}h2{font-size:21px}.verdict h2{font-size:26px;margin:5px 0}
   .verdict p{margin-bottom:12px}.verdict .base{padding-top:10px}
   .step{padding-bottom:15px}
+  .tx-links a{padding:7px 0}
 }
+@media(max-width:520px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.tabs button[aria-pressed=true]{background:var(--wash);border-radius:8px 8px 0 0}}
 @media(max-width:380px){.tabs button{font-size:12px}header strong{font-size:14px}.toolbar button{padding:9px 7px}}
 
 .verdict .ticket{color:#fff;font-size:15px;margin:0 0 24px;text-underline-offset:4px}.ticket[hidden]{display:none}
