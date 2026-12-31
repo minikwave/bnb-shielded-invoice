@@ -98,6 +98,10 @@ const reviewCases = [
       [
         "Solidity check",
         "openfour-evm"
+      ],
+      [
+        "Core lookup",
+        "launch-readiness"
       ]
     ],
     "boundary": "MORE published the launch. Inventory remained zero at block 151610568. OpenFour did not execute our bid rules.",
@@ -127,20 +131,20 @@ const reviewCases = [
         "steps": [
           [
             "Read the registry",
-            "The official testnet Registry and Core pointed to each other at block 151519759."
+            "Three testnet RPCs agreed on the official Registry and Core at block 151657445."
           ],
           [
             "Inspect Bonding V1",
-            "The active preset listed five modules and allowed creation at that block."
+            "The preset allowed creation. All five module addresses had runtime code."
           ],
           [
-            "Look up the example asset",
-            "Core had no record of the synthetic token from our original demo."
+            "Look up MORE",
+            "The official Core had no record of MORE. The earlier launch used a separate Core."
           ]
         ],
         "verdict": "No token found",
         "why": "A working preset does not establish that an example asset was launched.",
-        "measure": "5 modules · 0 demo tokens"
+        "measure": "5 modules · 0 MORE records"
       }
     ]
   },
@@ -160,6 +164,10 @@ const reviewCases = [
       [
         "Factory comparison",
         "flap-fixture"
+      ],
+      [
+        "Factory code",
+        "launch-readiness"
       ]
     ],
     "boundary": "The independent Shielded Launch project created SHLD. We read its public testnet record and simulated participation locally.",
@@ -177,7 +185,7 @@ const reviewCases = [
           ],
           [
             "Check current status",
-            "The factory was disabled at blocks 151525296 and 151610520. Existing sales may have separate rules."
+            "At block 151657445 Portal still linked SHLD to the original factory. Its disabled flag and multiplier matched an address without code."
           ]
         ],
         "verdict": "Preview only",

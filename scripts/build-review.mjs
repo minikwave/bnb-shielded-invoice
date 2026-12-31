@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { checkLaunchEvidence } from './check-launch-evidence.mjs';
+import { validate } from './launch-readiness.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL('../evidence/' + name + '.json', import.meta.url)));
 const scenario = (label, steps, verdict, why, measure) => ({label, steps, verdict, why, measure});
 export function buildCases(load = read) {
-  const { probe: e, after: later, first: flap, last: again, preset } = checkLaunchEvidence(load);
+  const { probe: e, after: later, preset } = checkLaunchEvidence(load);
+  const joint = validate(load('launch-readiness'));
   const open = preset.verified;
   assert.ok(open.active && open.createEnabled && !open.fixtureTokenExists);
   assert.equal(Object.keys(open.modules).length,5);
@@ -24,7 +26,7 @@ export function buildCases(load = read) {
           ['Try the same reveal again','The contract refused the duplicate. It also blocked a second commitment from the same bidder.']],
           'Duplicate rejected','A repeated submission cannot count as another bid in this round.','1 accepted · 1 rejected')]},
     {id:'inventory',label:'OpenFour',question:'Is this sale still open?',
-      files:[['Launch and vault','openfour-launch'],['Recheck','openfour-recheck'],['Testnet preset','openfour-testnet'],['Solidity check','openfour-evm']],
+      files:[['Launch and vault','openfour-launch'],['Recheck','openfour-recheck'],['Testnet preset','openfour-testnet'],['Solidity check','openfour-evm'],['Core lookup','launch-readiness']],
       boundary:'MORE published the launch. Inventory remained zero at block ' + later.finalized.number + '. OpenFour did not execute our bid rules.',
       cases:[scenario('Closed sale',[
         ['Locate the launch','The creation event for MORE’s testnet example matched its Core record.'],
@@ -32,17 +34,17 @@ export function buildCases(load = read) {
         ['Deny the commitment','The temporary contract read that vault directly. With zero inventory it rejected a new bid.']
       ],'Sale closed','Every bidder received zero in our local allocation check. No balance changed.','0 units available'),
       scenario('Preset only',[
-        ['Read the registry','The official testnet Registry and Core pointed to each other at block ' + open.blockNumber + '.'],
-        ['Inspect Bonding V1','The active preset listed five modules and allowed creation at that block.'],
-        ['Look up the example asset','Core had no record of the synthetic token from our original demo.']
-      ],'No token found','A working preset does not establish that an example asset was launched.','5 modules · 0 demo tokens')]},
+        ['Read the registry','Three testnet RPCs agreed on the official Registry and Core at block ' + joint + '.'],
+        ['Inspect Bonding V1','The preset allowed creation. All five module addresses had runtime code.'],
+        ['Look up MORE','The official Core had no record of MORE. The earlier launch used a separate Core.']
+      ],'No token found','A working preset does not establish that an example asset was launched.','5 modules · 0 MORE records')]},
     {id:'flap',label:'Flap',question:'Does the launch input match its event?',
-      files:[['SHLD launch','flap-round'],['Recheck','flap-recheck'],['Factory comparison','flap-fixture']],
+      files:[['SHLD launch','flap-round'],['Recheck','flap-recheck'],['Factory comparison','flap-fixture'],['Factory code','launch-readiness']],
       boundary:'The independent Shielded Launch project created SHLD. We read its public testnet record and simulated participation locally.',
       cases:[scenario('Check launch',[
         ['Decode SHLD creation','The Portal event and launch input identified the same factory.'],
         ['Rebuild the input','The locally encoded call data matched the original input. The preview sent no value.'],
-        ['Check current status','The factory was disabled at blocks ' + flap.state.block + ' and ' + again.state.block + '. Existing sales may have separate rules.']
+        ['Check current status','At block ' + joint + ' Portal still linked SHLD to the original factory. Its disabled flag and multiplier matched an address without code.']
       ],'Preview only','The factory record does not confirm permission to launch or participate.','Factory disabled'),
       scenario('Change round',[
         ['Size a sample request','One percent of the recorded 3 tBNB target is 0.03 tBNB.'],

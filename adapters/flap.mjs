@@ -12,7 +12,7 @@ const PORTAL = '0x000042108465206185A077Edc3F3fd2b49060000';
 const SLOT = '0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc';
 const EXPLORER = 'https://testnet.bscscan.com';
 
-async function batch(url, calls) {
+export async function batch(url, calls) {
   const body = calls.map(([method, params], id) => ({ jsonrpc: '2.0', id, method, params }));
   const res = await fetch(url, {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15000),
@@ -28,7 +28,7 @@ async function batch(url, calls) {
   });
 }
 
-function describeCode(hex) {
+export function describeCode(hex) {
   if (typeof hex !== 'string' || !/^0x(?:[0-9a-f]{2})+$/i.test(hex)) throw new Error('Empty or invalid code');
   const code = Buffer.from(hex.slice(2), 'hex');
   return { bytes: code.length, sha256: createHash('sha256').update(code).digest('hex') };

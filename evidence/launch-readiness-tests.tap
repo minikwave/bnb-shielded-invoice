@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: Flap preview factory state decodes the archived ABI result and rejects invalid values
+ok 1 - Flap preview factory state decodes the archived ABI result and rejects invalid values
+  ---
+  duration_ms: 11.0665
+  type: 'test'
+  ...
+# Subtest: Flap testnet replay binds the view call to the portal block and tolerates shuffled RPC replies
+ok 2 - Flap testnet replay binds the view call to the portal block and tolerates shuffled RPC replies
+  ---
+  duration_ms: 157.2448
+  type: 'test'
+  ...
+# Subtest: Flap fixture check rejects conflicting results
+ok 3 - Flap fixture check rejects conflicting results
+  ---
+  duration_ms: 9.196
+  type: 'test'
+  ...
+# Subtest: review rejects the wrong chain, a different preset or another token
+ok 4 - review rejects the wrong chain, a different preset or another token
+  ---
+  duration_ms: 96.3195
+  type: 'test'
+  ...
+# Subtest: the archived Solidity result must sit between two distinct vault reads
+ok 5 - the archived Solidity result must sit between two distinct vault reads
+  ---
+  duration_ms: 86.4565
+  type: 'test'
+  ...
+# Subtest: two identical raw EVM replies must still agree with the decoded decisions
+ok 6 - two identical raw EVM replies must still agree with the decoded decisions
+  ---
+  duration_ms: 14.253
+  type: 'test'
+  ...
+# Subtest: the closed vault cannot reuse simulated supply, allocations or round ID
+ok 7 - the closed vault cannot reuse simulated supply, allocations or round ID
+  ---
+  duration_ms: 96.8264
+  type: 'test'
+  ...
+# Subtest: Flap evidence binds both observations to the Portal, launcher, event and factory
+ok 8 - Flap evidence binds both observations to the Portal, launcher, event and factory
+  ---
+  duration_ms: 132.5935
+  type: 'test'
+  ...
+# Subtest: the simulated Flap round cannot claim a third-party payment or accept altered terms
+ok 9 - the simulated Flap round cannot claim a third-party payment or accept altered terms
+  ---
+  duration_ms: 81.6271
+  type: 'test'
+  ...
+# Subtest: three testnet observations match at the same finalized block
+ok 10 - three testnet observations match at the same finalized block
+  ---
+  duration_ms: 8.7096
+  type: 'test'
+  ...
+# Subtest: a different Core or a stale block prevents rendering
+ok 11 - a different Core or a stale block prevents rendering
+  ---
+  duration_ms: 149.667
+  type: 'test'
+  ...
+# Subtest: even unanimous RPC replies fail on preset, lookup, code or factory drift
+ok 12 - even unanimous RPC replies fail on preset, lookup, code or factory drift
+  ---
+  duration_ms: 66.9935
+  type: 'test'
+  ...
+# Subtest: wrong chain stops live reads before any contract call
+ok 13 - wrong chain stops live reads before any contract call
+  ---
+  duration_ms: 2.4604
+  type: 'test'
+  ...
+# Subtest: the offline review matches the captures, with traceable sources for each decision
+ok 14 - the offline review matches the captures, with traceable sources for each decision
+  ---
+  duration_ms: 78.7353
+  type: 'test'
+  ...
+# Subtest: a changed decision in the stored evidence blocks rebuilding the review
+ok 15 - a changed decision in the stored evidence blocks rebuilding the review
+  ---
+  duration_ms: 29.3831
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 996.4898

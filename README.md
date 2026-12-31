@@ -18,6 +18,15 @@ Our [Solidity probe](contracts/OpenFourBidProbe.sol) ran as a temporary contract
 
 [Open the offline demo](demo/index.html) · [Two-minute script](docs/DEMO.md) · [Privacy model](docs/PRIVACY_MODEL.md) · [Testnet evidence](docs/TESTNET.md)
 
+### One block, two testnet checks
+
+Three BSC testnet RPC endpoints agreed at [block 151657445](https://testnet.bscscan.com/block/151657445). [The capture](evidence/launch-readiness.json) lists each endpoint in the same order as its observations.
+
+* **Four.meme** · The official Registry and Core pointed to each other and were unpaused. Bonding V1 allowed creation. All five module addresses had code. Looking up MORE on this Core returned the same empty record as the synthetic control. The separate Core in the MORE event matters.
+* **Flap** · Portal still mapped the SHLD launcher to the original factory, which had 6,357 bytes of code. The feature flags were zero and the salt lock fee read 5,000,000,000,000,000 wei. No fee was paid. Portal v1.3.0 returned disabled and 10,000 bps for both that factory and a control address with no code. A multiplier alone cannot establish permission to launch. These reads leave existing sale participation rules unresolved.
+
+Run `node scripts/launch-readiness.mjs` offline or add `--live` for fresh unsigned reads. Both commands stop on an unexpected state change. The live command prints a new capture without replacing the recorded example. No transaction is sent.
+
 ### Second observations · 31 December 2026 UTC
 
 The [MORE vault](evidence/openfour-recheck.json) was still migrated with zero inventory at [block 151610568](https://testnet.bscscan.com/block/151610568). The [SHLD factory](evidence/flap-recheck.json) remained disabled at [block 151610520](https://testnet.bscscan.com/block/151610520). Both launches belong to other teams. Our simulation cannot allocate from the live vault or establish permission to join a sale. Run `node --test tests/launch-rechecks.test.mjs` to compare these snapshots offline.
