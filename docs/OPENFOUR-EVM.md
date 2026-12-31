@@ -28,7 +28,7 @@ node scripts/check-launch-evidence.mjs
 node --test tests/review.test.mjs tests/launch-evidence.test.mjs
 ```
 
-The review builder runs the same checks before generating the seven examples. Its input includes the official OpenFour preset read and the Flap Portal snapshot. The five rows in the command output show the following observations.
+The review builder runs the same checks before generating the eight examples. It also compares the [official and external Core lookups](../evidence/launch-comparison.json) at block 151661260 and checks the [SHLD denomination](flap-round.md#fixed-amount-check). The five rows in the earlier command output show the following observations.
 
 | Public testnet evidence | What to compare |
 | --- | --- |

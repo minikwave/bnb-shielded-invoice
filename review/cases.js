@@ -84,6 +84,10 @@ const reviewCases = [
     "question": "Is this sale still open?",
     "files": [
       [
+        "Both Cores",
+        "launch-comparison"
+      ],
+      [
         "Launch and vault",
         "openfour-launch"
       ],
@@ -104,7 +108,7 @@ const reviewCases = [
         "launch-readiness"
       ]
     ],
-    "boundary": "MORE published the launch. Inventory remained zero at block 151610568. OpenFour did not execute our bid rules.",
+    "boundary": "MORE published the launch. Inventory remained zero at block 151661260. OpenFour did not execute our bid rules.",
     "cases": [
       {
         "label": "Closed sale",
@@ -127,32 +131,36 @@ const reviewCases = [
         "measure": "0 units available"
       },
       {
-        "label": "Preset only",
+        "label": "Compare Cores",
         "steps": [
           [
-            "Read the registry",
-            "Three testnet RPCs agreed on the official Registry and Core at block 151657445."
+            "Check the preset",
+            "At block 151657445, Bonding V1 allowed creation. All five module addresses had code."
           ],
           [
-            "Inspect Bonding V1",
-            "The preset allowed creation. All five module addresses had runtime code."
+            "Query the official Core",
+            "At block 151661260, the official Core 0xd6DA…85Db returned exists = false for MORE."
           ],
           [
-            "Look up MORE",
-            "The official Core had no record of MORE. The earlier launch used a separate Core."
+            "Query the event emitter",
+            "At the same block, 0xB969…e4ba returned exists = true for the same token. The vault and creation block matched the event."
           ]
         ],
-        "verdict": "No token found",
-        "why": "A working preset does not establish that an example asset was launched.",
-        "measure": "5 modules · 0 MORE records"
+        "verdict": "External Core only",
+        "why": "The two Cores keep separate token records. The vault pointed to the external Core and had no inventory left.",
+        "measure": "1 token · 2 Core lookups"
       }
     ]
   },
   {
     "id": "flap",
     "label": "Flap",
-    "question": "Does the launch input match its event?",
+    "question": "Does the sample fit the SHLD round?",
     "files": [
+      [
+        "SHLD terms",
+        "launch-comparison"
+      ],
       [
         "SHLD launch",
         "flap-round"
@@ -173,6 +181,26 @@ const reviewCases = [
     "boundary": "The independent Shielded Launch project created SHLD. We read its public testnet record and simulated participation locally.",
     "cases": [
       {
+        "label": "Compare amounts",
+        "steps": [
+          [
+            "Read the launcher",
+            "At block 151661260, SHLD specified a fixed 0.5 tBNB per commitment. The minimum and maximum were both 6."
+          ],
+          [
+            "Check the target",
+            "6 × 0.5 tBNB matches the 3 tBNB target. These settings do not show how many people joined or whether the round is open."
+          ],
+          [
+            "Compare the local sample",
+            "Our 0.03 tBNB example passes the local commitment check but falls below the fixed amount."
+          ]
+        ],
+        "verdict": "Amount mismatch",
+        "why": "Only the amounts were compared. No deposit was attempted and no rejection was observed on-chain.",
+        "measure": "0.03 sample · 0.5 tBNB required"
+      },
+      {
         "label": "Check launch",
         "steps": [
           [
@@ -184,8 +212,8 @@ const reviewCases = [
             "The locally encoded call data matched the original input. The preview sent no value."
           ],
           [
-            "Check current status",
-            "At block 151657445 Portal still linked SHLD to the original factory. Its disabled flag and multiplier matched an address without code."
+            "Check the factory",
+            "At block 151661260 Portal still linked SHLD to its original factory. The factory was disabled. Its flag alone cannot determine if the existing round is open."
           ]
         ],
         "verdict": "Preview only",

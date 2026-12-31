@@ -1,14 +1,16 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { checkLaunchEvidence } from './check-launch-evidence.mjs';
-import { validate } from './launch-readiness.mjs';
+import { compareLaunches } from './launch-comparison.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL('../evidence/' + name + '.json', import.meta.url)));
 const scenario = (label, steps, verdict, why, measure) => ({label, steps, verdict, why, measure});
 export function buildCases(load = read) {
-  const { probe: e, after: later, preset } = checkLaunchEvidence(load);
-  const joint = validate(load('launch-readiness'));
+  const { probe: e, after: later, last, preset, priorBlock, block, count, unitWei, sampleMatches } = compareLaunches(load);
+  assert.equal(sampleMatches, false);
+  const tBNB = wei => wei.padStart(19, '0').replace(/(\d{18})$/, '.$1').replace(/\.?0+$/, '');
+  const unit = tBNB(unitWei), sample = tBNB(last.local.contributionWei);
+  const short = address => address.slice(0,6) + '…' + address.slice(-4);
   const open = preset.verified;
   assert.ok(open.active && open.createEnabled && !open.fixtureTokenExists);
   assert.equal(Object.keys(open.modules).length,5);
@@ -26,25 +28,30 @@ export function buildCases(load = read) {
           ['Try the same reveal again','The contract refused the duplicate. It also blocked a second commitment from the same bidder.']],
           'Duplicate rejected','A repeated submission cannot count as another bid in this round.','1 accepted · 1 rejected')]},
     {id:'inventory',label:'OpenFour',question:'Is this sale still open?',
-      files:[['Launch and vault','openfour-launch'],['Recheck','openfour-recheck'],['Testnet preset','openfour-testnet'],['Solidity check','openfour-evm'],['Core lookup','launch-readiness']],
-      boundary:'MORE published the launch. Inventory remained zero at block ' + later.finalized.number + '. OpenFour did not execute our bid rules.',
+      files:[['Both Cores','launch-comparison'],['Launch and vault','openfour-launch'],['Recheck','openfour-recheck'],['Testnet preset','openfour-testnet'],['Solidity check','openfour-evm'],['Core lookup','launch-readiness']],
+      boundary:'MORE published the launch. Inventory remained zero at block ' + block + '. OpenFour did not execute our bid rules.',
       cases:[scenario('Closed sale',[
         ['Locate the launch','The creation event for MORE’s testnet example matched its Core record.'],
         ['Check inventory','The vault had migrated. Its remaining balance for sale was zero.'],
         ['Deny the commitment','The temporary contract read that vault directly. With zero inventory it rejected a new bid.']
       ],'Sale closed','Every bidder received zero in our local allocation check. No balance changed.','0 units available'),
-      scenario('Preset only',[
-        ['Read the registry','Three testnet RPCs agreed on the official Registry and Core at block ' + joint + '.'],
-        ['Inspect Bonding V1','The preset allowed creation. All five module addresses had runtime code.'],
-        ['Look up MORE','The official Core had no record of MORE. The earlier launch used a separate Core.']
-      ],'No token found','A working preset does not establish that an example asset was launched.','5 modules · 0 MORE records')]},
-    {id:'flap',label:'Flap',question:'Does the launch input match its event?',
-      files:[['SHLD launch','flap-round'],['Recheck','flap-recheck'],['Factory comparison','flap-fixture'],['Factory code','launch-readiness']],
+      scenario('Compare Cores',[
+        ['Check the preset','At block ' + priorBlock + ', Bonding V1 allowed creation. All five module addresses had code.'],
+        ['Query the official Core','At block ' + block + ', the official Core ' + short(later.official.core) + ' returned exists = false for MORE.'],
+        ['Query the event emitter','At the same block, ' + short(later.reference.core) + ' returned exists = true for the same token. The vault and creation block matched the event.']
+      ],'External Core only','The two Cores keep separate token records. The vault pointed to the external Core and had no inventory left.','1 token · 2 Core lookups')]},
+    {id:'flap',label:'Flap',question:'Does the sample fit the SHLD round?',
+      files:[['SHLD terms','launch-comparison'],['SHLD launch','flap-round'],['Recheck','flap-recheck'],['Factory comparison','flap-fixture'],['Factory code','launch-readiness']],
       boundary:'The independent Shielded Launch project created SHLD. We read its public testnet record and simulated participation locally.',
-      cases:[scenario('Check launch',[
+      cases:[scenario('Compare amounts',[
+        ['Read the launcher','At block ' + block + ', SHLD specified a fixed ' + unit + ' tBNB per commitment. The minimum and maximum were both ' + count + '.'],
+        ['Check the target',count + ' × ' + unit + ' tBNB matches the 3 tBNB target. These settings do not show how many people joined or whether the round is open.'],
+        ['Compare the local sample','Our ' + sample + ' tBNB example passes the local commitment check but falls below the fixed amount.']
+      ],'Amount mismatch','Only the amounts were compared. No deposit was attempted and no rejection was observed on-chain.',sample + ' sample · ' + unit + ' tBNB required'),
+      scenario('Check launch',[
         ['Decode SHLD creation','The Portal event and launch input identified the same factory.'],
         ['Rebuild the input','The locally encoded call data matched the original input. The preview sent no value.'],
-        ['Check current status','At block ' + joint + ' Portal still linked SHLD to the original factory. Its disabled flag and multiplier matched an address without code.']
+        ['Check the factory','At block ' + block + ' Portal still linked SHLD to its original factory. The factory was disabled. Its flag alone cannot determine if the existing round is open.']
       ],'Preview only','The factory record does not confirm permission to launch or participate.','Factory disabled'),
       scenario('Change round',[
         ['Size a sample request','One percent of the recorded 3 tBNB target is 0.03 tBNB.'],

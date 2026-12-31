@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: the same MORE address exists only on the external Core and its vault is empty
+ok 1 - the same MORE address exists only on the external Core and its vault is empty
+  ---
+  duration_ms: 7.0126
+  ...
+# Subtest: the 1% example fails the SHLD denomination comparison without asserting availability
+ok 2 - the 1% example fails the SHLD denomination comparison without asserting availability
+  ---
+  duration_ms: 10.0904
+  ...
+# Subtest: a stale height, mixed block, repeated endpoint, altered target or wrong selector blocks the review
+ok 3 - a stale height, mixed block, repeated endpoint, altered target or wrong selector blocks the review
+  ---
+  duration_ms: 34.783
+  ...
+# Subtest: even unanimous readings cannot contradict the two Core records, vault, Portal or SHLD terms
+ok 4 - even unanimous readings cannot contradict the two Core records, vault, Portal or SHLD terms
+  ---
+  duration_ms: 42.8786
+  ...
+# Subtest: projected public fields omit the creator, titles and schema descriptions and reject bad offsets
+ok 5 - projected public fields omit the creator, titles and schema descriptions and reject bad offsets
+  ---
+  duration_ms: 10.0442
+  ...
+# Subtest: wrong-chain RPC stops the comparison before contract reads
+ok 6 - wrong-chain RPC stops the comparison before contract reads
+  ---
+  duration_ms: 2.5562
+  ...
+# Subtest: review rejects the wrong chain, a different preset or another token
+ok 7 - review rejects the wrong chain, a different preset or another token
+  ---
+  duration_ms: 13.9009
+  ...
+# Subtest: the archived Solidity result must sit between two distinct vault reads
+ok 8 - the archived Solidity result must sit between two distinct vault reads
+  ---
+  duration_ms: 11.3687
+  ...
+# Subtest: two identical raw EVM replies must still agree with the decoded decisions
+ok 9 - two identical raw EVM replies must still agree with the decoded decisions
+  ---
+  duration_ms: 3.056
+  ...
+# Subtest: the closed vault cannot reuse simulated supply, allocations or round ID
+ok 10 - the closed vault cannot reuse simulated supply, allocations or round ID
+  ---
+  duration_ms: 13.7954
+  ...
+# Subtest: Flap evidence binds both observations to the Portal, launcher, event and factory
+ok 11 - Flap evidence binds both observations to the Portal, launcher, event and factory
+  ---
+  duration_ms: 7.9496
+  ...
+# Subtest: the simulated Flap round cannot claim a third-party payment or accept altered terms
+ok 12 - the simulated Flap round cannot claim a third-party payment or accept altered terms
+  ---
+  duration_ms: 11.303
+  ...
+# Subtest: three testnet observations match at the same finalized block
+ok 13 - three testnet observations match at the same finalized block
+  ---
+  duration_ms: 2.3232
+  ...
+# Subtest: a different Core or a stale block prevents rendering
+ok 14 - a different Core or a stale block prevents rendering
+  ---
+  duration_ms: 18.734
+  ...
+# Subtest: even unanimous RPC replies fail on preset, lookup, code or factory drift
+ok 15 - even unanimous RPC replies fail on preset, lookup, code or factory drift
+  ---
+  duration_ms: 12.6865
+  ...
+# Subtest: wrong chain stops live reads before any contract call
+ok 16 - wrong chain stops live reads before any contract call
+  ---
+  duration_ms: 1.0356
+  ...
+# Subtest: the offline review matches the captures, with traceable sources for each decision
+ok 17 - the offline review matches the captures, with traceable sources for each decision
+  ---
+  duration_ms: 11.5962
+  ...
+# Subtest: a changed decision in the stored evidence blocks rebuilding the review
+ok 18 - a changed decision in the stored evidence blocks rebuilding the review
+  ---
+  duration_ms: 2.6927
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 235.762

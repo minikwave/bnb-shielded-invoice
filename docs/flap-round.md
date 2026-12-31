@@ -15,6 +15,25 @@ The [capture](../evidence/flap-round.json) separates the external creation from 
 
 The [official deployment list](https://docs.flap.sh/en/flap/v2/developers/deployed-contract-addresses) identifies the Portal. The [indexing guide](https://docs.flap.sh/en/flap/v2/developers/pool-launch/build-an-indexer) defines the event and fixed-point terms. The [contract guide](https://docs.flap.sh/en/flap/v2/developers/pool-launch/build-on-pool-launch) and [interface](https://github.com/flap-sh/FlapPoolLaunchVaultExample/blob/main/src/flap/IPortal.sol) explain the view calls.
 
+## Fixed amount check
+
+At [block 151661260](https://testnet.bscscan.com/block/151661260) three BSC testnet endpoints agreed on [the selected launch fields](../evidence/launch-comparison.json). The factory's `launcherDataSchema()` lists a denomination with 18 decimals, minimum and maximum commitments, and a sale duration. We compared the corresponding amount and count fields with the SHLD launcher's view calls.
+
+| Launcher view | Result |
+| --- | --- |
+| `denomination()` | 500000000000000000 wei, or 0.5 tBNB per commitment |
+| `minCommits()` and `maxCommits()` | 6 each |
+| `description()` | The 3 tBNB target equals 6 × 0.5 tBNB. Its other selected terms still match the creation event. |
+
+The local 0.03 tBNB example falls below the fixed denomination. It tests commitment integrity only. No one attempted a deposit in this check. We observed no on-chain acceptance or rejection. We did not establish a current commitment count, remaining capacity, deadline or eligibility. Portal still reported the factory disabled, which alone cannot settle those questions for an existing launcher.
+
+Run the offline comparison and tests with Node 22+. The optional `--live` flag on the first command repeats public reads at a new common finalized block. The capture keeps selected Core words, schema field names, types, decimals and structured terms. It omits creator identities and free-form descriptions.
+
+```sh
+node scripts/launch-comparison.mjs
+node --test tests/launch-comparison.test.mjs tests/launch-evidence.test.mjs tests/launch-readiness.test.mjs tests/review.test.mjs
+```
+
 ## What our code reproduced
 
 1. The [local helper](../src/flap-stub.mjs) re-encoded the same factory and the observed 512-byte opaque payload. The resulting calldata matched the transaction input byte for byte. The external transaction carried 0.005 tBNB. Our preview uses zero value. This checks ABI encoding only. We did not reconstruct the factory-specific payload from scratch or simulate EVM execution.

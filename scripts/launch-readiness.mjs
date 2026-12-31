@@ -26,8 +26,7 @@ const calls = [
 ].map(([to,data]) => ({to,data}));
 const targets = {...modules, factory};
 
-export function validate(record) {
-  const {anchor, observations} = record;
+export function validateAnchor(anchor) {
   assert.equal(anchor.chainId,97);
   assert.equal(anchor.txHash,null);
   assert.equal(anchor.mode,'read-only');
@@ -40,7 +39,14 @@ export function validate(record) {
   for (const key of ['proxy','version','implementation'])
     assert.deepEqual(anchor[key],control.portal[key],'Portal '+key+' changed');
   assert.deepEqual(anchor.endpoints.map(e=>e.url),control.portal.endpoints.map(e=>e.url));
+  assert.equal(new Set(anchor.endpoints.map(e=>e.url)).size,3);
+  assert.ok(anchor.endpoints.every(e=>Number.isSafeInteger(e.finalizedAtStart)));
   assert.equal(anchor.block,Math.min(...anchor.endpoints.map(e=>e.finalizedAtStart)));
+}
+
+export function validate(record) {
+  const {anchor, observations} = record;
+  validateAnchor(anchor);
   assert.equal(observations.length,3);
   assert.deepEqual(record.calls,calls);
   assert.notEqual(core.toLowerCase(),more.reference.core.toLowerCase());

@@ -6,13 +6,20 @@
 
 ## Run the bid checks offline
 
-**Start with `node scripts/check-launch-evidence.mjs`** in a fresh checkout with Node 22+. No package installation or wallet is needed. The checker decodes both recorded EVM responses, compares the same MORE vault before and after the probe and checks both SHLD observations. [What the five rows prove](docs/OPENFOUR-EVM.md#offline-comparison).
+**Start with `node scripts/launch-comparison.mjs`** in a fresh checkout with Node 22+. No package installation or wallet is needed. It compares both OpenFour Cores and checks the SHLD amount against the launcher. It also runs [the earlier offline checks](docs/OPENFOUR-EVM.md#offline-comparison) on the recorded EVM replies, vault inventory and SHLD observations.
+
+Three BSC testnet endpoints agreed at [block 151661260](https://testnet.bscscan.com/block/151661260). [Recorded calls and selected fields](evidence/launch-comparison.json) · [18 offline checks](evidence/launch-comparison-tests.tap).
+
+* **OpenFour** · The same `tokens(MORE)` call returned `exists=false` on the documented Core and `exists=true` on the third-party event emitter. Its vault, creation block and preset matched the event. The vault still reported phase 3, sold out and zero remaining.
+* **Flap** · The SHLD launcher specified [0.5 tBNB per commitment](docs/flap-round.md#fixed-amount-check), with minimum and maximum counts of six. Our 0.03 tBNB sample passes the local commitment check but fails the amount comparison. The configured target gives no count of actual contributions. Availability remains unknown.
+
+Use `node scripts/launch-comparison.mjs --live` for fresh, unsigned testnet reads. It prints a capture only when the checks pass and leaves the archive unchanged.
 
 Open [review/index.html](review/index.html) in a local checkout or choose **Review evidence** in [the bid demo](demo/index.html). Compare an unchanged reveal, a one-wei change and a duplicate. The other views distinguish a real closed vault from a simulated round and show how Flap launch terms were checked.
 
 Our [Solidity probe](contracts/OpenFourBidProbe.sol) ran as a temporary contract in two unsigned BSC testnet calls at [block 151599172](https://testnet.bscscan.com/block/151599172). Both returned identical results. The probe rejected a commitment against the sold-out third-party vault. Its synthetic bid book accepted the correct reveal once and rejected altered, duplicate and out-of-window operations. Nothing was deployed or traded.
 
-[Reproduction guide](docs/OPENFOUR-EVM.md) · [Captured EVM results](evidence/openfour-evm.json) · [Local Node tests · 101 passed](evidence/review-tests.txt). Run `node scripts/openfour-evm.mjs --replay` to verify the stored responses, and `node scripts/build-review.mjs` to refresh the seven review examples. The existing hosted page and recording predate this review. The [Foundry suite](evidence/review-foundry.txt) runs ten checks with `forge test --offline` and solc 0.8.28, including two independent bidders and 256 randomized amount cases.
+[Reproduction guide](docs/OPENFOUR-EVM.md) · [Captured EVM results](evidence/openfour-evm.json) · [Earlier Node suite · 101 passed](evidence/review-tests.txt). Run `node scripts/openfour-evm.mjs --replay` to verify the stored responses, and `node scripts/build-review.mjs` to refresh the eight review examples. The existing hosted page and recording predate this review. The [Foundry suite](evidence/review-foundry.txt) runs ten checks with `forge test --offline` and solc 0.8.28, including two independent bidders and 256 randomized amount cases.
 
 **Simulation only.** Node verifies synthetic commitments. The browser replays those results and computes all six allocations using the same integer algorithm. The full example is public, including the amounts. No tokens were launched or purchased. No wallet, funds or OpenFour connection are needed.
 
@@ -143,7 +150,7 @@ The contract records the first timestamp per receipt hash. Its event exposes the
 
 ## Release scope
 
-The [HackQuest brief](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) allows for clearly labelled simulations subject to final rules. The next milestone is to verify real launch events, vault phase and inventory for the [proposed OpenFour binding](docs/FOURMEME_SIM.md). An actual launch, ZEC payment and Hinkal mainnet flow remain outside this demo.
+The [HackQuest brief](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) allows for clearly labelled simulations subject to final rules. The [proposed OpenFour binding](docs/FOURMEME_SIM.md) still lacks a verified open sale on the documented Core. Our own launch, ZEC payment and Hinkal mainnet flow remain outside this demo.
 
 [Original work and dependencies](docs/PRIOR_WORK.md) · [MIT license](LICENSE) · [Manual approval checklist](docs/HINKAL_APPROVAL_CHECKLIST.md) · [Flap design](docs/FLAP_PRIVATE_PARTICIPATION.md)
 
