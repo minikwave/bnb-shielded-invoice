@@ -1,44 +1,15 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { checkLaunchEvidence } from './check-launch-evidence.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL('../evidence/' + name + '.json', import.meta.url)));
 const scenario = (label, steps, verdict, why, measure) => ({label, steps, verdict, why, measure});
 export function buildCases(load = read) {
-  const e = load('openfour-evm'), s = e.synthetic;
-  const later = load('openfour-recheck'), again = load('flap-recheck');
-  assert.equal(later.reference.chainId,97);
-  assert.equal(later.verified.canAllocate,false);
-  assert.equal(later.verified.inventoryCheck.supply,'0');
-  assert.equal(again.chainId,97);
-  assert.equal(again.state.enabled,false);
-  assert.equal(again.local.txHash,null);
-  assert.equal(e.chainId,97);
-  assert.equal(e.bothRpcResultsEqual,true);
-  assert.equal(e.broadcastByScript,false);
-  assert.equal(e.deployedAddress,null);
-  assert.equal(e.txHash,null);
-  assert.equal(e.reads.length,2);
-  assert.equal(e.reads[0].raw,e.reads[1].raw);
-  assert.equal(e.thirdParty.remainingForSale,'0');
-  assert.equal(e.thirdParty.commitRejected,true);
-  assert.equal(s.bidAmountWei,'400000000000000000');
-  for (const key of ['commitAccepted','duplicateCommitRejected','earlyRevealRejected',
-      'lateCommitRejected','changedRevealRejected','validRevealAccepted','duplicateRevealRejected'])
-    assert.equal(s[key],true,key);
-  const open = load('openfour-testnet').verified;
-  const launch = load('openfour-launch').verified;
-  const flap = load('flap-round');
+  const { probe: e, after: later, first: flap, last: again, preset } = checkLaunchEvidence(load);
+  const open = preset.verified;
   assert.ok(open.active && open.createEnabled && !open.fixtureTokenExists);
   assert.equal(Object.keys(open.modules).length,5);
-  assert.equal(launch.phase,'Migrated');
-  assert.equal(launch.canAllocate,false);
-  assert.equal(launch.inventoryCheck.allocated,'0');
-  assert.equal(flap.externalCreation.localCalldataMatches,true);
-  assert.equal(flap.state.enabled,false);
-  assert.equal(flap.local.contributionWei,'30000000000000000');
-  assert.equal(flap.state.terms.targetRaise,'3000000000000000000');
-  assert.ok(flap.local.changedRoundRejected && flap.local.repeatRejected && flap.local.validAccepted);
   const first = ['Commit a 0.4 unit bid', 'Our temporary contract recorded a commitment for a synthetic bidder. The sample salt is public.'];
   const window = ['Open the reveal window','The coordinator switched phases. Early reveals and late commitments were rejected.'];
   return [

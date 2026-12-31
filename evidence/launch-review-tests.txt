@@ -1,0 +1,19 @@
+Node v24.22.3 · Windows x64 · 2026-12-31 UTC
+node --no-deprecation --test tests/review.test.mjs tests/launch-evidence.test.mjs
+
+✔ review rejects the wrong chain, a different preset or another token (38.6793ms)
+✔ the archived Solidity result must sit between two distinct vault reads (18.757ms)
+✔ two identical raw EVM replies must still agree with the decoded decisions (4.7293ms)
+✔ the closed vault cannot reuse simulated supply, allocations or round ID (102.2398ms)
+✔ Flap evidence binds both observations to the Portal, launcher, event and factory (72.3207ms)
+✔ the simulated Flap round cannot claim a third-party payment or accept altered terms (71.3193ms)
+✔ the offline review matches the captures, with traceable sources for each decision (42.6029ms)
+✔ a changed decision in the stored evidence blocks rebuilding the review (7.6694ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 778.7165

@@ -6,6 +6,8 @@
 
 ## Run the bid checks offline
 
+**Start with `node scripts/check-launch-evidence.mjs`** in a fresh checkout with Node 22+. No package installation or wallet is needed. The checker decodes both recorded EVM responses, compares the same MORE vault before and after the probe and checks both SHLD observations. [What the five rows prove](docs/OPENFOUR-EVM.md#offline-comparison).
+
 Open [review/index.html](review/index.html) in a local checkout or choose **Review evidence** in [the bid demo](demo/index.html). Compare an unchanged reveal, a one-wei change and a duplicate. The other views distinguish a real closed vault from a simulated round and show how Flap launch terms were checked.
 
 Our [Solidity probe](contracts/OpenFourBidProbe.sol) ran as a temporary contract in two unsigned BSC testnet calls at [block 151599172](https://testnet.bscscan.com/block/151599172). Both returned identical results. The probe rejected a commitment against the sold-out third-party vault. Its synthetic bid book accepted the correct reveal once and rejected altered, duplicate and out-of-window operations. Nothing was deployed or traded.
