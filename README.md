@@ -6,6 +6,10 @@
 
 ## Can I enter a live launch? · 31 December 2026 UTC
 
+**[STRAW5 funding check](docs/STRAW-FUNDING.md).** The [testnet faucet](https://abc.flap.sh/faucet) lists the matching USD contract under USDT. Three RPC endpoints agreed on a simulated 1,000-token mint, a 500-token allowance and its reset to zero. Twelve historical calls from distinct addresses each attached 0.0004 tBNB in addition to the test tokens. The page did not expose a ticket action in our session. We could not confirm access or a mandatory fee.
+
+**[OpenFour search](docs/OPENFOUR-WEEK.md).** Across 1,355,000 BSC testnet blocks, the documented developer Core and MORE Core emitted no matching creation events. Run `node scripts/openfour-week.mjs --latest` for newer candidates. [72 focused tests passed](evidence/participation-tests.txt).
+
 **No available entry was confirmed.** The [OpenFour check](docs/OPENFOUR-WINDOW.md) found no opening we could authenticate on BSC testnet. MORE had no stock. The 30 public listings lacked a chain ID. The short block sample cannot rule out other launches.
 
 Of [six Flap launches](docs/FLAP-WINDOW.md) in 5,000 blocks, only [STRAW5](https://testnet.bscscan.com/tx/0x6289f6c3496f832155397d9393ed5fb9f9ac5ca7f2f936c148c14b8d754b48e7) had an explicit closing time still ahead at observation (3 January 2027, 09:31:33 UTC). Four had passed their deadline. JJJJ was inconclusive.
