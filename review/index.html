@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Shielded Invoice · Evidence review</title>
+<link rel="stylesheet" href="review.css">
+<script defer src="cases.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body class="four">
+<header><strong>Shielded Invoice</strong><a href="../demo/index.html">← Back to demo</a></header>
+<main>
+  <div class="intro">
+    <span class="kicker">BSC testnet · 97 &nbsp; / &nbsp; Recorded evidence</span>
+    <h1>Which bids survive?</h1>
+    <p>Compare our temporary Solidity run with published launch records. No wallet is connected.</p>
+  </div>
+  <div class="tabs" id="groups" role="group" aria-label="Evidence set"></div>
+  <div class="work">
+    <section class="sheet" aria-labelledby="question">
+      <h2 id="question"></h2>
+      <div class="toolbar" id="choices" role="group" aria-label="Choose an example"></div>
+      <div class="timeline" id="steps"></div>
+    </section>
+    <div class="verdict" role="status" aria-live="polite" aria-atomic="true">
+      <small>Decision</small>
+      <h2 id="verdict"></h2>
+      <p id="why"></p>
+      <div class="base"><small>Recorded result</small><b id="measure"></b></div>
+    </div>
+  </div>
+  <noscript>Open this page with JavaScript enabled to replay the archived observations.</noscript>
+  <div id="sources" class="sources"></div>
+</main>
+<footer><p id="detail"></p><strong>Offline replay · No transactions</strong></footer>
+</body></html>

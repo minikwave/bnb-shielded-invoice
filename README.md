@@ -4,6 +4,14 @@
 
 **Can a bidder change an offer after seeing the competition?** In this Four.meme launch simulation, six bidders commit to their amounts before anyone reveals. A reviewer can change bid 2 by one wei and see exactly who receives each share of a 2.5-unit pool.
 
+## Run the bid checks offline
+
+Open [review/index.html](review/index.html) in a local checkout or choose **Review evidence** in [the bid demo](demo/index.html). Compare an unchanged reveal, a one-wei change and a duplicate. The other views distinguish a real closed vault from a simulated round and show how Flap launch terms were checked.
+
+Our [Solidity probe](contracts/OpenFourBidProbe.sol) ran as a temporary contract in two unsigned BSC testnet calls at [block 151599172](https://testnet.bscscan.com/block/151599172). Both returned identical results. The probe rejected a commitment against the sold-out third-party vault. Its synthetic bid book accepted the correct reveal once and rejected altered, duplicate and out-of-window operations. Nothing was deployed or traded.
+
+[Reproduction guide](docs/OPENFOUR-EVM.md) · [Captured EVM results](evidence/openfour-evm.json) · [Local Node tests · 99 passed](evidence/review-tests.txt). Run `node scripts/openfour-evm.mjs --replay` to verify the stored responses, and `node scripts/build-review.mjs` to refresh the seven review examples. The existing hosted page and recording predate this review. The [Foundry suite](evidence/review-foundry.txt) runs ten checks with `forge test --offline` and solc 0.8.28, including two independent bidders and 256 randomized amount cases.
+
 **Simulation only.** Node verifies synthetic commitments. The browser replays those results and computes all six allocations using the same integer algorithm. The full example is public, including the amounts. No tokens were launched or purchased. No wallet, funds or OpenFour connection are needed.
 
 [Open the offline demo](demo/index.html) · [Two-minute script](docs/DEMO.md) · [Privacy model](docs/PRIVACY_MODEL.md) · [Testnet evidence](docs/TESTNET.md)

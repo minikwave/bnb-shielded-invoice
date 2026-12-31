@@ -173,3 +173,5 @@ footer { padding: 15px 3px; font-weight: 500; }
   .result code { font-size: 12px; }
 }
 footer .repo-link{color:inherit;display:inline-flex;align-items:center;white-space:nowrap;text-underline-offset:3px;text-decoration:underline;font-size:inherit;margin:0}footer .repo-link:hover{opacity:.8}
+header .audit-link{white-space:nowrap;color:var(--accent,var(--teal));font-weight:600;text-underline-offset:4px;text-decoration:underline}
+@media(max-width:600px){header .audit-link{font-size:12px}header .brand{max-width:51%}}

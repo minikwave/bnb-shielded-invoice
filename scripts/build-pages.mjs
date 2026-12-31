@@ -1,3 +1,4 @@
+import { buildCases, serialize } from './build-review.mjs';
 // Run at the repository root. Only the browser assets and public examples are copied.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -10,7 +11,7 @@ function emit(path, content) {
   writeFileSync(dest, content, {flag:'wx'});
 }
 function forWeb(file) {
-  return read('demo/' + file).replaceAll('../report/', './report/').replaceAll('../evidence/', './evidence/');
+  return read('demo/' + file).replaceAll('../review/', './review/').replaceAll('../report/', './report/').replaceAll('../evidence/', './evidence/');
 }
 emit('.nojekyll', '');
 emit('index.html', forWeb('index.html'));
@@ -22,4 +23,17 @@ if (existsSync('video/demo.mp4')) {
     const path = 'video/' + name;
     emit(path, readFileSync(path));
   }
+}
+
+// Emit only the public snapshots selected by the review, without a browser fetch.
+const groups = buildCases();
+if (read('review/cases.js') !== serialize(groups))
+  throw Error('Refresh the review with node scripts/build-review.mjs');
+for (const file of ['index.html','review.css','review.js','cases.js']) {
+  const path = 'review/' + file;
+  emit(path, read(path).replaceAll('../demo/index.html', '../index.html'));
+}
+for (const name of new Set(groups.flatMap(group => group.files.map(([,path]) => path)))) {
+  const path = 'evidence/' + name + '.json';
+  emit(path, read(path));
 }
