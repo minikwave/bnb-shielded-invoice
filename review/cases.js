@@ -88,6 +88,10 @@ const reviewCases = [
         "openfour-launch"
       ],
       [
+        "Recheck",
+        "openfour-recheck"
+      ],
+      [
         "Testnet preset",
         "openfour-testnet"
       ],
@@ -96,7 +100,7 @@ const reviewCases = [
         "openfour-evm"
       ]
     ],
-    "boundary": "MORE published the launch. Our independent checks use its public data. OpenFour did not execute our bid rules.",
+    "boundary": "MORE published the launch. Inventory remained zero at block 151610568. OpenFour did not execute our bid rules.",
     "cases": [
       {
         "label": "Closed sale",
@@ -150,6 +154,10 @@ const reviewCases = [
         "flap-round"
       ],
       [
+        "Recheck",
+        "flap-recheck"
+      ],
+      [
         "Factory comparison",
         "flap-fixture"
       ]
@@ -169,7 +177,7 @@ const reviewCases = [
           ],
           [
             "Check current status",
-            "The factory was disabled at block 151525296. This cannot establish whether an existing sale is open."
+            "The factory was disabled at blocks 151525296 and 151610520. Existing sales may have separate rules."
           ]
         ],
         "verdict": "Preview only",

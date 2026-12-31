@@ -6,6 +6,13 @@ const read = name => JSON.parse(readFileSync(new URL('../evidence/' + name + '.j
 const scenario = (label, steps, verdict, why, measure) => ({label, steps, verdict, why, measure});
 export function buildCases(load = read) {
   const e = load('openfour-evm'), s = e.synthetic;
+  const later = load('openfour-recheck'), again = load('flap-recheck');
+  assert.equal(later.reference.chainId,97);
+  assert.equal(later.verified.canAllocate,false);
+  assert.equal(later.verified.inventoryCheck.supply,'0');
+  assert.equal(again.chainId,97);
+  assert.equal(again.state.enabled,false);
+  assert.equal(again.local.txHash,null);
   assert.equal(e.chainId,97);
   assert.equal(e.bothRpcResultsEqual,true);
   assert.equal(e.broadcastByScript,false);
@@ -46,8 +53,8 @@ export function buildCases(load = read) {
           ['Try the same reveal again','The contract refused the duplicate. It also blocked a second commitment from the same bidder.']],
           'Duplicate rejected','A repeated submission cannot count as another bid in this round.','1 accepted · 1 rejected')]},
     {id:'inventory',label:'OpenFour',question:'Is this sale still open?',
-      files:[['Launch and vault','openfour-launch'],['Testnet preset','openfour-testnet'],['Solidity check','openfour-evm']],
-      boundary:'MORE published the launch. Our independent checks use its public data. OpenFour did not execute our bid rules.',
+      files:[['Launch and vault','openfour-launch'],['Recheck','openfour-recheck'],['Testnet preset','openfour-testnet'],['Solidity check','openfour-evm']],
+      boundary:'MORE published the launch. Inventory remained zero at block ' + later.finalized.number + '. OpenFour did not execute our bid rules.',
       cases:[scenario('Closed sale',[
         ['Locate the launch','The creation event for MORE’s testnet example matched its Core record.'],
         ['Check inventory','The vault had migrated. Its remaining balance for sale was zero.'],
@@ -59,12 +66,12 @@ export function buildCases(load = read) {
         ['Look up the example asset','Core had no record of the synthetic token from our original demo.']
       ],'No token found','A working preset does not establish that an example asset was launched.','5 modules · 0 demo tokens')]},
     {id:'flap',label:'Flap',question:'Does the launch input match its event?',
-      files:[['SHLD launch','flap-round'],['Factory comparison','flap-fixture']],
+      files:[['SHLD launch','flap-round'],['Recheck','flap-recheck'],['Factory comparison','flap-fixture']],
       boundary:'The independent Shielded Launch project created SHLD. We read its public testnet record and simulated participation locally.',
       cases:[scenario('Check launch',[
         ['Decode SHLD creation','The Portal event and launch input identified the same factory.'],
         ['Rebuild the input','The locally encoded call data matched the original input. The preview sent no value.'],
-        ['Check current status','The factory was disabled at block ' + flap.state.block + '. This cannot establish whether an existing sale is open.']
+        ['Check current status','The factory was disabled at blocks ' + flap.state.block + ' and ' + again.state.block + '. Existing sales may have separate rules.']
       ],'Preview only','The factory record does not confirm permission to launch or participate.','Factory disabled'),
       scenario('Change round',[
         ['Size a sample request','One percent of the recorded 3 tBNB target is 0.03 tBNB.'],
