@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Relay Review · Private payouts on BNB Chain</title>
+<link rel="stylesheet" href="desk.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#4c39ad"/><path d="M8 15l10-6 10 6-10 6zM8 21l10 6 10-6" fill="none" stroke="#edff93" stroke-width="2.7" stroke-linejoin="round"/></svg>Relay Review</div>
+  <div class="network"><span class="diamond"></span> BNB Chain <i></i> Hinkal API</div>
+  <a href="video/">Watch demo <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+<section class="intro">
+  <div>
+    <div class="label">Payroll desk &nbsp; / &nbsp; Private to private</div>
+    <h1>Rehearse a private payout.</h1>
+    <p>Check a payroll budget, catch a mismatched reply and share only the decision.</p>
+  </div>
+  <span class="badge">Simulation only · No funds move</span>
+</section>
+<div class="grid">
+  <section class="editor">
+    <div class="bar"><h2>Sample payroll</h2><button id="reset" class="link">Reset</button></div>
+    <div class="accounts">
+      <div><small>FROM</small>Team vault</div><div class="bridge" aria-hidden="true"><span>→</span></div><div><small>TO</small>Private account</div>
+    </div>
+    <div class="fields">
+      <label>Net pay<span class="box"><input id="amount" value="420" maxlength="26" inputmode="decimal" autocomplete="off">USDT</span></label>
+      <label>Budget<span class="box"><input id="budget" value="425" maxlength="26" inputmode="decimal" autocomplete="off">USDT</span></label>
+      <label>Fee reserve<span class="box"><input id="reserve" value="1.50" maxlength="26" inputmode="decimal" autocomplete="off">USDT</span></label>
+    </div>
+    <p class="hint">Use sample amounts. The reserve is your estimate. Hinkal has not quoted a fee.</p>
+    <div class="bar tally"><span>After reserve</span><strong id="delta">—</strong></div>
+    <div class="controls" aria-label="Select a review scenario">
+      <button id="proof">Mainnet evidence</button><button id="tight">Low budget</button>
+      <button id="mismatch">Wrong reply</button><button id="match">Matching reply</button>
+    </div>
+    <button class="share" id="share">Preview private report <span>→</span></button>
+  </section>
+  <section class="inspector" aria-live="polite" aria-atomic="true">
+    <div class="hero">
+      <svg id="weave" viewBox="0 0 280 210" aria-hidden="true"></svg>
+      <small id="kind">READ-ONLY REVIEW</small>
+      <h2 id="title">Checking records…</h2>
+    </div>
+    <div class="results">
+      <p id="summary">Review stays on hold until all checks pass.</p>
+      <dl id="checks"></dl>
+      <div id="action"></div>
+    </div>
+  </section>
+</div>
+<footer>
+  <span id="footer">Checking saved Hinkal API and BNB Chain data</span>
+  <nav><a href="evidence.json">Evidence JSON ↗</a><a href="https://hinkal.io/docs/hinkal-api-api-reference-transfer" rel="noreferrer">Hinkal API ↗</a></nav>
+</footer>
+<noscript>JavaScript is required for the local rehearsal.</noscript>
+</main>
+<script type="module" src="desk.mjs"></script>
+</body>
+</html>

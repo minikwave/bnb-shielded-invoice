@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:10,000
+Should the next launch allow more time to claim?
+Quiet Seats gives the creator a tally without a public roll call.
+
+2
+00:00:10,000 --> 00:00:20,000
+Three BSC testnet RPCs agreed on this Flap launch.
+A digest of the first 13 entrants binds the poll to the snapshot.
+
+3
+00:00:20,000 --> 00:00:30,000
+A rehearsal uses 13 synthetic registrations with signed commitments.
+The ballot box gets a Semaphore group root and a poll identifier.
+
+4
+00:00:30,000 --> 00:00:40,000
+Offline proof verification checks anonymous group membership.
+Choices are visible. A poll-specific identifier catches a second vote.
+
+5
+00:00:40,000 --> 00:00:49,000
+The same demo member tries again with a different choice.
+The second proof verifies, but the repeated vote does not count.
+
+6
+00:00:49,000 --> 00:00:57,000
+Switch a choice after the proof was made.
+Verification fails and the tally stays unchanged.
+
+7
+00:00:57,000 --> 00:01:07,000
+The creator can read the result from three synthetic votes.
+This poll cannot change the live draw or claim a seat.
+

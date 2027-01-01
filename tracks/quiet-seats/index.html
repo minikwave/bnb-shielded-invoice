@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Quiet Seats · Flap launch feedback</title>
+<link rel="stylesheet" href="./studio.css">
+<script type="module" src="./studio.mjs"></script>
+</head>
+<body>
+<header><div><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Quiet Seats</div><span class="mode">BSC Testnet <b>·</b> Replay</span></header>
+<main>
+<section class="intro"><div><h1>Ask the room, privately.</h1><p>Should the next launch give entrants more time to claim?</p></div>
+<div class="meta">FLAP POOL LAUNCH<br><b>STRAW5 · 13 tickets</b></div></section>
+<div class="layout">
+<nav aria-label="Review a ballot">
+<button id="roster"><span>01</span>Check launcher</button>
+<button id="enroll"><span>02</span>Seal the group</button>
+<button id="count"><span>03</span>Count a ballot</button>
+<button id="duplicate"><span>04</span>Try voting twice</button>
+<button id="tamper"><span>05</span>Change a choice</button>
+<button id="report"><span>06</span>Creator report</button>
+</nav>
+<article aria-live="polite"><div class="kicker" id="label">LOADING</div><h2 id="title">Checking evidence…</h2><p id="explain"></p>
+<div id="scene"></div>
+<div class="actions"><a href="./launch.json" id="file">View snapshot ↗</a><button id="next" disabled>Next →</button></div></article>
+</div>
+<footer><p>Real testnet roster digest · Synthetic voters and responses · Recorded Semaphore proofs</p><p>Advisory only. No wallet, funding or draw changes.</p><a href="./video/">Watch demo ↗</a></footer>
+</main>
+</body></html>

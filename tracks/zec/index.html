@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src data:">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<title>ZEC Counter · BNB invoice desk</title></head>
+<body><header><div class="wrap"><strong><i>Ƶ</i> ZEC Counter</strong><small>BNB SMART CHAIN &nbsp; / &nbsp; INVOICE DESK</small><span class="top">Replay only</span></div></header>
+<main class="wrap">
+<div class="intro"><div><p class="kicker">MERCHANT PREVIEW &nbsp; / &nbsp; 01 JAN 2027 UTC</p><h1>Can ZEC cover this invoice?</h1></div><a href="./evidence.js" target="_blank" rel="noopener">View evidence ↗</a></div>
+<p id="warning" role="alert">Checking evidence…</p>
+<div id="app" hidden>
+<nav aria-label="Review steps">
+<button id="budget" aria-pressed="true">01 &nbsp; ZEC request</button><button id="route">02 &nbsp; Route</button><button id="anchor">03 &nbsp; BSC check</button><button id="review">04 &nbsp; Report</button>
+</nav>
+<div class="columns">
+<article aria-live="polite">
+<section id="s-budget"><p class="kicker">01 &nbsp; / &nbsp; ZCASH · TEST NETWORK</p>
+<h2>Start with the payer’s budget</h2>
+<div class="hero"><i>Ƶ</i><b>0.10 ZEC</b><span>10,000,000 zatoshi</span></div>
+<p>A sample ZIP 321 payment request supplies the amount. Only that number moves into the public route estimate. The test address stays here.</p>
+<div class="slip"><small>SAPLING SAMPLE &nbsp; / &nbsp; DO NOT PAY</small><code id="uri"></code></div>
+</section>
+<section id="s-route" hidden><p class="kicker">02 &nbsp; / &nbsp; NEAR 1CLICK · DRY RUN · HTTP 201</p>
+<h2>Compare the lower bound</h2>
+<div class="scale"><div id="rail"><span id="pin"></span></div><div class="labels"><span>100</span><span>101</span><span>102</span><span>103 USDC</span></div></div>
+<dl><div><dt>Minimum at 1% tolerance</dt><dd id="floor"></dd></div><div><dt>Expected on BSC</dt><dd id="out"></dd></div><div><dt id="deltaLabel">Cushion</dt><dd id="delta"></dd></div></dl>
+<p>Public estimate with a dummy transparent refund address. BSC block 142,750,323 confirms USDC uses 18 decimals. No deposit address was issued.</p>
+</section>
+<section id="s-anchor" hidden><p class="kicker">03 &nbsp; / &nbsp; BSC TESTNET · BLOCK 151,875,346</p><h2>Rehearse the review record</h2>
+<div class="choices"><button id="valid" aria-pressed="true">Original · 100 USDC</button><button id="invalid">Zero hash</button></div>
+<div class="result" id="result"></div>
+<dl><div><dt>Contract code</dt><dd>433 bytes · matched</dd></div><div><dt>Timestamp before → after</dt><dd>0 → 0</dd></div></dl>
+<p>Read-only simulation for the original invoice. The anchor accepts hashes. It cannot verify that ZEC was sent or that USDC arrived.</p></section>
+<section id="s-review" hidden><p class="kicker">04 &nbsp; / &nbsp; LOCAL EXPORT</p><h2>Share a review, never a receipt</h2>
+<div class="slip"><small>INVOICE FINGERPRINT</small><code id="invoice"></code><small>QUOTE + INVOICE FINGERPRINT</small><code id="fingerprint"></code></div>
+<p id="match"></p>
+<button class="primary" id="export">Save review .json ↓</button></section>
+</article>
+<aside><div class="tag"><small>INVOICE &nbsp; / &nbsp; SAMPLE 01</small><strong>Unpaid</strong></div>
+<label for="due">Amount due in BSC USDC</label><div class="input"><input id="due" type="text" inputmode="decimal" maxlength="37" autocomplete="off" value="100"><b>USDC</b></div>
+<div class="choices" aria-label="Sample amounts"><button id="base">100</button><button id="margin">102</button><button id="short">103</button></div>
+<div id="decision" aria-live="polite"><small>QUOTE AT CAPTURE</small><h3 id="status">Checking…</h3><p id="explain"></p></div>
+<div class="held">Payment on hold &nbsp; · &nbsp; No funds moved</div>
+</aside></div>
+</div><footer>Saved quote &nbsp; / &nbsp; No wallet connected &nbsp; / &nbsp; No shielded transfer or settlement &nbsp; / &nbsp; <a href="./video/">Watch demo ↗</a></footer>
+</main>
+<script src="desk.js"></script><script src="evidence.js"></script><script src="app.js"></script>
+</body></html>
