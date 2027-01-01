@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Receipt check · ZEC to BSC</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f1e9;color:#19283d;margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:1010px;margin:auto;padding:26px 22px}header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-block:1px solid #b5b6ae;padding:14px 0}h1{font:clamp(40px,6vw,70px)/1.06 Georgia;letter-spacing:-.055em;margin:35px 0 8px}h2{font:30px/1.1 Georgia;margin:15px 0}small,.tag{font:12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em}.tag{background:#ffdc7c;padding:6px 10px;border-radius:4px}p{margin:10px 0}.lead{max-width:710px;margin-bottom:24px}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}section{background:white;border:1px solid #d7d7ce;padding:24px;min-width:0;border-radius:14px}aside{background:#172d43;color:#f7f4eb;padding:24px;min-width:0;border-radius:14px}aside small{color:#ffdc7c}.number{display:block;font:clamp(19px,3vw,29px)/1.4 ui-monospace,monospace;letter-spacing:-.045em;overflow-wrap:anywhere}input,button{border:1px solid #8b989f;color:inherit;background:#f7f7f4;font-size:15px;border-radius:6px;padding:10px}input{width:100%;font:19px ui-monospace,monospace;margin-top:6px}button{cursor:pointer}button:hover,button:focus-visible{background:#ffebbd}.tools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 16px}.note{font-size:14px;color:#576572}.box{background:#e8f2ed;padding:13px;border-left:4px solid #30866b}.warn{background:#fff1d3;border-color:#c58010}details{margin:16px 0}summary{cursor:pointer;font-weight:600}code,pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}aside code{color:#dfedf7}footer{margin-top:18px;font-size:14px;border-bottom:0}.rule{height:1px;background:#456076;margin:20px 0}#banner{font-weight:600}label{font-weight:600}@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:18px 14px}section,aside{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Receipt check / BNB Chain</b><span class="tag">Offline · No funds moved</span></header>
+<h1>Would the quote cover it?</h1>
+<p class="lead">Compare a USDC invoice with a public 0.1 ZEC dry run. The amount below changes your local comparison only. No wallet is connected.</p>
+<div class="grid">
+<section>
+<small>01 · ZEC → USDC on BSC · 1Click</small>
+<h2>Minimum quoted output</h2>
+<strong class="number" id="floor">Checking…</strong>
+<p id="expected"></p>
+<p class="note" id="stamp"></p>
+<label for="amount">Invoice amount in USDC</label>
+<input id="amount" type="text" inputmode="decimal" value="101" maxlength="37" autocomplete="off">
+<div class="tools">
+<button id="exact">Exact minimum</button>
+<button id="over">+1 atomic unit</button>
+<button id="short">Above estimate</button>
+</div>
+<div class="box" id="verdict" role="status"></div>
+<p class="note">This synthetic public estimate cannot establish receipt, privacy or settlement. Never send funds to example addresses.</p>
+<details><summary>Check USDC metadata</summary><pre id="meta"></pre></details>
+</section>
+<aside>
+<small>02 · Separate token check</small>
+<h2>Hinkal / BNB USDT</h2>
+<p id="banner">Validating two public catalogs…</p>
+<code id="token"></code>
+<div class="rule"></div>
+<b>Execution disabled</b>
+<p>A token listing cannot authorize a private transaction. Hinkal requires wallet authorization. This tool has no session, signer or transaction controls.</p>
+<p>USDT is a different asset from the USDC in the ZEC estimate. These checks are independent.</p>
+<details><summary>Catalog evidence</summary><pre id="lists"></pre></details>
+</aside>
+</div>
+<footer>Public API captures from 1 January 2027 UTC. This exercise is separate from the ZIP 321 request tests and any personal wallet.</footer>
+</main>
+<script src="capture.js"></script><script src="catalog.js"></script><script src="checks.js"></script><script src="view.js"></script>
+</body></html>

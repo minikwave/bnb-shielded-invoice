@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Quiet Seats · Flap creator lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#17352e;font:16px/1.5 system-ui,sans-serif}main{max-width:1060px;padding:26px 24px;margin:auto}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:14px 0;border-block:1px solid #b7c2b9}label,b,button,select{font-weight:650}h1{font:clamp(44px,7vw,76px)/1.03 Georgia;letter-spacing:-.05em;margin:32px 0 10px}h2{font:29px/1.15 Georgia;margin:.5em 0}p{margin:10px 0}a{color:inherit}small,.k{font:12px/1.4 ui-monospace,monospace;letter-spacing:.055em;text-transform:uppercase}.k{color:#bdf5ba}.lede{max-width:650px;margin-bottom:26px}.grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:16px}section{padding:24px;background:#fff;border-radius:14px;border:1px solid #d5d9d0;min-width:0}.dark{background:#133d36;color:#f7f7eb}.strip{display:flex;gap:4px;margin:22px 0}.strip i{flex:1;height:38px;border:1px dashed #82a097;border-radius:4px}.strip .lit{background:#bcf0a5;border:1px solid #bcf0a5}.strip .held{border-color:#627773;background:#edf0e8}.metric{font-size:38px;font-weight:500;letter-spacing:-.045em}button,select{padding:10px 13px;color:#17352e;font-size:14px;background:#f5f6f0;border:1px solid #81978d;border-radius:8px;cursor:pointer}button:hover,button:focus-visible,button[aria-pressed=true]{background:#d0f4b8}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}#out{padding:12px;background:#ecf4e7;border-left:4px solid #57985b}#out.bad{background:#fff0e3;border-color:#bb6635}pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}footer{border-bottom:0;font-size:14px;margin-top:18px}details{margin-top:16px}summary{cursor:pointer;font-weight:600}.muted{font-size:14px;color:#4d625e}.dark .muted{color:#c0d7d0}.num{font-variant-numeric:tabular-nums}
+@media(max-width:730px){.grid{grid-template-columns:1fr}main{padding:14px}section{padding:20px}.metric{font-size:33px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Quiet Seats / Creator lab</b><small>Flap Pool Launch · BSC testnet 97</small></header>
+<h1>Who gets a seat?</h1>
+<p class="lede">Check a recorded Pool Launch entry, then rehearse a separate blind allocation. The creator sees totals. The sample participant can check one private opening.</p>
+<div class="grid">
+<section class="dark">
+<div class="k">01 / Recorded · Long Straw</div>
+<h2>STRAW5 · Ticket 13</h2>
+<div class="line"><span class="metric" id="count">Checking</span><span id="stage"></span></div>
+<div id="crowd" class="strip" aria-hidden="true"></div>
+<p id="history"></p>
+<p id="meta" class="muted"></p>
+<p>This third-party entry was still awaiting the draw at capture. There is no winner or claim result here.</p>
+<details><summary>Inspect the read-only evidence</summary><pre id="info"></pre></details>
+</section>
+<section>
+<small>02 / Local simulation · New round</small>
+<h2>Seal 13 synthetic tickets</h2>
+<div class="line"><label for="size">Seats <select id="size"><option>3</option><option selected>6</option><option>10</option><option>12</option></select></label><button id="new">New local round</button></div>
+<p id="allocation" class="num"></p>
+<div id="seats" class="strip" aria-hidden="true"></div>
+<p class="muted">The bars show counts only. Try changing the sealed submission.</p>
+<div class="actions" id="actions">
+<button data-mode="ok">Verify</button><button data-mode="amount">+1 atomic unit</button><button data-mode="copy">Duplicate</button><button data-mode="round">Wrong round</button>
+</div>
+<div role="status" id="out">Preparing the local draw…</div>
+<details><summary>Participant view · synthetic ticket 13</summary><p id="participant"></p></details>
+<details><summary>Creator report · totals only</summary><pre id="report"></pre></details>
+</section>
+</div>
+<footer>Nothing leaves this page. Synthetic tickets and salts stay in this tab. The two views share one device, so their separation illustrates data minimization only. No live launch, payment, claim or proof of anonymity.</footer>
+</main>
+<script src="snapshot.js"></script><script src="round.js"></script><script src="screen.js"></script>
+</body>
+</html>
