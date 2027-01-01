@@ -1,0 +1,24 @@
+{
+  "network": "NEAR testnet",
+  "rpc": "https://archival-rpc.testnet.near.org",
+  "tx": "3T1Jk8miFkNDpANy8a8k62dFnuUbRfC8wCyGEd5fgF3s",
+  "explorer": "https://testnet.nearblocks.io/txns/3T1Jk8miFkNDpANy8a8k62dFnuUbRfC8wCyGEd5fgF3s",
+  "finality": "FINAL",
+  "status": "SuccessValue",
+  "method": "execute_intents",
+  "maker": "maker.tidepool-sandbox.testnet",
+  "verifier": "verifier.tidepool-sandbox.testnet",
+  "account": "a0f6b4053ad6290940d38af3e76491d2fe31304b4f196005cc93e65ec46aabe8",
+  "intent": "6T5bhDzobsjixtZa89EqX5ZXNaNhYZbqPqrxL8fzwqdP",
+  "tokenDiff": {
+    "nep141:bsc-0x38d81431b9f76d9699af7517040d5221d9dea252.tp-omft.testnet": "4075319",
+    "nep141:zec.tp-omft.testnet": "-400000"
+  },
+  "executionBlockHash": "8fQf3n5Piuj9zGZ35tNwUyGPCDiL4F3Udq9rquVDpSY4",
+  "withdrawalBlockHash": "T1h9Xk6xsRusniowBnV1WvwRSDsWkMxVackqfBwrUe5",
+  "relay": "tidepool-sandbox.testnet",
+  "withdrawalRaw": "4075319",
+  "recipient": "0x3d71614830CF37FaCF4F2fb9893380937e5c12e7",
+  "checkedAt": "2027-01-01T13:55:00.281Z",
+  "scope": "Tidepool verifier and token transfer on NEAR testnet. Check Zcash and BSC separately."
+}

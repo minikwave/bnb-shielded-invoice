@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ZEC Counter · Trace a testnet swap</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="trace.css"></head>
+<body><header><div class="wrap"><strong><i>Ƶ</i> ZEC Counter</strong><small>MERCHANT DESK &nbsp; / &nbsp; TRANSACTION REVIEW</small><a class="top" href="../">Invoice preview ↗</a></div></header>
+<main class="wrap">
+<div class="intro"><div><p class="kicker">RECORDED TESTNET SWAP &nbsp; / &nbsp; 01 JAN 2027 UTC</p><h1>Where did the Zcash go?</h1></div><a href="../video/">Watch the two-minute demo ↗</a></div>
+<p id="notice" role="alert">Loading the saved records…</p>
+<div hidden id="ready">
+<nav aria-label="Receipt steps"><button aria-pressed="true" id="deposit">01 &nbsp; Zcash</button><button id="intent">02 &nbsp; NEAR</button><button id="credit">03 &nbsp; BNB Chain</button><button id="audit">04 &nbsp; Check a receipt</button></nav>
+<div class="columns">
+<article aria-live="polite">
+<section id="s-deposit"><p class="kicker">ZCASH TESTNET &nbsp; / &nbsp; BLOCK 4,810,839</p><h2>Follow the faucet output</h2>
+<div class="hero"><i>Ƶ</i><b>0.004 TAZ</b><span>Transparent deposit</span></div>
+<dl><div><dt>Faucet · output 0</dt><dd>0.125 TAZ</dd></div><div><dt>Network fee</dt><dd>0.0001 TAZ</dd></div><div><dt>Change returned</dt><dd>0.1209 TAZ</dd></div></dl>
+<p>The deposit spent the faucet output. The relay address matches the signed Tidepool quote. Both addresses are public.</p>
+<a href="https://api.testnet.zecblock.com/v1/transactions/062c117f34c94b350a5308156e947c66a54b6ebd4f51ad597c4b2af651f17f7d" target="_blank" rel="noopener">Funding ↗</a> &nbsp; <a href="https://api.testnet.zecblock.com/v1/transactions/e32013e741a7bd39cbfb6fec1e479663d0a34b3b3d20e3748fd779463b5313d4" target="_blank" rel="noopener">Deposit ↗</a> &nbsp; <a href="relay.json">Signed quote &amp; status</a></section>
+<section hidden id="s-intent"><p class="kicker">NEAR TESTNET &nbsp; / &nbsp; EXECUTE_INTENTS</p><h2>Trace the exchange</h2>
+<div class="hero"><b>0.004 TAZ → 4.075319</b><span>test USDC</span></div>
+<dl><div><dt>Execution</dt><dd>FINAL · SuccessValue</dd></div><div><dt>Withdrawal</dt><dd>4,075,319 base units</dd></div><div><dt>Recipient in the memo</dt><dd>0x3d7161…12e7</dd></div></dl>
+<p>Tidepool handled the swap. The NEAR withdrawal memo names the same address that received the BSC transfer.</p>
+<a href="https://testnet.nearblocks.io/txns/3T1Jk8miFkNDpANy8a8k62dFnuUbRfC8wCyGEd5fgF3s" target="_blank" rel="noopener">NEAR transaction ↗</a> &nbsp; <a href="near/receipt.json">Execution record</a></section>
+<section hidden id="s-credit"><p class="kicker">BSC TESTNET &nbsp; / &nbsp; BLOCK 151,887,322</p><h2>Check the recipient’s balance</h2>
+<div class="hero"><b>0 → 4.075319</b><span>test USDC · 6 decimals</span></div>
+<dl><div><dt>BNB Chain RPC</dt><dd>Finalized transfer ✓</dd></div><div><dt>PublicNode</dt><dd>Transfer + balance change ✓</dd></div><div><dt>Chain ID · log index</dt><dd>97 · 3</dd></div></dl>
+<p>Both nodes returned the same transfer. Only PublicNode supplied the two historical balances. BNB Chain confirmed a later balance.</p>
+<a href="https://testnet.bscscan.com/tx/0xa9625e14e43a2fa189a8389e199d55a117f268156dd7e31f614e00fb06f3ec87" target="_blank" rel="noopener">BscScan ↗</a> &nbsp; <a href="bsc/receipt.json">RPC observations</a></section>
+<section hidden id="s-audit"><p class="kicker">LOCAL CHECK &nbsp; / &nbsp; EDIT A COPY</p><h2>Would this receipt match?</h2>
+<div class="choices" id="examples"><button id="actual" aria-pressed="true">Recorded</button><button id="wrong">Wrong recipient</button><button id="less">One unit short</button></div>
+<dl><div><dt>BSC recipient</dt><dd id="to"></dd></div><div><dt>Test USDC credited</dt><dd id="paid"></dd></div></dl>
+<div id="result" class="result"></div><p>The recorded swap is separate from the 100 USDC invoice preview. This check can never mark that invoice paid.</p>
+<button class="primary" id="save">Download the original records ↓</button></section>
+</article>
+<aside><div class="tag"><small>ORDER &nbsp; / &nbsp; TIDEPOOL</small><strong>Testnet only</strong></div>
+<small>RECEIVED ON BNB SMART CHAIN</small><h2>4.075319 <span>test USDC</span></h2>
+<dl><div><dt>Quoted estimate</dt><dd>4.076912</dd></div><div><dt>Quoted minimum</dt><dd>4.036142</dd></div></dl>
+<div id="decision"><small>ABOVE THE MINIMUM</small><h3>+0.039177 test USDC</h3><p>The payout was 0.001593 below the estimate.</p></div>
+<div class="held">Transparent transfer · No mainnet value</div></aside>
+</div></div>
+<footer>Saved records · Independent custodial relay · No shielded transfer · <a href="https://github.com/minikwave/bnb-shielded-invoice/tree/draft/zec-counter/tracks/zec/testnet">Verify with Node ↗</a></footer>
+</main><script type="module" src="view.mjs"></script></body></html>

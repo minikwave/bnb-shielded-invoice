@@ -1,0 +1,74 @@
+1
+00:00:00,000 --> 00:00:08,000
+A buyer sent test Zcash. Did the right BNB wallet get paid?
+ZEC Counter checks both ends of one recorded swap.
+
+2
+00:00:08,000 --> 00:00:16,000
+First, consider a separate invoice preview.
+A sample ZIP 321 request gives the buyer a budget of 0.1 ZEC.
+
+3
+00:00:16,000 --> 00:00:24,000
+The merchant asks for 102 USDC. The estimate clears it.
+The minimum falls short, so the merchant sees a warning.
+
+4
+00:00:24,000 --> 00:00:32,000
+At 103, even the estimate falls short.
+This preview stays unpaid. Now open the testnet swap.
+
+5
+00:00:32,000 --> 00:00:40,000
+We obtained 0.125 TAZ from a faucet and sent 0.004 TAZ
+to the address in a signed Tidepool testnet quote.
+
+6
+00:00:40,000 --> 00:00:48,000
+The same input paid a fee of 0.0001 TAZ.
+The remaining 0.1209 TAZ came back as change.
+
+7
+00:00:48,000 --> 00:00:56,000
+Tidepool is an independent custodial relay.
+The swap ran on NEAR testnet and produced 4.075319 test USDC.
+
+8
+00:00:56,000 --> 00:01:04,000
+The withdrawal memo names a BNB address ending in 12e7.
+That gives us a recipient and an exact amount to check.
+
+9
+00:01:04,000 --> 00:01:12,000
+On BSC testnet, two nodes agreed on one transfer.
+PublicNode also showed the balance change at block 151,887,322.
+
+10
+00:01:12,000 --> 00:01:20,000
+The credit beat the quoted minimum by 0.039177.
+It missed the estimate by 0.001593.
+
+11
+00:01:20,000 --> 00:01:28,000
+The saved Zcash deposit, NEAR withdrawal and BSC credit agree.
+Now try changing a copy of the receipt.
+
+12
+00:01:28,000 --> 00:01:36,000
+Change the last digit from 7 to 8. The amount still matches,
+but the address differs from the memo. The check fails.
+
+13
+00:01:36,000 --> 00:01:44,000
+Restore the address and subtract one base unit.
+The credit clears the minimum but fails the exact match.
+
+14
+00:01:44,000 --> 00:01:52,000
+Restore the original. Download all four records,
+or run the read-only checks in the repository.
+
+15
+00:01:52,000 --> 00:02:00,000
+This was a transparent testnet swap. No mainnet funds moved.
+Both addresses are public. There was no shielded transfer.

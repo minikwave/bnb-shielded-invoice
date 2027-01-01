@@ -1,0 +1,28 @@
+{
+  "scope": "Zcash testnet faucet output and transparent relay deposit only",
+  "source": "https://api.testnet.zecblock.com/v1/transactions/",
+  "checkedAt": "2027-01-01T13:52:48.716Z",
+  "faucet": {
+    "tx": "062c117f34c94b350a5308156e947c66a54b6ebd4f51ad597c4b2af651f17f7d",
+    "blockHeight": 4810817,
+    "blockHash": "000005ee03d4e9b9fd2ed4f3a46c18f1562629d0b166986cf4c706e8caac300c",
+    "blockTime": "2027-01-01T13:39:19.000Z",
+    "vout": 0,
+    "address": "tmVc5AcazdQKfd8nUCJEgbmAw12vpmgvgx7",
+    "amountZat": "12500000"
+  },
+  "deposit": {
+    "tx": "e32013e741a7bd39cbfb6fec1e479663d0a34b3b3d20e3748fd779463b5313d4",
+    "blockHeight": 4810839,
+    "blockHash": "00000d395ff68e5db04f7f15e8a35852a35d54f74004ec8b5f87bf261bc6ad3a",
+    "blockTime": "2027-01-01T13:48:40.000Z",
+    "vout": 0,
+    "address": "tmNdTgqbUdfvsM4obaKQKy5XQLEedUc6vw7",
+    "amountZat": "400000",
+    "feeZat": "10000",
+    "changeZat": "12090000",
+    "changeAddress": "tmVc5AcazdQKfd8nUCJEgbmAw12vpmgvgx7",
+    "prevTx": "062c117f34c94b350a5308156e947c66a54b6ebd4f51ad597c4b2af651f17f7d",
+    "prevVout": 0
+  }
+}
