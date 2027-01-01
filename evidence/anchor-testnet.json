@@ -1,0 +1,43 @@
+{
+  "network": "BSC testnet",
+  "chainId": 97,
+  "finalized": 151733770,
+  "endpoints": [
+    "https://bsc-testnet-dataseed.bnbchain.org",
+    "https://bsc-testnet.bnbchain.org"
+  ],
+  "bothRpcResultsEqual": true,
+  "broadcastByScript": false,
+  "contract": "0x201b71b83e49efd540f20ad5eb8ba277b1766afa",
+  "deployment": {
+    "txHash": "0xa0ab9ab44084a25ebc9427ce40c9dcf5a8de29f2fe5b3b776f40a54caa3c3a13",
+    "txUrl": "https://testnet.bscscan.com/tx/0xa0ab9ab44084a25ebc9427ce40c9dcf5a8de29f2fe5b3b776f40a54caa3c3a13",
+    "block": 151733592,
+    "blockHash": "0x4d3fafc5e8c7bc27da921b198b505bfb85074cc5abf3e44a4ffb66c2b72d6a79",
+    "index": 1
+  },
+  "anchor": {
+    "txHash": "0x71933306b48e96ef77d653a580bf74ae38c8510c47a4164c20122904bc6bc172",
+    "txUrl": "https://testnet.bscscan.com/tx/0x71933306b48e96ef77d653a580bf74ae38c8510c47a4164c20122904bc6bc172",
+    "block": 151733763,
+    "blockHash": "0xa275f7e5e7a079a82fb46b64f482be69b463be887d36c7d6d6fbcc574499326e",
+    "index": 1
+  },
+  "anchoredAt": 1798742134,
+  "snapshotHash": "0xff680a711bf794d39db5f13bbe6097df1f5cf7cc1212b68143ced2087dda703d",
+  "contractUrl": "https://testnet.bscscan.com/address/0x201b71b83e49efd540f20ad5eb8ba277b1766afa#code",
+  "runtime": {
+    "bytes": 433,
+    "sha256": "765494f3c1eeea5181f638b3ffd0f9ae0f59f9fd4c887606317570992600f1de"
+  },
+  "creation": {
+    "bytes": 464,
+    "sha256": "8b36a3f917627387627ea45b4f2bd38c7bc85d6e34ae12136e67d9b3422736be"
+  },
+  "exactBytecodeMatch": true,
+  "fixture": "report/dryrun.receipt.json",
+  "receiptHash": "0x65034979bad2c8dc06e3d56d3dff363845ef2819345084bd6ca66baf694081de",
+  "criteriaHash": "0x6d5d14318ee5ad5176ec4ac9dde59d04ee84d05cfa92d3e61da9f78871fcc6c3",
+  "anchoredAtUTC": "2026-12-31T18:35:34.000Z",
+  "scope": "Timestamp of a synthetic receipt only. No proof of payment or auction settlement."
+}

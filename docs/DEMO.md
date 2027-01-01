@@ -1,66 +1,69 @@
-# Shielded Invoice · Four.meme · two-minute walkthrough
+# Shielded Invoice · Four.meme sealed bids
 
-[Watch the recording](https://minikwave.github.io/bnb-shielded-invoice/video/) · [Open the demo](https://minikwave.github.io/bnb-shielded-invoice/) · [English subtitles](../video/captions.en.srt)
+[Watch the two-minute demo](https://minikwave.github.io/bnb-shielded-invoice/video/) · [Try the simulation](https://minikwave.github.io/bnb-shielded-invoice/) · [English subtitles](../video/captions.en.srt)
 
-A simulated Four.meme launch. The commitment decisions come from an offline run. The browser recomputes the allocation with integer arithmetic. All bidders and asset data are synthetic.
+Can a bidder change an offer after committing to it? Test one bid, check a sold-out vault, then compare a draw entry with a settled guest order. This silent recording uses English captions. The [browser demo](../demo/index.html) recalculates six sample allocations. The [evidence review](../review/index.html) displays archived BSC testnet records. Playback and review require no wallet.
 
-## Recording plan
+## Follow along
 
-| Start | Chapter | On screen |
+| Start | Chapter | Action |
 | --- | --- | --- |
-| 00:00 | Launch rules | Open the sealed round. Show 2.5 units of supply, the 0.8 cap and bid 2. |
-| 00:22 | Reveal bid 2 | Reveal the original bid. Highlight the last three digits and the allocation. |
-| 00:37 | Change one wei | Change the reveal by one wei. Show five matches and the zero allocation. |
-| 00:53 | Audit the round | Compare all six rows. Follow the change to bid 4 and the unassigned balance. |
-| 01:17 | Test a new cap | Lower the cap to 0.4. Check the new balance and restore the original cap. |
-| 01:37 | Integration limits | Show what a live integration would require and the separate pending invoice anchor. |
+| 00:00 | Sealed bids | Open the 2.5-unit round. Reveal bid 2 and inspect its allocation. |
+| 00:20 | Change one wei | Select Tamper +1 wei. Compare rows 2 and 4 in Audit the allocation. |
+| 00:34 | Solidity checks | Open Review evidence. Compare Original bid, Add 1 wei and Repeat reveal in the separate Solidity example. |
+| 00:52 | OpenFour Cores | Select OpenFour. Check the MORE vault, choose Compare Cores, then open Recent checks. |
+| 01:12 | Flap and STRAW5 | Select Flap. Compare SHLD amounts, then choose STRAW5 to verify entry 13. |
+| 01:36 | OpenBell guest | Open the guest auction. Follow the six links from launch and order 0 through batch 1 and the claim. |
+| 01:50 | Receipt anchor | [Open our contract](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#testnet) and compare the event time with the stored timestamp. |
+
+## What the recording establishes
+
+The synthetic round assigns bid 2 exactly 216039123392180420 wei with its original reveal. Changing one wei reduces that allocation to zero. Bid 4 then receives the full 0.8-unit cap. A [separate temporary Solidity contract](../evidence/openfour-evm.json) accepted its original 0.4-unit bid once and rejected altered and duplicate reveals in unsigned BSC testnet calls. That simulation deployed no contract.
+
+In [OpenFour → Compare Cores](https://minikwave.github.io/bnb-shielded-invoice/review/#inventory), the [same lookup at block 151661260](../evidence/launch-comparison.json) returned a MORE record only on the Core that emitted the launch event. The third-party vault was still sold out at [block 151662654](../evidence/openfour-window.json).
+
+In [Flap → Compare amounts](https://minikwave.github.io/bnb-shielded-invoice/review/#flap), the 0.03 tBNB sample fell short of the SHLD requirement of 0.5 tBNB for each of six commitments. We did not deposit into SHLD.
+
+## STRAW5 receipt
+
+[Long Straw](https://www.hackquest.io/projects/Long-Straw) runs this separate draw on Flap. On December 31, 2026 our test wallet entered once. The [entry transaction](https://testnet.bscscan.com/tx/0x3b99553a5e355e256ca678bfce58e4158763b510cf2a8276663073548657aa33) transferred 500 test USD and 0.0004 tBNB, plus network gas. The fee for carrying the claim and the gas allowance for the new wallet were each 0.0002 tBNB. All amounts were test assets.
+
+Two nodes confirmed the [saved receipt](../evidence/straw5-entry.json) at block 151,680,463. The launcher recorded index 12, the thirteenth entry. The remaining token allowance was zero. The [receipt review](https://minikwave.github.io/bnb-shielded-invoice/review/#straw5) shows acceptance into the draw. The result, claim and payout were pending at the snapshot.
+
+## OpenBell guest order
+
+[Watch from 01:36](https://minikwave.github.io/bnb-shielded-invoice/video/#openbell) or [open the six transaction links](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#openbell). Our guest placed [order 0](https://testnet.bscscan.com/tx/0xb018daf89e9160861a40cc26b8cff393ce8ae78d009174aeb5a3f89413d4608b) alongside two automated demo orders. OpenBell settled batch 1, executed the purchase and processed the [claim](https://testnet.bscscan.com/tx/0x33bc2e1c26ed5d4de64695c74cab19e492e1aa29f111308fe99d054344ef9e9b). Only the original local receipt showed that the guest received a positive fill. The public events establish the batch purchase and the claim status. [Verification method](OPENBELL.md).
+
+OpenBell and Long Straw operate separate third-party testnet applications. Our software reviews their public records. The six-bid simulation and invoice example do not place these orders.
 
 ## English transcript
 
-The captions are embedded in the video. Each timestamp below marks the start of a caption, rounded down to the nearest second.
+**00:00 · Sealed bids**
 
-**00:00** What if a bidder changes an offer at reveal?
+Can a bidder change a sealed offer? Try this Four.meme simulation. Six bidders share 2.5 units. Each can receive up to 0.8. Reveal bid 2. All six sample bids pass. Bid 2 matches its commitment. The browser assigns bid 2 about 0.216 units.
 
-**00:04** Shielded Invoice simulates a Four.meme launch with six sealed bids.
+**00:20 · Change one wei**
 
-**00:09** The round offers 2.5 units. Each bidder can receive at most 0.8, in proportion to the bid.
+Now add one wei. The commitment stays the same. The new amount fails the check. Check row 2. Its allocation drops to zero. Bid 4 reaches the cap of 0.8 units.
 
-**00:16** Bid 2 is hidden. Its commitment binds the round, bidder, amount and salt.
+**00:34 · Solidity checks**
 
-**00:21** Reveal the bid. The recorded check accepts it. All six bids are valid.
+Open Review evidence. A temporary Solidity contract on BSC testnet accepted a 0.4-unit reveal. Add one wei here too. The contract rejected the change. Repeat a valid reveal. The second attempt failed. A bid can count only once.
 
-**00:27** The original amount ends in 008.
+**00:52 · OpenFour Cores**
 
-**00:31** This bidder receives about 0.216 units.
+Choose OpenFour. The MORE vault had sold out. Compare the two Cores. The official Core had no record of MORE at block 151,661,260. The Core that launched MORE had a match at that same block. Open Recent checks. MORE still had zero units available.
 
-**00:36** Now add a single wei at reveal. The amount ends in 009.
+**01:12 · Flap and STRAW5**
 
-**00:42** The commitment stays the same. Only five bids still match.
+Switch to Flap. SHLD required six commitments of 0.5 tBNB each. Our 0.03 tBNB sample fell short. We skipped SHLD. Now select STRAW5. We entered a separate draw run by Long Straw on Flap. Our ticket cost 500 test USD and 0.0004 tBNB, plus gas. Block 151,680,463 confirms entry 13. The draw was pending.
 
-**00:46** Bid 2 loses its entire allocation.
+**01:36 · OpenBell guest**
 
-**00:51** Where did that share go? Let's audit all six bids.
+Choose OpenBell. Our guest placed order 0 in a separate testnet auction. OpenBell settled batch 1. OpenFour logged the buy. The public records confirm the claim. Only our receipt shows a fill.
 
-**00:55** With the original bids, the browser assigns all 2.5 units using the recorded rules.
+**01:50 · Receipt anchor**
 
-**01:01** Bid 2 gets zero in the altered case. The browser recalculates each share.
+Select our own Public anchor. We deployed ShieldedInvoiceAnchor on BSC testnet and recorded two sample invoice hashes. The timestamp alone cannot prove payment.
 
-**01:06** Bid 4 reaches the 0.8-unit cap.
-
-**01:10** About 0.132 units stay in the pool. No bidder gets more than requested.
-
-**01:16** What if we cut the cap to 0.4 units?
-
-**01:21** Nearly 0.876 units now remain unassigned.
-
-**01:26** The browser checks each cap and accounts for every wei of the supply.
-
-**01:31** Restore the original cap. The previous split returns.
-
-**01:36** The Four.meme asset data is synthetic. There was no purchase or launch.
-
-**01:42** A live OpenFour integration would bind each bid to a verified launch, token and set of rules.
-
-**01:48** The separate invoice anchor is still pending. No transaction was broadcast.
-
-**01:55** Try the one-wei change and audit the result.
+On screen from 01:52 · [BscScan · Exact Match](https://testnet.bscscan.com/address/0x201b71b83e49efd540f20ad5eb8ba277b1766afa#code) for the deployed contract source.

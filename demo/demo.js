@@ -12,8 +12,8 @@ function selectView(bids) {
   el('publicButton').setAttribute('aria-pressed', String(!bids));
   el('privateView').hidden = !bids;
   el('publicView').hidden = bids;
-  show('title', bids ? 'Four.meme sealed bids' : 'Public anchor preview');
-  show('context', bids ? 'Simulation only · Synthetic bids' : 'ZEC invoice · Simulated dry run');
+  show('title', bids ? 'Four.meme sealed bids' : 'Public receipt anchor');
+  show('context', bids ? 'Simulation only · Synthetic bids' : 'BSC testnet · Chain 97 · Recorded evidence');
 }
 
 let currentStage = 'sealed';
@@ -86,7 +86,15 @@ show('count', round.count);
 show('supply', units(round.total) + ' units');
 show('cap', units(round.cap) + ' units');
 show('originalHash', round.commitment);
-show('status', anchor.status);
+show('status', anchor.time);
+el('status').setAttribute('datetime', anchor.anchoredAtUTC);
+show('readback', anchor.anchoredAt);
+show('contract', anchor.contract);
+el('contractLink').href = anchor.contractUrl;
+for (const action of ['deployment', 'anchor']) {
+  el(action + 'Tx').href = anchor[action].url;
+  show(action + 'Block', 'Block ' + anchor[action].block.toLocaleString('en-US'));
+}
 show('receiptHash', anchor.receiptHash);
 show('criteriaHash', anchor.criteriaHash);
 show('preview', short(asset.token) + ' · Manager V' + asset.version + ' · ' +

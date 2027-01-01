@@ -1,0 +1,98 @@
+{
+  "reference": {
+    "source": "https://www.hackquest.io/projects/MORE",
+    "chainId": 97,
+    "core": "0xB969FcaE60ff652Dd59A014a89B16053D619e4ba",
+    "registry": "0xC7603FD7E6bE13c727063a515651981c69a0befa",
+    "token": "0x54cFa364f251c062cd018216Ba26fa99b5868bEE",
+    "creationTx": "0x5930b568de88f2a5e665d56973c0951085dd2a05b28a2563dbc6a2307f0982b3"
+  },
+  "official": {
+    "core": "0xd6DAC7815A3B007822E0829bcDB3f193041285Db",
+    "registry": "0xE5014c0616e528B0ABF7CC120A58032c1FbE7060"
+  },
+  "capturedAt": "2026-12-31T03:09:51.656Z",
+  "finalized": {
+    "number": 151610568,
+    "hash": "0x5edf268f4586e87a22c9f7479f15dfabb20f786762a072fdbeaff599b6449dd4",
+    "time": "2026-12-31T03:09:50.000Z"
+  },
+  "event": {
+    "block": 145080101,
+    "blockHash": "0xb688dcddb5b28607b2cc5f0a7ad2b3e90f68aa5f812c898f762f3fe12d24c091",
+    "logIndex": 23,
+    "emitter": "0xB969FcaE60ff652Dd59A014a89B16053D619e4ba",
+    "topic": "0x7dae4dcd1b20eb0445e7cc1d02b3e2e7f32fa63081a0e764732c269f2b8f228f",
+    "dataHash": "0x9bbb6b34d9405b92ceb0fac84336f857f993a3e309bcc9ee316b049d1e6dd47b",
+    "fields": {
+      "token": "0x54cFa364f251c062cd018216Ba26fa99b5868bEE",
+      "presetId": "1795700948232",
+      "vault": "0xCaDb6AF7945F1adf43e90E61a76306F15C9Da801",
+      "quoteAsset": "0x9A75c8fFf0ce5Ed6B9F0fc28ad57D0DAC34B05F6",
+      "maxSupply": "1000000000000000000000000",
+      "saleAmount": "800000000000000000000000",
+      "raiseAmount": "4000000000000000000",
+      "curveModule": "0x4a7FBa89D81dAf6E238E99F5713c3e174d38d011",
+      "tradeModule": "0x5BdCe125ef9B57FB87Fa0B6c40E38d38E6894125",
+      "migrateModule": "0x8bA335cf6B967D98CBE40D83EEF6511df087f76c",
+      "tokenModule": "0x561F5cdF769B920225011D76746782a350F2aDe0",
+      "customData": "0x9d16892Ab1816e03df2FE5b7cc5f12d8b9d0624c"
+    }
+  },
+  "implementations": [
+    "0xEDF713d363b481cFB1824De1312c88D0bA541033",
+    "0xEDF713d363b481cFB1824De1312c88D0bA541033",
+    "0x4539839A0DC318E6dcFb43AaaEEfc391C85f4071",
+    "0x4539839A0DC318E6dcFb43AaaEEfc391C85f4071"
+  ],
+  "runtime": {
+    "linkedCore": "0xB969FcaE60ff652Dd59A014a89B16053D619e4ba",
+    "linkedRegistry": "0xC7603FD7E6bE13c727063a515651981c69a0befa",
+    "createBlock": 145080101,
+    "exists": true,
+    "paused": false,
+    "fields": {
+      "token": "0x54cFa364f251c062cd018216Ba26fa99b5868bEE",
+      "presetId": "1795700948232",
+      "vault": "0xCaDb6AF7945F1adf43e90E61a76306F15C9Da801",
+      "quoteAsset": "0x9A75c8fFf0ce5Ed6B9F0fc28ad57D0DAC34B05F6",
+      "maxSupply": "1000000000000000000000000",
+      "saleAmount": "800000000000000000000000",
+      "raiseAmount": "4000000000000000000",
+      "curveModule": "0x4a7FBa89D81dAf6E238E99F5713c3e174d38d011",
+      "tradeModule": "0x5BdCe125ef9B57FB87Fa0B6c40E38d38E6894125",
+      "migrateModule": "0x8bA335cf6B967D98CBE40D83EEF6511df087f76c",
+      "tokenModule": "0x561F5cdF769B920225011D76746782a350F2aDe0",
+      "customData": "0x9d16892Ab1816e03df2FE5b7cc5f12d8b9d0624c"
+    }
+  },
+  "vault": {
+    "vaultCore": "0xB969FcaE60ff652Dd59A014a89B16053D619e4ba",
+    "vaultToken": "0x54cFa364f251c062cd018216Ba26fa99b5868bEE",
+    "phase": 3,
+    "initial": "800000000000000000000000",
+    "remaining": "0",
+    "sold": "800000000000000000000000",
+    "soldOut": true
+  },
+  "verified": {
+    "phase": "Migrated",
+    "canAllocate": false,
+    "inventoryCheck": {
+      "roundId": "0x9e0bab28e7b5846fade791e696d162db03e1f1a3824667b33e99c9e6b50c1d06",
+      "supply": "0",
+      "allocated": "0",
+      "bid2Commitment": "0x738de8ec9351e218d6fa62b4ad878d1907c4856e566fe1de05f49ae59302f206",
+      "bid2Allocation": "0",
+      "changedBid2Allocation": "0"
+    },
+    "syntheticOnly": {
+      "roundId": "0x49e669543734758d1ed5dd6cbfa66c6e3f1ad9bb63764c975a637cc8e9129a24",
+      "supply": "2500000000000000000",
+      "allocated": "2500000000000000000",
+      "bid2Commitment": "0xc55bf35d5d511db427be5087a53a7ebabc7a48202562bfe2e305d6b04db28ead",
+      "bid2Allocation": "412047974795585316",
+      "changedBid2Allocation": "0"
+    }
+  }
+}

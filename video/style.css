@@ -40,3 +40,8 @@ footer nav{display:flex;gap:22px}
 @media(max-width:960px){.grid{grid-template-columns:1fr}.heading{display:block}.meta{justify-content:flex-start;margin-top:12px}.chapters button{padding:15px 0}.wrap{width:min(92%,820px)}footer{margin-top:24px}.stage{border-radius:8px}}
 @media(max-width:580px){.wrap{width:91%}.logo span{display:none}.heading{padding:24px 0 20px}.open{font-size:14px}header{padding:15px 0}.meta{font-size:12px;gap:9px}h1{font-size:clamp(29px,8vw,38px)}footer{gap:12px}p{font-size:15px;margin-top:16px}.launch{width:47px}.launch svg{width:60%;height:60%}}
 footer nav{flex-wrap:wrap;row-gap:12px}
+.receipts{margin:18px 0 0;padding:0;border-top:1px solid var(--line);list-style:none}
+.receipts li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.receipts a:first-child{font-weight:600}
+.receipts a:last-child{font-size:14px;color:var(--muted)}
+@media(max-width:480px){.receipts{font-size:14px}.receipts a:last-child{font-size:13px}}

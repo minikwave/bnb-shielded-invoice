@@ -1,0 +1,21 @@
+Compiling 5 files with Solc 0.8.28
+Solc 0.8.28 finished in 2.00s
+Compiler run successful!
+
+Ran 7 tests for test/Anchor.t.sol:AnchorTest
+[PASS] testDuplicateRejected() (gas: 31893)
+[PASS] testFuzzDistinctReceipt(bytes32) (runs: 256, μ: 56505, ~: 57625)
+[PASS] testNoValueAccepted() (gas: 22555)
+[PASS] testReceiptEventAndTimestamp() (gas: 37403)
+[PASS] testSecondSenderCannotOverwrite() (gas: 37121)
+[PASS] testZeroCriteriaRejected() (gas: 6142)
+[PASS] testZeroReceiptRejected() (gas: 6189)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 61.90ms (41.46ms CPU time)
+
+Ran 3 tests for test/OpenFourBidBook.t.sol:OpenFourBidBookTest
+[PASS] testFuzzAmountBounds(uint128,bytes32) (runs: 256, μ: 532247, ~: 536177)
+[PASS] testTwoBiddersCanRevealInReverseOrder() (gas: 817311)
+[PASS] testZeroInventoryClosesEveryCommit() (gas: 234946)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 76.21ms (63.89ms CPU time)
+
+Ran 2 test suites in 91.12ms (138.10ms CPU time): 10 tests passed, 0 failed, 0 skipped (10 total tests)

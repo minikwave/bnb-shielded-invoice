@@ -1,9 +1,8 @@
 // "Meaningful connection to BNB Chain": anchor the receipt hash on BNB Chain.
 //
 // This module only BUILDS the anchor payload (ABI calldata) and the pending
-// anchor record. It never sends a transaction — contracts/ShieldedInvoiceAnchor.sol
-// is not deployed (no key, no funds). Deploying it on BNB Chain testnet (97) and
-// sending anchor(receiptHash, invoiceCommitment) is the next E2E step.
+// anchor record. It never sends a transaction. See docs/TESTNET.md for
+// the separate BSC testnet deployment and the synthetic receipt readback.
 import { encodeFunctionData, decodeFunctionData, keccak256 } from 'viem';
 import { ANCHOR } from './config.mjs';
 import { attachAnchor } from './receipt.mjs';

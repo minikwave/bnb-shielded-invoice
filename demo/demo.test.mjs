@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { runSealedBidSimulation, allocateProRataWithCap } from '../src/fourmeme-sim.mjs';
+import { publicAnchor } from '../scripts/public-anchor.mjs';
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const html = read('index.html');
@@ -60,18 +61,28 @@ test('Tamper replays the rejection of the second bidder, then resets', () => {
   assert.equal(el.bidder.textContent, 'Hidden');
 });
 
-test('Public anchor contains the two dry-run hashes and no wallet payload', () => {
+test('Public anchor keeps the timestamped pair distinct from later dry runs and contains no wallet payload', () => {
+  const record = JSON.parse(read('../evidence/anchor-testnet.json'));
   const el = openDemo();
   el.publicButton.onclick();
   assert.equal(el.privateView.hidden, true);
   assert.equal(el.publicView.hidden, false);
-  assert.equal(el.receiptHash.textContent, receipt.receiptHash);
-  assert.equal(el.criteriaHash.textContent, receipt.invoice.criteriaHash);
-  assert.equal(el.status.textContent, 'PENDING_ANCHOR');
+  assert.equal(el.receiptHash.textContent, record.receiptHash);
+  assert.equal(el.criteriaHash.textContent, record.criteriaHash);
+  assert.equal(el.status.datetime, record.anchoredAtUTC);
+  assert.equal(el.status.textContent, '31 Dec 2026 · 18:35:34 UTC');
+  assert.equal(el.readback.textContent, String(record.anchoredAt));
+  assert.equal(el.deploymentTx.href, record.deployment.txUrl);
+  assert.equal(el.anchorTx.href, record.anchor.txUrl);
+  assert.equal(el.contractLink.href, record.contractUrl);
+  assert.equal(el.contract.textContent, record.contract);
+  assert.equal(receipt.bnbAnchor.status, 'PENDING_ANCHOR');
   assert.equal(receipt.bnbAnchor.txHash, null);
+  assert.match(html, /review\/index\.html#testnet/);
+  assert.match(html, /evidence\/anchor-testnet\.json/);
   assert.match(html, /anchor\(bytes32,bytes32\)/);
   const bundle = JSON.parse(runInNewContext(read('snapshot.js') + '\nJSON.stringify(snapshot)'));
-  assert.deepEqual(Object.keys(bundle.anchor).sort(), ['criteriaHash', 'receiptHash', 'status']);
+  assert.deepEqual(bundle.anchor, publicAnchor(record));
   assert.deepEqual(Object.keys(bundle).sort(), ['anchor', 'asset', 'round']);
   el.privateButton.onclick();
   assert.equal(el.publicView.hidden, true);

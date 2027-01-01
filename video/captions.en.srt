@@ -1,104 +1,163 @@
 1
-00:00:00,000 --> 00:00:04,420
-What if a bidder changes an offer at reveal?
+00:00:00,000 --> 00:00:04,920
+Can a bidder change a sealed offer?
+Try this Four.meme simulation.
 
 2
-00:00:04,500 --> 00:00:09,720
-Shielded Invoice simulates a Four.meme launch
-with six sealed bids.
+00:00:05,000 --> 00:00:08,920
+Six bidders share 2.5 units.
+Each can receive up to 0.8.
 
 3
-00:00:09,800 --> 00:00:16,020
-The round offers 2.5 units. Each bidder can receive
-at most 0.8, in proportion to the bid.
+00:00:09,000 --> 00:00:10,920
+Reveal bid 2.
 
 4
-00:00:16,100 --> 00:00:21,620
-Bid 2 is hidden. Its commitment binds
-the round, bidder, amount and salt.
+00:00:11,000 --> 00:00:15,920
+All six sample bids pass.
+Bid 2 matches its commitment.
 
 5
-00:00:21,700 --> 00:00:26,920
-Reveal the bid. The recorded check accepts it.
-All six bids are valid.
+00:00:16,000 --> 00:00:19,920
+The browser assigns bid 2 about 0.216 units.
 
 6
-00:00:27,000 --> 00:00:31,420
-The original amount ends in 008.
+00:00:20,000 --> 00:00:21,920
+Now add one wei.
 
 7
-00:00:31,500 --> 00:00:36,620
-This bidder receives about 0.216 units.
+00:00:22,000 --> 00:00:25,920
+The commitment stays the same.
+The new amount fails the check.
 
 8
-00:00:36,700 --> 00:00:41,920
-Now add a single wei at reveal.
-The amount ends in 009.
+00:00:26,000 --> 00:00:29,920
+Check row 2. Its allocation drops to zero.
 
 9
-00:00:42,000 --> 00:00:46,620
-The commitment stays the same.
-Only five bids still match.
+00:00:30,000 --> 00:00:33,920
+Bid 4 reaches the cap of 0.8 units.
 
 10
-00:00:46,700 --> 00:00:51,420
-Bid 2 loses its entire allocation.
+00:00:34,000 --> 00:00:35,920
+Open Review evidence.
 
 11
-00:00:51,500 --> 00:00:55,020
-Where did that share go? Let's audit all six bids.
+00:00:36,000 --> 00:00:40,920
+A temporary Solidity contract on BSC testnet
+accepted a 0.4-unit reveal.
 
 12
-00:00:55,100 --> 00:01:00,920
-With the original bids, the browser assigns
-all 2.5 units using the recorded rules.
+00:00:41,000 --> 00:00:42,920
+Add one wei here too.
 
 13
-00:01:01,000 --> 00:01:05,920
-Bid 2 gets zero in the altered case.
-The browser recalculates each share.
+00:00:43,000 --> 00:00:45,920
+The contract rejected the change.
 
 14
-00:01:06,000 --> 00:01:10,320
-Bid 4 reaches the 0.8-unit cap.
+00:00:46,000 --> 00:00:47,920
+Repeat a valid reveal.
 
 15
-00:01:10,400 --> 00:01:16,420
-About 0.132 units stay in the pool.
-No bidder gets more than requested.
+00:00:48,000 --> 00:00:51,920
+The second attempt failed.
+A bid can count only once.
 
 16
-00:01:16,500 --> 00:01:21,620
-What if we cut the cap to 0.4 units?
+00:00:52,000 --> 00:00:53,920
+Choose OpenFour.
 
 17
-00:01:21,700 --> 00:01:26,120
-Nearly 0.876 units now remain unassigned.
+00:00:54,000 --> 00:00:56,920
+The MORE vault had sold out.
 
 18
-00:01:26,200 --> 00:01:31,120
-The browser checks each cap and accounts
-for every wei of the supply.
+00:00:57,000 --> 00:00:58,920
+Compare the two Cores.
 
 19
-00:01:31,200 --> 00:01:36,620
-Restore the original cap. The previous split returns.
+00:00:59,000 --> 00:01:02,920
+The official Core had no record of MORE
+at block 151,661,260.
 
 20
-00:01:36,700 --> 00:01:41,920
-The Four.meme asset data is synthetic.
-There was no purchase or launch.
+00:01:03,000 --> 00:01:06,920
+The Core that launched MORE had a match
+at that same block.
 
 21
-00:01:42,000 --> 00:01:48,520
-A live OpenFour integration would bind each bid
-to a verified launch, token and set of rules.
+00:01:07,000 --> 00:01:08,920
+Open Recent checks.
 
 22
-00:01:48,600 --> 00:01:55,320
-The separate invoice anchor is still pending.
-No transaction was broadcast.
+00:01:09,000 --> 00:01:11,920
+MORE still had zero units available.
 
 23
-00:01:55,400 --> 00:01:59,920
-Try the one-wei change and audit the result.
+00:01:12,000 --> 00:01:13,920
+Switch to Flap.
+
+24
+00:01:14,000 --> 00:01:17,920
+SHLD required six commitments
+of 0.5 tBNB each.
+
+25
+00:01:18,000 --> 00:01:20,920
+Our 0.03 tBNB sample fell short.
+We skipped SHLD.
+
+26
+00:01:21,000 --> 00:01:22,920
+Now select STRAW5.
+
+27
+00:01:23,000 --> 00:01:26,920
+We entered a separate draw
+run by Long Straw on Flap.
+
+28
+00:01:27,000 --> 00:01:31,920
+Our ticket cost 500 test USD
+and 0.0004 tBNB, plus gas.
+
+29
+00:01:32,000 --> 00:01:35,920
+Block 151,680,463 confirms entry 13.
+The draw was pending.
+
+30
+00:01:36,000 --> 00:01:37,920
+Choose OpenBell.
+
+31
+00:01:38,000 --> 00:01:41,920
+Our guest placed order 0 in a separate
+testnet auction.
+
+32
+00:01:42,000 --> 00:01:44,920
+OpenBell settled batch 1.
+OpenFour logged the buy.
+
+33
+00:01:45,000 --> 00:01:47,920
+The public records confirm the claim.
+
+34
+00:01:48,000 --> 00:01:49,920
+Only our receipt shows a fill.
+
+35
+00:01:50,000 --> 00:01:51,920
+Select our own Public anchor.
+
+36
+00:01:52,000 --> 00:01:56,920
+We deployed ShieldedInvoiceAnchor on BSC testnet
+and recorded two sample invoice hashes.
+
+37
+00:01:57,000 --> 00:01:59,920
+The timestamp alone cannot prove payment.
