@@ -1,0 +1,34 @@
+✔ Public ZecBlock captures reproduce the pinned receipt (10.3192ms)
+✔ Later confirmation counts and subsequent change spends preserve this historical result (1.8226ms)
+✔ Reject different faucet (4.5578ms)
+✔ Reject different destination transaction (1.6838ms)
+✔ Reject displaced block (2.5033ms)
+✔ Reject unconfirmed deposit (17.9548ms)
+✔ Reject pending status (1.6501ms)
+✔ Reject other height (1.3898ms)
+✔ Reject other block hash (1.8808ms)
+✔ Reject different block time (1.9991ms)
+✔ Reject different initial funding (1.5423ms)
+✔ Reject wrong spender (2.0618ms)
+✔ Reject wrong funding transaction (2.9583ms)
+✔ Reject wrong output index (1.5056ms)
+✔ Reject different input amount (1.6482ms)
+✔ Reject additional input (1.4735ms)
+✔ Reject recipient mismatch (1.6666ms)
+✔ Reject wrong script type (1.6021ms)
+✔ Reject one zatoshi short (1.6124ms)
+✔ Reject incorrect change (1.5222ms)
+✔ Reject redirected change (1.7043ms)
+✔ Reject unexpected output (1.3739ms)
+✔ Reject incorrect fee (1.3534ms)
+✔ Reject inconsistent output total (1.4591ms)
+✔ Reject unexpected shielded leg (1.2991ms)
+✔ Reject nonzero donation (1.8316ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 374.7622

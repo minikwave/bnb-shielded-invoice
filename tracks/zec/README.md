@@ -1,28 +1,37 @@
 # ZEC Counter
 
-[Try the invoice desk](https://minikwave.github.io/bnb-shielded-invoice/tracks/zec/) · [Walkthrough](https://minikwave.github.io/bnb-shielded-invoice/tracks/zec/video/) · [Pitch](PITCH.md)
+[Trace the swap](https://minikwave.github.io/bnb-shielded-invoice/tracks/zec/testnet/) · [Try the invoice desk](https://minikwave.github.io/bnb-shielded-invoice/tracks/zec/) · [Two-minute demo](https://minikwave.github.io/bnb-shielded-invoice/tracks/zec/video/) · [Pitch](PITCH.md)
 
-A merchant charges 102 USDC on BNB Smart Chain. The payer has 0.1 ZEC. The historical quote expected more than 102, but its minimum was only 101.271733500374127240. ZEC Counter catches that gap before anyone releases goods, then lets the merchant share a review that explicitly keeps the invoice unpaid.
+How much can a merchant safely expect from a Zcash swap, and how much actually reached BNB Smart Chain? ZEC Counter lets a merchant check both questions. The two examples use different orders and networks.
 
-**Scope.** A complete pre-payment review uses a test-only ZIP 321 request, a recorded public native ZEC quote, two BSC contract checks and a local decision. The browser is a replay. There was no payment, shielded transfer, swap execution, signed transaction or persisted anchor. The [track](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) asks for a verifiable end-to-end use case. The acceptance of a pre-payment flow without settlement remains unconfirmed.
+| Example | What to check | Outcome |
+|---|---|---|
+| [Completed testnet swap](testnet/README.md) | We exchanged **0.004 TAZ** through Tidepool. Follow the transparent Zcash deposit through NEAR testnet to the BSC testnet recipient. | **4.075319 test USDC** arrived, 0.039177 above the quoted minimum and 0.001593 below the estimate. |
+| [Invoice preview](#invoice-preview) | A customer budgets 0.1 ZEC for a 102 USDC invoice. A historical mainnet dry quote estimated 102.294680… with a minimum of only 101.271733… | The minimum falls short. The invoice stays **Unpaid**. |
 
-## Run independently
+The browser replays saved records. No wallet, credentials or transfers are needed. The testnet swap used an independent custodial relay and public addresses. No mainnet funds moved. There was no shielded payment or connected NoirWallet session.
 
-Use the files in this folder, Node.js 24 and a modern browser. No package install or environment variables are needed.
+## Run locally
+
+From `tracks/zec`, use Node.js 24, Python 3 and a modern browser. These checks need no package installation.
 
 ```sh
-node --test test.mjs
+node --test test.mjs testnet/test.mjs testnet/zcash/test.mjs testnet/bsc/test.mjs
 python -m http.server 8076 --bind 127.0.0.1
 ```
 
-Open [localhost](http://127.0.0.1:8076/). The static app also works directly from index.html in Chrome. Web Crypto needs a secure context. No external calls, wallet connection or payment action are available in the app.
+Open [the testnet receipt](http://127.0.0.1:8076/testnet/) over HTTP so the browser can load the JSON files. Follow **Zcash → NEAR → BNB Chain**. Under **Check a receipt**, compare the recorded credit with a wrong recipient and a one-unit shortfall. The browser checks consistency. For the public chain queries and optional SDK signature check, see [Verify the testnet swap](testnet/README.md).
+
+## Invoice preview
+
+Open [the invoice desk](http://127.0.0.1:8076/). The mainnet quote uses 18-decimal BSC USDC. The separate testnet swap uses a six-decimal test token. Neither record can settle the other.
 
 1. **ZEC request** shows a [ZIP 321](https://zips.z.cash/zip-0321) Sapling test vector with a synthetic budget. The parser accepts exactly one test request and derives 10,000,000 zatoshi. It does not implement general address validation or open a wallet.
 2. **Route** compares an editable local invoice with the saved minimum and estimate. Try 100, 102 and 103 USDC to see all three decisions. A vertical marker covers the chart interval 100–103. Other amounts still use exact integer arithmetic.
 3. **BSC check** replays a read-only contract rehearsal of the original 100 USDC case. Compare the valid review and the zero-hash rejection. Changing the invoice does not generate a new network call.
 4. **Report** binds the selected amount and quote to a review. Export the JSON and compare the recorded fingerprints. A one-unit change in the eighteenth decimal changes both fingerprints. Only the original normalized value matches the saved rehearsal.
 
-## Verify without a wallet
+### Recheck the invoice preview
 
 | Capture on 1 January 2027 UTC | Result |
 |---|---|
@@ -54,4 +63,4 @@ The report omits raw amounts and addresses, but its deterministic hashes can rev
 
 ## Reuse and limits
 
-The standalone app extends earlier Blockwave Labs [Shielded Invoice](https://github.com/minikwave/bnb-shielded-invoice) research on request hashes and a route checker. It reuses the public testnet anchor and the quote collection and comparison logic. The ZIP 321 budget binding, merchant workflow, two-domain review format, repeated contract rehearsal and export are specific to this project. No launch, Hinkal or AnomaPay component is needed. This version uses the ZIP 321 format and native ZEC route. It does not claim a connected NoirWallet session. See [license](LICENSE).
+The standalone app extends earlier Blockwave Labs [Shielded Invoice](https://github.com/minikwave/bnb-shielded-invoice) research on request hashes and a route checker. It reuses the public testnet anchor and the quote collection and comparison logic. The ZIP 321 budget binding, merchant workflow, two-domain review format, repeated contract rehearsal and export are specific to this project. No launch, Hinkal or AnomaPay component is needed. The testnet flow adds a signed quote, three independent chain checks and an interactive receipt comparison. [Track requirements](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) · [License](../../LICENSE).

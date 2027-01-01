@@ -2,12 +2,12 @@
 
 **Shielded Labs × NoirWallet · Bringing ZEC to BNB Chain**
 
-A merchant accepts BSC USDC. Their customer has native ZEC. A swap quote looks high enough to pay a 102 USDC invoice. Should the merchant accept that budget?
+A customer starts with Zcash. A merchant needs USDC on BNB Smart Chain. When the swap service reports success, what can the merchant verify?
 
-ZEC Counter answers that question before the payer connects a wallet. A ZIP 321 test request provides a budget of 0.1 ZEC. We requested a public dry estimate, matched the destination token with its BSC contract and compared the invoice to the lower bound. The route estimated 102.294680303408209334 USDC, but its minimum was only 101.271733500374127240. The merchant can spot the shortfall before agreeing to the route.
+[Trace a completed testnet swap](https://minikwave.github.io/bnb-shielded-invoice/tracks/zec/testnet/). We sent **0.004 TAZ** to Tidepool’s quoted deposit address. The [Zcash deposit](https://api.testnet.zecblock.com/v1/transactions/e32013e741a7bd39cbfb6fec1e479663d0a34b3b3d20e3748fd779463b5313d4) spent a faucet output. A [NEAR testnet withdrawal](https://testnet.nearblocks.io/txns/3T1Jk8miFkNDpANy8a8k62dFnuUbRfC8wCyGEd5fgF3s) named the recipient, and the [BSC testnet transfer](https://testnet.bscscan.com/tx/0xa9625e14e43a2fa189a8389e199d55a117f268156dd7e31f614e00fb06f3ec87) credited that address with **4.075319 test USDC**. The payout beat the quoted minimum but missed the estimate. Change the recipient or reduce the recorded credit by one base unit to see the receipt check fail.
 
-The [demo](https://minikwave.github.io/bnb-shielded-invoice/tracks/zec/) lets judges compare three invoices and export a review. The 100 USDC example binds the quote and invoice to a pair of hashes. Two read-only simulations against an existing BSC testnet contract accepted that pair and rejected a zero hash. Neither simulation wrote state.
+The [invoice desk](https://minikwave.github.io/bnb-shielded-invoice/tracks/zec/) shows why this matters before checkout. A separate ZIP 321 example budgets 0.1 ZEC. A historical dry quote estimates 102.29 USDC with a quoted minimum of 101.27. The merchant sees a shortfall against a 102 USDC invoice. That preview remains unpaid.
 
-The exported review omits the raw invoice and addresses. The synthetic example remains guessable. The merchant always sees **Unpaid**. This is an end-to-end budget review with no Zcash transfer, wallet connection, private settlement or USDC delivery. The existing anchor and quote checks come from our Shielded Invoice work. The request-to-review workflow, binding and export are new.
+The testnet swap used a custodial relay and transparent addresses. We claim no shielded transfer, NoirWallet connection or mainnet payment. The desk reuses our Shielded Invoice anchor and quote checks. ZEC Counter adds the merchant review, export and cross-chain receipt comparison.
 
-[Watch the walkthrough](https://minikwave.github.io/bnb-shielded-invoice/tracks/zec/video/) · [Run the tests and fresh checks](README.md) · [Primary capture](evidence.js) · [Independent replay](recheck.json)
+[Watch two minutes](https://minikwave.github.io/bnb-shielded-invoice/tracks/zec/video/) · [Run locally](README.md) · [Recheck the evidence](testnet/README.md)

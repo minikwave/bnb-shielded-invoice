@@ -1,0 +1,140 @@
+TAP version 13
+# Subtest: two finalized nodes and six decimal units
+ok 1 - two finalized nodes and six decimal units
+  ---
+  duration_ms: 8.2848
+  ...
+# Subtest: reject network
+ok 2 - reject network
+  ---
+  duration_ms: 1.9855
+  ...
+# Subtest: reject unfinalized
+ok 3 - reject unfinalized
+  ---
+  duration_ms: 0.6932
+  ...
+# Subtest: reject missing
+ok 4 - reject missing
+  ---
+  duration_ms: 0.4643
+  ...
+# Subtest: reject reverted
+ok 5 - reject reverted
+  ---
+  duration_ms: 0.6554
+  ...
+# Subtest: reject hash
+ok 6 - reject hash
+  ---
+  duration_ms: 0.7948
+  ...
+# Subtest: reject canonical
+ok 7 - reject canonical
+  ---
+  duration_ms: 1.8993
+  ...
+# Subtest: reject parent
+ok 8 - reject parent
+  ---
+  duration_ms: 1.0068
+  ...
+# Subtest: reject membership
+ok 9 - reject membership
+  ---
+  duration_ms: 0.9982
+  ...
+# Subtest: reject recipient
+ok 10 - reject recipient
+  ---
+  duration_ms: 1.1203
+  ...
+# Subtest: reject sender
+ok 11 - reject sender
+  ---
+  duration_ms: 0.5754
+  ...
+# Subtest: reject token
+ok 12 - reject token
+  ---
+  duration_ms: 0.3865
+  ...
+# Subtest: reject signature
+ok 13 - reject signature
+  ---
+  duration_ms: 0.4651
+  ...
+# Subtest: reject removed
+ok 14 - reject removed
+  ---
+  duration_ms: 0.3295
+  ...
+# Subtest: reject duplicate
+ok 15 - reject duplicate
+  ---
+  duration_ms: 0.3934
+  ...
+# Subtest: reject precision
+ok 16 - reject precision
+  ---
+  duration_ms: 0.4078
+  ...
+# Subtest: reject logBlock
+ok 17 - reject logBlock
+  ---
+  duration_ms: 0.3381
+  ...
+# Subtest: reject logTx
+ok 18 - reject logTx
+  ---
+  duration_ms: 0.2653
+  ...
+# Subtest: reject wrongDelta
+ok 19 - reject wrongDelta
+  ---
+  duration_ms: 0.3032
+  ...
+# Subtest: reject below
+ok 20 - reject below
+  ---
+  duration_ms: 0.2217
+  ...
+# Subtest: reject malformed
+ok 21 - reject malformed
+  ---
+  duration_ms: 0.2545
+  ...
+# Subtest: reject differing provider results
+ok 22 - reject differing provider results
+  ---
+  duration_ms: 2.1061
+  ...
+# Subtest: pruned BNB node explicitly discloses its current-state-only check
+ok 23 - pruned BNB node explicitly discloses its current-state-only check
+  ---
+  duration_ms: 2.3331
+  ...
+# Subtest: pruned head must retain at least the payout
+ok 24 - pruned head must retain at least the payout
+  ---
+  duration_ms: 0.4667
+  ...
+# Subtest: full historical providers must also agree on the absolute balances
+ok 25 - full historical providers must also agree on the absolute balances
+  ---
+  duration_ms: 1.3815
+  ...
+# Subtest: reject bad inputs before any RPC call
+ok 26 - reject bad inputs before any RPC call
+  ---
+  duration_ms: 0.7803
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 249.3819

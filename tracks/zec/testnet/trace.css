@@ -1,0 +1,6 @@
+header a{text-decoration:none}.top:hover{color:white}.kicker{font-size:13px}section>a{font-weight:600}
+aside h2{font-size:clamp(33px,3vw,45px);margin:2px 0 12px;color:#fff}
+aside h2 span{font-size:16px;color:#bce8cd;letter-spacing:0;white-space:nowrap}aside dl div{border-color:#47615f}
+aside dd{font-size:17px}#examples{flex-wrap:wrap}#result{line-height:1.45}#result.bad{background:#ffe8cf;color:#772d0b}article{min-height:443px}
+#notice{margin:24px 0}#save{max-width:100%}
+@media(max-width:880px){.intro a{display:inline-block}article{min-height:0}#examples button{font-size:14px}.hero b{font-size:22px}section>a{font-size:14px;display:inline-block;margin-top:6px}}

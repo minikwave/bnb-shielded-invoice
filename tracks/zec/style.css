@@ -55,3 +55,6 @@ dd{font-size:15px;overflow-wrap:anywhere}
 .result{padding:12px 15px;background:#eef4ef;border-radius:9px;margin:16px 0 4px;font-weight:600}
 footer{font-size:14px;text-align:center;padding:18px 0 24px;color:#566763}
 @media(max-width:880px){.columns{grid-template-columns:1fr}header small{display:none}nav{grid-template-columns:1fr 1fr;gap:7px}nav button{font-size:14px;padding:8px 4px}article,aside{padding:22px;min-height:0}.intro{display:block;margin:20px 0}h1{margin-bottom:8px}h2{font-size:25px}.hero{flex-wrap:wrap;gap:9px}.hero span{margin:0}.tag,.intro a{font-size:14px}dl div{flex-wrap:wrap;gap:4px}dd{font-size:14px}.choices button{padding:10px}.kicker{letter-spacing:.5px}.labels{font-size:11px}header strong{font-size:20px}.wrap{width:92%}.top{padding:5px 9px}}
+
+.intro a.primary{display:inline-block;padding:13px 19px;border-radius:9px;text-decoration:none;font-weight:600}
+.intro a.primary:hover{background:#22504a}
