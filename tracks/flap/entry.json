@@ -1,0 +1,31 @@
+{
+  "schema": "straw5-entry/v1",
+  "chainId": 97,
+  "project": "Long Straw",
+  "symbol": "STRAW5",
+  "launcher": "0x5dc57579028b8ed1705083ec72a00b2698538e65",
+  "quote": "0x190c989d5665a0e404b444b53cae9abcfb600157",
+  "approvalTx": "0x9d5fb0d4623f8643691cfd0dd0c095b8130382a32b0ffde993924839af938300",
+  "entryTx": "0x3b99553a5e355e256ca678bfce58e4158763b510cf2a8276663073548657aa33",
+  "entryBlock": 151680463,
+  "entryBlockHash": "0x4e69e4130ebc3902ff5ff5cc2af900a201065270c6ba33af88d6c29149213d72",
+  "timeUTC": "2026-12-31T11:55:05.000Z",
+  "entryIndex": 12,
+  "ordinal": 13,
+  "seats": 6,
+  "tokenDebit": 500,
+  "tipWei": "200000000000000",
+  "gasMoneyWei": "200000000000000",
+  "entryGasFeeWei": "25976625000000",
+  "readBlock": 151680474,
+  "readBlockHash": "0xd9354419cf1e1de292dcb973ae5ce4a767c64f905087a8002de332ec96a781ef",
+  "entrantCount": 13,
+  "entered": true,
+  "remainingAllowance": "0",
+  "closesUTC": "2027-01-03T09:31:33.000Z",
+  "statusAtRead": "entry confirmed, draw pending",
+  "sources": [
+    "https://bsc-testnet-dataseed.bnbchain.org",
+    "https://bsc-testnet-rpc.publicnode.com"
+  ]
+}
