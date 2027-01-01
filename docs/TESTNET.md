@@ -1,25 +1,33 @@
-# BSC testnet execution record
+# ShieldedInvoiceAnchor on BSC testnet
 
-**Result**  The [original contract](../contracts/ShieldedInvoiceAnchor.sol) and [probe](../test/Probe.sol) ran under `eth_call`. Both [BSC RPCs](https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/) identified chain 97. The lower finalized height was [150882073](https://testnet.bscscan.com/block/150882073). The calls created temporary state only. No testnet signer or tBNB was available, so deployment and explorer source verification are pending.
+The [contract](https://testnet.bscscan.com/address/0x201b71b83e49efd540f20ad5eb8ba277b1766afa#code) records a timestamp for a synthetic receipt. The two hashes come from [our mock invoice](../report/dryrun.receipt.json). The earlier dry-run file still shows the state before broadcast. The separate [chain record](../evidence/anchor-testnet.json) contains the finalized result.
 
-## Check the result
+| Action | Chain 97 | What to inspect |
+| --- | --- | --- |
+| Deploy our [contract](../contracts/ShieldedInvoiceAnchor.sol) | [Block 151733592](https://testnet.bscscan.com/tx/0xa0ab9ab44084a25ebc9427ce40c9dcf5a8de29f2fe5b3b776f40a54caa3c3a13) | Contract creation with zero value and 433 bytes of runtime code |
+| Record the synthetic receipt | [Block 151733763](https://testnet.bscscan.com/tx/0x71933306b48e96ef77d653a580bf74ae38c8510c47a4164c20122904bc6bc172) | One ReceiptAnchored event and the timestamp 2026-12-31 18:35:34 UTC |
 
-1. Compile the original source with `forge build`. The [profile](../foundry.toml) selects Solidity 0.8.28, Paris, 200 optimization runs and no bytecode hash metadata. The project uses the unchanged contract from the original archive.
-2. Read [the example receipt](../report/dryrun.receipt.json). The [calldata builder](../src/bnb-anchor.mjs) encodes its receipt hash and criteria hash as the two arguments. `node scripts/anchor.mjs` rejects a non-simulated receipt or a chain mismatch.
-3. The first creation call returns runtime code. Both endpoints matched the local 433 bytes exactly. The live estimate was 148,007 gas units. No fee was paid.
-4. The second creation call runs the probe. It creates a registry, anchors the two synthetic hashes and checks the timestamp equals the selected block's time. It also confirms that changing the criteria hash cannot overwrite the same receipt key and that a zero receipt fails. These checks are temporary. The local [contract tests](../evidence/forge.txt) separately verify the event, zero criteria, another sender and nonpayable behavior.
-5. Inspect [the saved JSON](../evidence/anchor-simulation.json). The seven ABI words of `rawProbeReturn` are chain ID, block number, receipt hash, invoice criteria hash, temporary timestamp, duplicate accepted (0) and zero accepted (0). Both the transaction hash and deployment address are null. The block URL is a reference to chain state.
+## Source verification
 
-The [Flap proxy](https://testnet.bscscan.com/address/0x000042108465206185A077Edc3F3fd2b49060000#code) belongs to Flap. Its independently observed 2,787 bytes have no bearing on the anchor deployment. [Portal and implementation digests](../adapters/flap.testnet.json)
+On 1 January 2027 KST, [BscScan displayed Exact Match](https://testnet.bscscan.com/address/0x201b71b83e49efd540f20ad5eb8ba277b1766afa#code) for ShieldedInvoiceAnchor. The [Standard JSON input](./ShieldedInvoiceAnchor.standard.json) contains just this MIT-licensed Solidity file and its compiler settings. We used solc 0.8.28+commit.7893614a, Paris, 200 optimizer runs, no metadata hash and no constructor arguments. Source matching establishes which code runs at this address. It cannot prove a payment.
 
-## Future deployment verification
+[Replay the recorded evidence](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#testnet) · [Watch from 01:50](https://minikwave.github.io/bnb-shielded-invoice/video/#testnet)
 
-A separately controlled BSC testnet signer with tBNB would be needed for a persistent deployment and a second call to anchor an example receipt. The Solidity source itself has no chain restriction. Confirm chain ID 97 on both signer and RPC, use only [testnet gas](https://docs.bnbchain.org/docs/bsc-faucet/), and keep all keys and wallet exports outside the repository. This package has no broadcast command.
+## Verify without a wallet
 
-After a direct creation with zero value, a public transaction hash can be checked using the read-only command below.
+Use Node 22 or newer and Foundry. The [build profile](../foundry.toml) sets Solidity 0.8.28, Paris, optimizer 200 and no metadata hash. Run the following commands at the repository root. The final command needs internet access for read-only queries to the two public BSC testnet RPC endpoints.
 
 ```sh
-node scripts/anchor.mjs --receipt "$TESTNET_TX_HASH"
+npm ci --ignore-scripts --no-audit --no-fund
+forge test
+node --test tests/verify-testnet-anchor.test.mjs
+node scripts/verify-testnet-anchor.mjs 0xa0ab9ab44084a25ebc9427ce40c9dcf5a8de29f2fe5b3b776f40a54caa3c3a13 0x71933306b48e96ef77d653a580bf74ae38c8510c47a4164c20122904bc6bc172
 ```
 
-It checks finality, success, canonical block, transaction input, value and exact deployed runtime via both endpoints before producing transaction and contract URLs. No live receipt exists yet for this branch. Verify published source separately on BscScan. For the subsequent anchor transaction, compare the contract, receipt hash, criteria hash, indexed sender and event timestamp against the expected receipt and query `anchoredAt(receiptHash)`. Never treat an unrelated hash or a simulated ZEC identifier as a payment.
+The [verification script](../scripts/verify-testnet-anchor.mjs) checks chain 97, finality, canonical block membership, creation code, address and deployed runtime. It compares the second transaction's inputs and event against the original receipt hash and criteria hash and verifies the timestamp against both the block header and `anchoredAt(receiptHash)`. The two nodes must agree. The saved read height can differ from a fresh check.
+
+## What the timestamp proves
+
+A sender published a particular hash by the block time. The sender and both hashes are visible. Anyone can register a hash first. An anchor alone cannot prove authorship, payment or settlement. Do not publish hashes of sensitive, easily guessed inputs.
+
+The [earlier simulation](../evidence/anchor-simulation.json) used temporary calls at block 150882073. Our separate [OpenFour bid probe](OPENFOUR-EVM.md) and the six synthetic bids remain simulations. The OpenBell practice auction and Long Straw draw are third-party testnet applications. Our anchor does not run them. No ZEC, Hinkal or mainnet activity was required. The repository's demo remains read-only.

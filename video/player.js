@@ -1,4 +1,4 @@
-const captions = [[0.0, 4.42, "What if a bidder changes an offer at reveal?"], [4.5, 9.72, "Shielded Invoice simulates a Four.meme launch with six sealed bids."], [9.8, 16.02, "The round offers 2.5 units. Each bidder can receive at most 0.8, in proportion to the bid."], [16.1, 21.62, "Bid 2 is hidden. Its commitment binds the round, bidder, amount and salt."], [21.7, 26.92, "Reveal the bid. The recorded check accepts it. All six bids are valid."], [27.0, 31.42, "The original amount ends in 008."], [31.5, 36.62, "This bidder receives about 0.216 units."], [36.7, 41.92, "Now add a single wei at reveal. The amount ends in 009."], [42.0, 46.62, "The commitment stays the same. Only five bids still match."], [46.7, 51.42, "Bid 2 loses its entire allocation."], [51.5, 55.02, "Where did that share go? Let's audit all six bids."], [55.1, 60.92, "With the original bids, the browser assigns all 2.5 units using the recorded rules."], [61.0, 65.92, "Bid 2 gets zero in the altered case. The browser recalculates each share."], [66.0, 70.32, "Bid 4 reaches the 0.8-unit cap."], [70.4, 76.42, "About 0.132 units stay in the pool. No bidder gets more than requested."], [76.5, 81.62, "What if we cut the cap to 0.4 units?"], [81.7, 86.12, "Nearly 0.876 units now remain unassigned."], [86.2, 91.12, "The browser checks each cap and accounts for every wei of the supply."], [91.2, 96.62, "Restore the original cap. The previous split returns."], [96.7, 101.92, "The Four.meme asset data is synthetic. There was no purchase or launch."], [102.0, 108.52000000000001, "A live OpenFour integration would bind each bid to a verified launch, token and set of rules."], [108.6, 115.32, "The separate invoice anchor is still pending. No transaction was broadcast."], [115.4, 119.92, "Try the one-wei change and audit the result."]];
+const captions = [[0, 4.92, "Can a bidder change a sealed offer? Try this Four.meme simulation."], [5, 8.92, "Six bidders share 2.5 units. Each can receive up to 0.8."], [9, 10.92, "Reveal bid 2."], [11, 15.92, "All six sample bids pass. Bid 2 matches its commitment."], [16, 19.92, "The browser assigns bid 2 about 0.216 units."], [20, 21.92, "Now add one wei."], [22, 25.92, "The commitment stays the same. The new amount fails the check."], [26, 29.92, "Check row 2. Its allocation drops to zero."], [30, 33.92, "Bid 4 reaches the cap of 0.8 units."], [34, 35.92, "Open Review evidence."], [36, 40.92, "A temporary Solidity contract on BSC testnet accepted a 0.4-unit reveal."], [41, 42.92, "Add one wei here too."], [43, 45.92, "The contract rejected the change."], [46, 47.92, "Repeat a valid reveal."], [48, 51.92, "The second attempt failed. A bid can count only once."], [52, 53.92, "Choose OpenFour."], [54, 56.92, "The MORE vault had sold out."], [57, 58.92, "Compare the two Cores."], [59, 62.92, "The official Core had no record of MORE at block 151,661,260."], [63, 66.92, "The Core that launched MORE had a match at that same block."], [67, 68.92, "Open Recent checks."], [69, 71.92, "MORE still had zero units available."], [72, 73.92, "Switch to Flap."], [74, 77.92, "SHLD required six commitments of 0.5 tBNB each."], [78, 80.92, "Our 0.03 tBNB sample fell short. We skipped SHLD."], [81, 82.92, "Now select STRAW5."], [83, 86.92, "We entered a separate draw run by Long Straw on Flap."], [87, 91.92, "Our ticket cost 500 test USD and 0.0004 tBNB, plus gas."], [92, 95.92, "Block 151,680,463 confirms entry 13. The draw was pending."], [96, 97.92, "Choose OpenBell."], [98, 101.92, "Our guest placed order 0 in a separate testnet auction."], [102, 104.92, "OpenBell settled batch 1. OpenFour logged the buy."], [105, 107.92, "The public records confirm the claim."], [108, 109.92, "Only our receipt shows a fill."], [110, 111.92, "Select our own Public anchor."], [112, 116.92, "We deployed ShieldedInvoiceAnchor on BSC testnet and recorded two sample invoice hashes."], [117, 119.92, "The timestamp alone cannot prove payment."]];
 'use strict';
 const video = document.querySelector('video');
 const launch = document.querySelector('.launch');
@@ -8,7 +8,8 @@ const reading = document.querySelector('.reading');
 function update() {
   const line = captions.find(([a,b]) => video.currentTime >= a && video.currentTime < b);
   reading.hidden = video.currentTime === 0 || video.ended;
-  if (line && reading.textContent !== line[2]) reading.textContent = line[2];
+  const text = line ? line[2] : '';
+  if (reading.textContent !== text) reading.textContent = text;
   const playing = chapters.filter(b => Number(b.dataset.start) <= video.currentTime).at(-1);
   for (const b of chapters) {
     if (playing === b) b.setAttribute('aria-current','time');
@@ -32,6 +33,18 @@ for (const button of chapters) button.addEventListener('click', () => {
 });
 video.addEventListener('timeupdate', update);
 video.addEventListener('seeked', update);
+// Select a chapter without starting autoplay or making any network request for evidence.
+function cueFromLink() {
+  const name = location.hash.slice(1);
+  const t = name === 'straw5' ? 81 : name === 'openbell' ? 96 : name === 'testnet' ? 110 : undefined;
+  if (t === undefined || video.readyState < 1) return;
+  video.currentTime = t;
+  if (!video.ended) launch.hidden = !video.paused;
+  update();
+}
+video.addEventListener('loadedmetadata', cueFromLink, {once:true});
+window.addEventListener('hashchange', cueFromLink);
+cueFromLink();
 update();
 nav.hidden = false;
 launch.hidden = !!video.error || !video.paused;

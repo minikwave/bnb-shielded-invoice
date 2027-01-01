@@ -12,9 +12,31 @@
 | [Deployment · block 151,733,592](https://testnet.bscscan.com/tx/0xa0ab9ab44084a25ebc9427ce40c9dcf5a8de29f2fe5b3b776f40a54caa3c3a13) | Two nodes confirmed the 433-byte runtime. |
 | [Record receipt · block 151,733,763](https://testnet.bscscan.com/tx/0x71933306b48e96ef77d653a580bf74ae38c8510c47a4164c20122904bc6bc172) | The event, block and stored timestamp agree on **31 Dec 2026, 18:35:34 UTC**. [Inspect the JSON](evidence/anchor-testnet.json). |
 
-[Reproduce the checks](https://github.com/minikwave/bnb-shielded-invoice/blob/1524c9920103c9f23846862a1d39d64000adec12/docs/TESTNET.md) · [Solidity source](https://github.com/minikwave/bnb-shielded-invoice/blob/1524c9920103c9f23846862a1d39d64000adec12/contracts/ShieldedInvoiceAnchor.sol) · [Compiler input](https://github.com/minikwave/bnb-shielded-invoice/blob/1524c9920103c9f23846862a1d39d64000adec12/docs/ShieldedInvoiceAnchor.standard.json) · [Demo source at 1524c992](https://github.com/minikwave/bnb-shielded-invoice/tree/1524c9920103c9f23846862a1d39d64000adec12) · [Draft PR](https://github.com/minikwave/bnb-shielded-invoice/pull/1)
+[Reproduce the checks](docs/TESTNET.md) · [Solidity source](contracts/ShieldedInvoiceAnchor.sol) · [Compiler input](docs/ShieldedInvoiceAnchor.standard.json) · [Local replay](review/index.html#testnet) · [Verification script](scripts/check-deployment.mjs)
 
-[Watch the deployed anchor at 01:50](https://minikwave.github.io/bnb-shielded-invoice/video/#testnet) or select **Public anchor** in the [hosted app](https://minikwave.github.io/bnb-shielded-invoice/). The offline demo on this branch shows the earlier simulation.
+[Watch the deployed anchor at 01:50](https://minikwave.github.io/bnb-shielded-invoice/video/#testnet) or select **Public anchor** in the [hosted app](https://minikwave.github.io/bnb-shielded-invoice/). The local demo includes the same testnet record.
+
+## Reproduce from the default branch
+
+```sh
+git clone --depth 1 --single-branch https://github.com/minikwave/bnb-shielded-invoice.git
+cd bnb-shielded-invoice
+node scripts/build-pages.mjs
+```
+
+**Offline demo.** Use Node.js 24 LTS (tested on 24.22.1). Open `site/index.html` in a browser. The build uses only Node and the checked-in files. It creates `site/` once and refuses to overwrite it. You can also open `demo/index.html` directly, inspect `review/index.html#testnet` and play `video/index.html#testnet` from 01:50. **Keep `report/dryrun.receipt.json` unchanged.** Run `npm run refresh` or `npm run dry-run` only in a separate copy. They generate a new receipt that cannot match the published timestamp.
+
+**Verify the deployment.** Install [Foundry](https://getfoundry.sh/) with Forge on your PATH. From the same directory, run these commands in order. The first two may download dependencies and Solidity 0.8.28. No key, wallet or environment file is needed.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+forge test
+npm run test:release
+node scripts/check-deployment.mjs
+node scripts/check-deployment.mjs --live
+```
+
+The local check compares the Solidity source, BscScan compiler input and compiled bytecode with the [saved record](evidence/anchor-testnet.json). Only `--live` queries two public BSC testnet nodes. It rechecks the [deployment](docs/TESTNET.md) at a common finalized block and exits with an error if either node fails or the results disagree. A later read height is expected. The event and the stored timestamp must agree on 2026-12-31 at 18:35:34 UTC. This check covers a synthetic receipt.
 
 ### Which actions happened on other testnet apps?
 
@@ -26,7 +48,7 @@ Our [OpenBell guest order 0](https://minikwave.github.io/bnb-shielded-invoice/re
 
 **Simulation only.** Node verifies synthetic commitments. The browser replays those results and computes all six allocations using the same integer algorithm. The full example is public, including the amounts. No tokens were launched or purchased. No wallet, funds or OpenFour connection are needed.
 
-[Open the offline demo](demo/index.html) · [Video transcript](https://github.com/minikwave/bnb-shielded-invoice/blob/1524c9920103c9f23846862a1d39d64000adec12/docs/DEMO.md) · [Privacy model](https://github.com/minikwave/bnb-shielded-invoice/blob/1524c9920103c9f23846862a1d39d64000adec12/docs/PRIVACY_MODEL.md) · [Testnet deployment](https://github.com/minikwave/bnb-shielded-invoice/blob/1524c9920103c9f23846862a1d39d64000adec12/docs/TESTNET.md)
+[Open the offline demo](demo/index.html) · [Video transcript](docs/DEMO.md) · [Privacy model](docs/PRIVACY_MODEL.md) · [Testnet deployment](docs/TESTNET.md)
 
 ## Try it in a minute
 
@@ -42,9 +64,9 @@ Our [OpenBell guest order 0](https://minikwave.github.io/bnb-shielded-invoice/re
 
 Each unit has 18 decimals. Once the valid requests fit within supply, each wallet receives at most the smaller of its request and the cap. This explains the remaining balance after rejection. [Compare the allocation code](src/fourmeme-sim.mjs) with [the browser tests](demo/demo.test.mjs).
 
-The [OpenFour testnet read](https://github.com/minikwave/bnb-shielded-invoice/blob/1524c9920103c9f23846862a1d39d64000adec12/docs/OPENFOUR_TESTNET.md) checked the Registry, Core and five preset modules. We did not launch a token.
+The [OpenFour testnet read](docs/OPENFOUR_TESTNET.md) checked the Registry, Core and five preset modules. We did not launch a token.
 
-### Four.meme integration boundary in the [original offline fixture](https://github.com/minikwave/bnb-shielded-invoice/blob/1524c9920103c9f23846862a1d39d64000adec12/docs/FOURMEME_SIM.md)
+### Four.meme integration boundary in the [original offline fixture](docs/FOURMEME_SIM.md)
 
 The Classic [Helper3 adapter](adapters/four.mjs) displays a synthetic asset label. A separate [OpenFour model](adapters/openfour-round.mjs) compares synthetic creation and runtime fields before binding the launch, allocation rules and deadlines to a round. Its local tests use a [fixture](adapters/openfour.fixture.json). The displayed round retains its original ID for reproducibility. No live token or module has been verified.
 
@@ -65,7 +87,7 @@ A community treasury can also review an invoice without including its private te
 
 ## Reproduce the original simulation
 
-For the deployed contract, use the [two-transaction verification guide](https://github.com/minikwave/bnb-shielded-invoice/blob/1524c9920103c9f23846862a1d39d64000adec12/docs/TESTNET.md) at revision [`1524c992`](https://github.com/minikwave/bnb-shielded-invoice/tree/1524c9920103c9f23846862a1d39d64000adec12). The commands below reproduce the earlier simulation. Use Node 24.22 or later in the 24.x line, npm, Foundry and Solidity 0.8.28. The replay needs no installation. Run these commands from the project root. Foundry may fetch its compiler on first use.
+The [deployment guide](docs/TESTNET.md) covers both recorded transactions. The commands below reproduce the earlier simulation. Use Node 24.22 or later in the 24.x line, npm, Foundry and Solidity 0.8.28. The replay needs no installation. Run these commands from the project root. Foundry may fetch its compiler on first use.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
@@ -121,16 +143,4 @@ The contract records the first timestamp per receipt hash. Its event exposes the
 
 The [HackQuest brief](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) allows for clearly labelled simulations subject to final rules. The [proposed OpenFour binding](docs/FOURMEME_SIM.md) still lacks a verified open sale on the documented Core. Our own launch, ZEC payment and Hinkal mainnet flow remain outside this demo.
 
-[Original work and dependencies](https://github.com/minikwave/bnb-shielded-invoice/blob/1524c9920103c9f23846862a1d39d64000adec12/docs/PRIOR_WORK.md) · [MIT license](LICENSE) · [Manual approval checklist](docs/HINKAL_APPROVAL_CHECKLIST.md) · [Flap design](docs/FLAP_PRIVATE_PARTICIPATION.md)
-
-## Rebuild the hosted demo
-
-The [hosted version](https://minikwave.github.io/bnb-shielded-invoice/) was built from [`1524c992`](https://github.com/minikwave/bnb-shielded-invoice/tree/1524c9920103c9f23846862a1d39d64000adec12). The default checkout contains the earlier local demo. To reproduce the hosted files, start in a fresh clone of this repository and select the recorded revision.
-
-```sh
-git fetch origin evidence/20261231-integration
-git switch --detach 1524c9920103c9f23846862a1d39d64000adec12
-node scripts/build-pages.mjs
-```
-
-Serve `site/` over HTTPS or localhost. Playback requires no wallet, backend or API credentials.
+[Original work and dependencies](docs/PRIOR_WORK.md) · [MIT license](LICENSE) · [Manual approval checklist](docs/HINKAL_APPROVAL_CHECKLIST.md) · [Flap design](docs/FLAP_PRIVATE_PARTICIPATION.md)

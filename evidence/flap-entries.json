@@ -1,0 +1,22 @@
+{
+  "schema": "flap-entries/v1",
+  "chainId": 97,
+  "symbol": "STRAW5",
+  "rpc": "https://bsc-testnet-rpc.publicnode.com",
+  "fromBlock": 151661360,
+  "toBlock": 151662592,
+  "toHash": "0xc05f78fbd1604221235b163ede883ecb8b3c843d5010f3eed259f66881eeabeb",
+  "firstTime": "2026-12-31T09:31:52.000Z",
+  "lastTime": "2026-12-31T09:31:58.000Z",
+  "transferCount": 12,
+  "successfulLauncherCalls": 12,
+  "launcherLogs": 12,
+  "outgoingTransfers": 0,
+  "unitRaw": "500000000000000000000",
+  "totalRaw": "6000000000000000000000",
+  "thirdParty": true,
+  "participationConfirmed": false,
+  "txHash": null,
+  "interpretation": "Matching transfers in successful launcher calls. Ticket acceptance, winners, unique people and further availability are unknown.",
+  "standard": "https://eips.ethereum.org/EIPS/eip-20"
+}
