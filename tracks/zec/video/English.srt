@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:09,000
+A buyer has 0.1 ZEC. A merchant invoices in USDC on BNB Chain.
+ZEC Counter starts with a test-only ZIP 321 request.
+
+2
+00:00:09,000 --> 00:00:19,000
+A native ZEC quote returned HTTP 201 in dry mode.
+Its USDC minimum clears the 100 USDC invoice.
+
+3
+00:00:19,000 --> 00:00:28,000
+Raise the invoice to 102 USDC. The estimate still covers it.
+The minimum is only 101.27, so the merchant sees a warning.
+
+4
+00:00:28,000 --> 00:00:35,000
+At 103 USDC even the estimate falls short.
+The record cannot authorize a payout.
+
+5
+00:00:35,000 --> 00:00:46,000
+Return to 100. We tested its review hash against our BSC testnet anchor.
+The read-only call succeeded and left contract state unchanged.
+
+6
+00:00:46,000 --> 00:00:54,000
+A zero hash failed on the same contract.
+This shows the difference between a valid input and a rejected one.
+
+7
+00:00:54,000 --> 00:01:04,000
+A reviewer can compare the saved fingerprints and export a local record.
+The quote is public. No shielded transfer or settlement occurred.
+
