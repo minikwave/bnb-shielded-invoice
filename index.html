@@ -6,10 +6,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=11142614f4">
+  <link rel="stylesheet" href="style.css?v=401be8242a">
   <title>Shielded Invoice · Four.meme sealed bids</title>
-  <script defer src="snapshot.js?v=a3ab9ac198"></script>
-  <script defer src="demo.js?v=1cea45595d"></script>
+  <script defer src="snapshot.js?v=21656e485b"></script>
+  <script defer src="demo.js?v=645af6be21"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -23,6 +23,7 @@
     <div class="wrap row">
       <div class="brand"><span class="mark"><svg><use href="#shield"/></svg></span>Shielded Invoice</div>
       <div class="tags">
+        <a class="audit-link" href="./review/index.html#testnet">Testnet proof</a>
         <a class="audit-link" href="./review/index.html#straw5">STRAW5 receipt</a>
         <a class="audit-link" href="./review/index.html">Review evidence</a>
         <a class="audit-link" href="./review/index.html#openbell">OpenBell auction</a>
@@ -121,18 +122,23 @@
       </details>
     </section>
     <section class="card public" id="publicView" hidden>
-      <div class="row"><h2><svg><use href="#eye"/></svg> ShieldedInvoiceAnchor</h2><span class="chip" id="status"></span></div>
-      <p>A separate mock ZEC invoice supplies both hashes. This preview sends no transaction.</p>
+      <div class="row"><h2><svg><use href="#shield"/></svg> ShieldedInvoiceAnchor</h2><a href="./review/index.html#testnet">Review the proof ↗</a></div>
+      <p>We deployed our contract and timestamped two hashes from a mock ZEC invoice. The six simulated bids, OpenBell auction and STRAW5 draw are separate.</p>
+      <div class="proof-links">
+        <div><span class="label" id="deploymentBlock"></span><a id="deploymentTx" target="_blank" rel="noopener noreferrer">Deployment on BscScan ↗</a></div>
+        <div><span class="label" id="anchorBlock"></span><a id="anchorTx" target="_blank" rel="noopener noreferrer">Anchor on BscScan ↗</a></div>
+        <div><span class="label">Timestamp confirmed</span><time id="status"></time></div>
+      </div>
       <div class="record">
-        <div class="row"><code>anchor(bytes32,bytes32)</code><span>BSC testnet · 97</span></div>
+        <div class="row"><code>anchor(bytes32,bytes32)</code><a id="contractLink" target="_blank" rel="noopener noreferrer" aria-label="Open verified source on BscScan"><code id="contract"></code> · Exact Match ↗</a></div>
         <p>01 &nbsp; receiptHash</p><code id="receiptHash"></code>
         <p>02 &nbsp; invoiceCommitment ← invoice.criteriaHash</p><code id="criteriaHash"></code>
       </div>
       <div class="note">
-        <div><b>Visible if anchored</b><p>The two hashes, sender address and block timestamp.</p></div>
-        <div><b>Outside the anchor</b><p>Invoice amount, recipient and memo.</p></div>
+        <div><b>Timestamp readback</b><p>Two nodes returned <code id="readback"></code> for <code>anchoredAt(receiptHash)</code>. The event and block time matched.</p></div>
+        <div><b>Public information</b><p>The sender, hashes and timestamp are public. The anchor omits the amount, recipient and memo.</p></div>
       </div>
-      <p class="subtle">An anchor records the existence of a receipt. Payment verification requires separate evidence.</p>
+      <div class="row subtle"><p>The timestamp proves publication. Authorship, payment and settlement require separate evidence.</p><a href="./evidence/anchor-testnet.json" target="_blank" rel="noopener noreferrer">Evidence JSON ↗</a></div>
     </section>
     <aside>
       <div class="row">

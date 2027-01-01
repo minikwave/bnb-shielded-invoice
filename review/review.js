@@ -64,6 +64,11 @@
       id('verdict').textContent = item.verdict;
       id('why').textContent = item.why;
       id('measure').textContent = item.measure;
+      id('contract').hidden = !group.contract;
+      if (group.contract) {
+        id('contractLink').href = group.contract.url;
+        id('contractLink').textContent = group.contract.address;
+      }
       id('detail').textContent = group.boundary;
     }
     choices(id('choices'), group.cases, showCase);

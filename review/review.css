@@ -40,6 +40,9 @@ h2{letter-spacing:-.025em;font-size:24px;line-height:1.2}
 .step p{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 .verdict{background:var(--night);color:white;border-color:transparent;display:flex;flex-direction:column;overflow-wrap:anywhere}
 .verdict small{color:var(--bright)}
+#contractLink{display:block;color:#fff;font:14px/1.55 Consolas,monospace;margin:5px 0 20px;text-underline-offset:3px}
+.step>*{min-width:0;overflow-wrap:anywhere}
+.tabs button:last-child:nth-child(odd){grid-column:1/-1}
 .verdict h2{font-size:30px;letter-spacing:-.04em;margin:12px 0}
 .verdict p{color:#e4eef8;font-size:15px;margin-bottom:22px}
 .verdict .base{margin-top:auto;border-top:1px solid #ffffff3d;padding-top:16px}

@@ -6,9 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Shielded Invoice · Evidence review</title>
-<link rel="stylesheet" href="review.css?v=775e39e7b8">
-<script defer src="cases.js?v=8f89491e22"></script>
-<script defer src="review.js?v=16c86ca3e5"></script>
+<link rel="stylesheet" href="review.css?v=53498ff2f8">
+<script defer src="cases.js?v=94e2e47de3"></script>
+<script defer src="review.js?v=14d10d05fb"></script>
 </head>
 <body class="four">
 <header><strong>Shielded Invoice</strong><a href="../index.html">← Back to demo</a></header>
@@ -29,6 +29,10 @@
       <small>Decision</small>
       <h2 id="verdict"></h2>
       <p id="why"></p>
+      <div id="contract" hidden>
+        <small>Our contract on BscScan ↗</small>
+        <a id="contractLink" target="_blank" rel="noopener noreferrer"></a>
+      </div>
       <a class="ticket" id="receipt" hidden href="https://testnet.bscscan.com/tx/0x3b99553a5e355e256ca678bfce58e4158763b510cf2a8276663073548657aa33" target="_blank" rel="noopener noreferrer">View entry on BscScan ↗</a>
       <div class="base"><small>Recorded result</small><b id="measure"></b></div>
     </div>
