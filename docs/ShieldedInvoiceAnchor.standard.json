@@ -1,0 +1,28 @@
+{
+  "language": "Solidity",
+  "sources": {
+    "contracts/ShieldedInvoiceAnchor.sol": {
+      "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\n/// @title ShieldedInvoiceAnchor\n/// @notice Anchors a Shielded Invoice receipt hash on BNB Chain so anyone can\n///         verify that a receipt existed at a certain time — without learning\n///         the invoice amount, the recipient, or the payer.\n/// @dev    Permissionless. The first writer sets the receipt timestamp.\n///         The event makes both hashes and the writer address public.\ncontract ShieldedInvoiceAnchor {\n    error AlreadyAnchored(bytes32 receiptHash);\n    error ZeroHash();\n\n    event ReceiptAnchored(\n        bytes32 indexed receiptHash,\n        bytes32 indexed invoiceCommitment,\n        address indexed anchorer,\n        uint64 anchoredAt\n    );\n\n    /// @notice receiptHash => unix timestamp of the anchor (0 = not anchored).\n    mapping(bytes32 => uint64) public anchoredAt;\n\n    /// @notice Anchor a receipt commitment. Callable by anyone, once per receiptHash.\n    function anchor(bytes32 receiptHash, bytes32 invoiceCommitment) external {\n        if (receiptHash == bytes32(0) || invoiceCommitment == bytes32(0)) revert ZeroHash();\n        if (anchoredAt[receiptHash] != 0) revert AlreadyAnchored(receiptHash);\n        uint64 at = uint64(block.timestamp);\n        anchoredAt[receiptHash] = at;\n        emit ReceiptAnchored(receiptHash, invoiceCommitment, msg.sender, at);\n    }\n}\n"
+    }
+  },
+  "settings": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "evmVersion": "paris",
+    "metadata": {
+      "bytecodeHash": "none"
+    },
+    "outputSelection": {
+      "*": {
+        "*": [
+          "abi",
+          "evm.bytecode.object",
+          "evm.deployedBytecode.object",
+          "metadata"
+        ]
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 **Can a bidder change an offer after seeing the competition?** In this Four.meme launch simulation, six bidders commit to their amounts before anyone reveals. A reviewer can change bid 2 by one wei and see exactly who receives each share of a 2.5-unit pool.
 
-**BSC testnet** · [Our timestamp contract](https://testnet.bscscan.com/address/0x201b71b83e49efd540f20ad5eb8ba277b1766afa) · [Deployment](https://testnet.bscscan.com/tx/0xa0ab9ab44084a25ebc9427ce40c9dcf5a8de29f2fe5b3b776f40a54caa3c3a13) · [Synthetic receipt anchor](https://testnet.bscscan.com/tx/0x71933306b48e96ef77d653a580bf74ae38c8510c47a4164c20122904bc6bc172) · [Verify both transactions](docs/TESTNET.md). This contract timestamps a mock invoice. The six-bid auction remains simulated.
+**BSC testnet** · [Replay the evidence](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#testnet) · [Watch at 01:50](https://minikwave.github.io/bnb-shielded-invoice/video/#testnet) · [ShieldedInvoiceAnchor · BscScan Exact Match](https://testnet.bscscan.com/address/0x201b71b83e49efd540f20ad5eb8ba277b1766afa#code) · [Deployment](https://testnet.bscscan.com/tx/0xa0ab9ab44084a25ebc9427ce40c9dcf5a8de29f2fe5b3b776f40a54caa3c3a13) · [Synthetic receipt anchor](https://testnet.bscscan.com/tx/0x71933306b48e96ef77d653a580bf74ae38c8510c47a4164c20122904bc6bc172) · [Verify both transactions](docs/TESTNET.md). This contract timestamps a mock invoice. The six-bid auction remains simulated.
 
 ## Follow one guest order through settlement
 
@@ -120,7 +120,7 @@ At [block 151520225](https://testnet.bscscan.com/block/151520225), three testnet
 
 ### Separate invoice use case
 
-A community treasury can also review an invoice without including its private terms in a proposed public record. Select **Public anchor** to compare the two hashes from the [mock ZEC receipt](report/dryrun.receipt.json) with the [initial simulation](evidence/anchor-simulation.json). We subsequently recorded these hashes on [BSC testnet](evidence/anchor-testnet.json). The browser preview stays local. ZEC and Hinkal remain locked.
+A community treasury can also review an invoice without including its private terms in a proposed public record. Select **Public anchor** to inspect the [deployment, hash record and timestamp](evidence/anchor-testnet.json) for the [mock ZEC receipt](report/dryrun.receipt.json). Our [earlier simulation](evidence/anchor-simulation.json) used temporary state. The browser preview stays local. ZEC and Hinkal remain locked.
 
 ## What ran
 
@@ -147,11 +147,12 @@ forge test -vv
 forge build
 ```
 
-To check only the live testnet reads, use the next two commands. They print JSON and leave the shipped measurements in place. No signer or API key is read.
+To reproduce the [deployment and receipt checks](docs/TESTNET.md), run the final command below after building with Foundry. The first two commands repeat the Flap read and earlier anchor simulation. They print JSON and leave the shipped measurements in place. No signer or API key is read.
 
 ```sh
 node adapters/flap.mjs
 node scripts/anchor.mjs
+node scripts/verify-testnet-anchor.mjs 0xa0ab9ab44084a25ebc9427ce40c9dcf5a8de29f2fe5b3b776f40a54caa3c3a13 0x71933306b48e96ef77d653a580bf74ae38c8510c47a4164c20122904bc6bc172
 ```
 
 To generate a fresh local sample, run `npm run refresh` **in a copy**. It runs the eight-step dry run, the Four.meme simulation and the browser snapshot generator. It replaces sample files in `report/` and `demo/snapshot.js`. New timestamps, receipt IDs and random disclosure salts change the hashes. Run `node scripts/anchor.mjs` again to measure that new receipt. The archived evidence refers to the shipped example. See the [environment record](docs/ENVIRONMENT.md).
@@ -177,7 +178,9 @@ flowchart LR
   R --> V
   A --> B["Testnet eth_call, temporary state"]
   B --> T["Timestamp and error checks"]
-  A --> U1["Separate anchor preview"]
+  A --> U1["ShieldedInvoiceAnchor on BSC testnet"]
+  U1 --> U2["ReceiptAnchored event and timestamp read"]
+  U2 --> G
   L["Flap Portal on BSC 97"] --> M["Separate code and version check"]
   O["OpenBell guest auction on BSC 97"] --> X["Check order, batch and claim"]
   W["Long Straw draw on BSC 97"] --> Y["Check ticket and allowance"]

@@ -9,14 +9,14 @@ const page = text('video/index.html');
 const script = text('video/player.js');
 const transcript = text('docs/DEMO.md');
 
-test('the player references current media and links to both testnet examples', () => {
+test('the player references current media and links to the three testnet examples', () => {
   const names = new Set();
   for (const [,file, version] of page.matchAll(/(?:src|href|poster)="([\w.-]+)\?v=([a-f0-9]+)"/g)) {
     names.add(file);
     assert.equal(version,createHash('sha256').update(bytes('video/' + file)).digest('hex').slice(0,10),file);
   }
   assert.deepEqual([...names].sort(),['captions.en.srt','demo.mp4','player.js','poster.png','style.css']);
-  for (const id of ['straw5','openbell']) assert(page.includes('../review/index.html#' + id));
+  for (const id of ['straw5','openbell','testnet']) assert(page.includes('../review/index.html#' + id));
   const guest = JSON.parse(text('evidence/openbell-guest.json')).publicVerification;
   assert(page.includes(guest.evidence.at(-1).url));
   for (const row of guest.evidence) assert(text('docs/OPENBELL.md').includes(row.url));
@@ -40,7 +40,10 @@ test('the English transcript, SRT and mobile captions tell the same story in two
   }
   assert.equal(cues[0][0],0);
   assert(cues.at(-1)[1] > 119);
-  assert.match(cues.at(-1)[2], /local receipt.*positive fill/);
+  assert(cues.some(([t,,line]) => t >= 96 && t < 110 && /Only our receipt shows a fill/.test(line)));
+  assert.match(cues.at(-1)[2], /timestamp alone cannot prove payment/);
+  assert.match(page, /data-start="110"><span>01:50<\/span>Receipt anchor/);
+  assert(page.includes(JSON.parse(text('evidence/anchor-testnet.json')).contractUrl));
   for(const [,t,stamp,title] of page.matchAll(/data-start="(\d+)"><span>([\d:]+)<\/span>([^<]+)</g)) {
     assert(cues.some(([start])=>start===Number(t)));
     assert(transcript.includes('**' + stamp + ' · ' + title + '**'));

@@ -132,25 +132,32 @@ The draw was pending.
 Choose OpenBell.
 
 31
-00:01:38,000 --> 00:01:42,920
-In this third-party testnet demo,
-our guest submitted buy order 0.
+00:01:38,000 --> 00:01:41,920
+Our guest placed order 0 in a separate
+testnet auction.
 
 32
-00:01:43,000 --> 00:01:47,920
+00:01:42,000 --> 00:01:44,920
 OpenBell settled batch 1.
-OpenFour recorded the purchase.
+OpenFour logged the buy.
 
 33
-00:01:48,000 --> 00:01:52,920
-The claim for order 0 took two steps.
-Follow both transaction links.
+00:01:45,000 --> 00:01:47,920
+The public records confirm the claim.
 
 34
-00:01:53,000 --> 00:01:54,920
-Two nodes confirmed the claim.
+00:01:48,000 --> 00:01:49,920
+Only our receipt shows a fill.
 
 35
-00:01:55,000 --> 00:01:59,920
-Only our local receipt showed a positive fill.
-Public logs show the batch purchase.
+00:01:50,000 --> 00:01:51,920
+Select our own Public anchor.
+
+36
+00:01:52,000 --> 00:01:56,920
+We deployed ShieldedInvoiceAnchor on BSC testnet
+and recorded two sample invoice hashes.
+
+37
+00:01:57,000 --> 00:01:59,920
+The timestamp alone cannot prove payment.

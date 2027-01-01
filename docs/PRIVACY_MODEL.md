@@ -21,7 +21,7 @@ For [STRAW5](STRAW-FUNDING.md), the entry transaction identifies the entry walle
 | Merchant, payer, anyone with the full invoice link | Amount, recipient, description and terms | The URL fragment stays out of a normal HTTP request. It is encoded, readable by page scripts and shareable by copying the link |
 | Receipt reader | Invoice ID, criteria hash, synthetic txid, timestamps, receipt and disclosure hashes | Reused identifiers, timing and guessable terms can link records. Only the separate disclosure includes a random salt |
 | Chosen reviewer | Invoice ID, amount, recipient and salt if disclosed | The reviewer can share these again. This dry run checks the envelope in memory and discards it |
-| Chain observer after a future broadcast | Two hashes, anchorer address, block metadata and time | The public sender may identify a participant. First publication is permissionless |
+| Chain observer of the recorded BSC testnet anchor | Two hashes, anchorer address, block metadata and time | The public sender may identify a participant. First publication is permissionless |
 | Testnet RPC today | Network metadata, public contract code, two synthetic hashes and Portal queries | The RPC can associate requests with one source |
 
 ### Receipt interpretation

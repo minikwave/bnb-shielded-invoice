@@ -14,6 +14,7 @@ Can a bidder change an offer after committing to it? Test one bid, check a sold-
 | 00:52 | OpenFour Cores | Select OpenFour. Check the MORE vault, choose Compare Cores, then open Recent checks. |
 | 01:12 | Flap and STRAW5 | Select Flap. Compare SHLD amounts, then choose STRAW5 to verify entry 13. |
 | 01:36 | OpenBell guest | Open the guest auction. Follow the six links from launch and order 0 through batch 1 and the claim. |
+| 01:50 | Receipt anchor | [Open our contract](https://minikwave.github.io/bnb-shielded-invoice/review/index.html#testnet) and compare the event time with the stored timestamp. |
 
 ## What the recording establishes
 
@@ -59,4 +60,10 @@ Switch to Flap. SHLD required six commitments of 0.5 tBNB each. Our 0.03 tBNB sa
 
 **01:36 · OpenBell guest**
 
-Choose OpenBell. In this third-party testnet demo, our guest submitted buy order 0. OpenBell settled batch 1. OpenFour recorded the purchase. The claim for order 0 took two steps. Follow both transaction links. Two nodes confirmed the claim. Only our local receipt showed a positive fill. Public logs show the batch purchase.
+Choose OpenBell. Our guest placed order 0 in a separate testnet auction. OpenBell settled batch 1. OpenFour logged the buy. The public records confirm the claim. Only our receipt shows a fill.
+
+**01:50 · Receipt anchor**
+
+Select our own Public anchor. We deployed ShieldedInvoiceAnchor on BSC testnet and recorded two sample invoice hashes. The timestamp alone cannot prove payment.
+
+On screen from 01:52 · [BscScan · Exact Match](https://testnet.bscscan.com/address/0x201b71b83e49efd540f20ad5eb8ba277b1766afa#code) for the deployed contract source.

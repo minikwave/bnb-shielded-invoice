@@ -8,6 +8,7 @@ import { check as checkMarkets } from './flap-status.mjs';
 import { validate as flapWindow } from './flap-window.mjs';
 import { reviewWindow } from './openfour-window.mjs';
 import { compareLaunches } from './launch-comparison.mjs';
+import { publicAnchor } from './public-anchor.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL('../evidence/' + name + '.json', import.meta.url)));
 const scenario = (label, steps, verdict, why, measure) => ({label, steps, verdict, why, measure});
@@ -21,6 +22,7 @@ export function buildCases(load = read) {
   assert.ok(open.active && open.createEnabled && !open.fixtureTokenExists);
   assert.equal(Object.keys(open.modules).length,5);
   const scan = reviewWindow(load('openfour-window'));
+  const proof = publicAnchor(load('anchor-testnet'));
   const guest = verifyGuest(load('openbell-guest'));
   const {evidence, checks} = guest.publicVerification;
   const guestLink = (step, label) => {
@@ -117,7 +119,21 @@ export function buildCases(load = read) {
         ['Claim for order ' + checks.orderId, 'The claim matched our order. The contract marked the receipt as claimed.',
           [guestLink('prepareClaim','Prepare claim'), guestLink('claim','Claim')]]
       ],'Claim recorded','The public receipts show a batch purchase and our claim. Only the local guest session confirmed a positive fill for our order.',
-        'Order ' + checks.orderId + ' · Batch ' + checks.batch)]}
+        'Order ' + checks.orderId + ' · Batch ' + checks.batch)]},
+    {id:'testnet',label:'Public anchor',heading:'A receipt on BSC testnet',
+      intro:'We deployed ShieldedInvoiceAnchor and recorded two hashes from a synthetic invoice. BscScan shows an exact source match.',
+      question:'What does our contract prove?',
+      files:[['Anchor record (JSON)','anchor-testnet']],
+      contract:{address:proof.contract, url:proof.contractUrl},
+      boundary:'The six Four.meme bids are simulated. OpenBell and STRAW5 run on separate third-party applications.',
+      cases:[scenario('Receipt timestamp',[
+        ['Deploy our contract', 'Block ' + proof.deployment.block.toLocaleString('en-US') + ' · All 433 bytes of deployed code matched our local build.',
+          [{label:'Deployment transaction', ...proof.deployment}]],
+        ['Record a synthetic receipt', 'Block ' + proof.anchor.block.toLocaleString('en-US') + ' · The ReceiptAnchored event matched the receipt and invoice hashes.',
+          [{label:'Anchor transaction', ...proof.anchor}]],
+        ['Read the timestamp back', 'Two BSC nodes returned ' + proof.anchoredAt + ' for anchoredAt(receiptHash). The event and block timestamp agreed.']
+      ],'Timestamp confirmed','The hashes were public by this time. Anyone can publish a hash. Authorship, payment and auction settlement require separate evidence.',
+        proof.time)]}
   ];
 }
 

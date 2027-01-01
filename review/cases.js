@@ -393,5 +393,59 @@ const reviewCases = [
         "measure": "Order 0 · Batch 1"
       }
     ]
+  },
+  {
+    "id": "testnet",
+    "label": "Public anchor",
+    "heading": "A receipt on BSC testnet",
+    "intro": "We deployed ShieldedInvoiceAnchor and recorded two hashes from a synthetic invoice. BscScan shows an exact source match.",
+    "question": "What does our contract prove?",
+    "files": [
+      [
+        "Anchor record (JSON)",
+        "anchor-testnet"
+      ]
+    ],
+    "contract": {
+      "address": "0x201b71b83e49efd540f20ad5eb8ba277b1766afa",
+      "url": "https://testnet.bscscan.com/address/0x201b71b83e49efd540f20ad5eb8ba277b1766afa#code"
+    },
+    "boundary": "The six Four.meme bids are simulated. OpenBell and STRAW5 run on separate third-party applications.",
+    "cases": [
+      {
+        "label": "Receipt timestamp",
+        "steps": [
+          [
+            "Deploy our contract",
+            "Block 151,733,592 · All 433 bytes of deployed code matched our local build.",
+            [
+              {
+                "label": "Deployment transaction",
+                "url": "https://testnet.bscscan.com/tx/0xa0ab9ab44084a25ebc9427ce40c9dcf5a8de29f2fe5b3b776f40a54caa3c3a13",
+                "block": 151733592
+              }
+            ]
+          ],
+          [
+            "Record a synthetic receipt",
+            "Block 151,733,763 · The ReceiptAnchored event matched the receipt and invoice hashes.",
+            [
+              {
+                "label": "Anchor transaction",
+                "url": "https://testnet.bscscan.com/tx/0x71933306b48e96ef77d653a580bf74ae38c8510c47a4164c20122904bc6bc172",
+                "block": 151733763
+              }
+            ]
+          ],
+          [
+            "Read the timestamp back",
+            "Two BSC nodes returned 1798742134 for anchoredAt(receiptHash). The event and block timestamp agreed."
+          ]
+        ],
+        "verdict": "Timestamp confirmed",
+        "why": "The hashes were public by this time. Anyone can publish a hash. Authorship, payment and auction settlement require separate evidence.",
+        "measure": "31 Dec 2026 · 18:35:34 UTC"
+      }
+    ]
   }
 ];
