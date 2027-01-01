@@ -1,0 +1,46 @@
+{
+  "scope": "BSC testnet USDC credit only",
+  "chainId": 97,
+  "tx": "0xa9625e14e43a2fa189a8389e199d55a117f268156dd7e31f614e00fb06f3ec87",
+  "block": "151887322",
+  "blockHash": "0xcb7b8d28ae1cad6837c3bdee26d4fa5533f31e4338b68402f4f19cd922d5e871",
+  "parentHash": "0x34fa1e076b23f46ad9d9f32c556e22188db605697a3e98acc4479c2f225f8ffd",
+  "logIndex": "3",
+  "token": "0x38d81431b9f76d9699af7517040d5221d9dea252",
+  "decimals": 6,
+  "recipient": "0x3d71614830cf37facf4f2fb9893380937e5c12e7",
+  "from": "0x2e6ad9e6d59bb4585ea0e6762c3b637dde29dad2",
+  "minimumRaw": "4036142",
+  "amountRaw": "4075319",
+  "testUsdc": "4.075319",
+  "beforeRaw": "0",
+  "afterRaw": "4075319",
+  "historicalBalanceProviders": 1,
+  "evidenceLimit": "Only PublicNode verified historical balances. BNB Chain corroborated the finalized receipt and retained balance at its finalized head.",
+  "nodes": [
+    {
+      "url": "https://bsc-testnet.bnbchain.org",
+      "finalizedHeight": "151887838",
+      "finalizedHash": "0xb190e632032e84d9df27287a6e2329c66dd39c4edbb1cacc23c03186fdc964d4",
+      "state": {
+        "kind": "finalized-head-only",
+        "height": "151887838",
+        "beforeRaw": null,
+        "afterRaw": "4075319"
+      }
+    },
+    {
+      "url": "https://bsc-testnet-rpc.publicnode.com",
+      "finalizedHeight": "151887840",
+      "finalizedHash": "0xd9776ffe87ff8a74304e4435cdf4523696205fd1a7d87b896d4c697331a4ab4a",
+      "state": {
+        "kind": "historical-delta",
+        "height": "151887322",
+        "beforeRaw": "0",
+        "afterRaw": "4075319"
+      }
+    }
+  ],
+  "explorer": "https://testnet.bscscan.com/tx/0xa9625e14e43a2fa189a8389e199d55a117f268156dd7e31f614e00fb06f3ec87",
+  "checkedAt": "2027-01-01T13:53:27.397Z"
+}

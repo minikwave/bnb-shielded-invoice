@@ -1,0 +1,101 @@
+{
+  "correlationId": "0ce1fa19-27bb-4940-be2e-7bbf565efeb6",
+  "quoteResponse": {
+    "correlationId": "0ce1fa19-27bb-4940-be2e-7bbf565efeb6",
+    "timestamp": "2027-01-01T13:46:58.389Z",
+    "quoteRequest": {
+      "dry": false,
+      "swapType": "EXACT_INPUT",
+      "slippageTolerance": 100,
+      "originAsset": "nep141:zec.tp-omft.testnet",
+      "depositType": "ORIGIN_CHAIN",
+      "destinationAsset": "nep141:bsc-0x38d81431b9f76d9699af7517040d5221d9dea252.tp-omft.testnet",
+      "amount": "400000",
+      "refundTo": "tmVc5AcazdQKfd8nUCJEgbmAw12vpmgvgx7",
+      "refundType": "ORIGIN_CHAIN",
+      "recipient": "0x3d71614830CF37FaCF4F2fb9893380937e5c12e7",
+      "recipientType": "DESTINATION_CHAIN",
+      "deadline": "2027-01-01T14:21:57.929Z"
+    },
+    "quote": {
+      "amountIn": "400000",
+      "amountInFormatted": "0.004",
+      "amountInUsd": "4.0996",
+      "minAmountIn": "400000",
+      "amountOut": "4076912",
+      "amountOutFormatted": "4.076912",
+      "amountOutUsd": "4.0811",
+      "minAmountOut": "4036142",
+      "timeEstimate": 60,
+      "depositAddress": "tmNdTgqbUdfvsM4obaKQKy5XQLEedUc6vw7",
+      "deadline": "2027-01-01T14:21:57.929Z",
+      "timeWhenInactive": "2027-01-01T14:21:57.929Z"
+    },
+    "signature": "ed25519:444u19PBzertAdxfpL6vXjTdfnHNANUyrXY2hQa5XDVGwFvjw9ZhhESj28m2s9jZjbfMxrhp7AivrRrghr5hJYpS"
+  },
+  "status": "SUCCESS",
+  "updatedAt": "2027-01-01T13:49:36.069Z",
+  "swapDetails": {
+    "intentHashes": [
+      "3gg1ruscCXXd8xdNhRaXJfEGPN32NMU8u9wn48HDgGHx",
+      "6T5bhDzobsjixtZa89EqX5ZXNaNhYZbqPqrxL8fzwqdP"
+    ],
+    "nearTxHashes": [
+      "FhiADniUHdvFqHYT1vAofKM1ZmGGYd2e7Q6hsw3ixd7s",
+      "943MquYX6fSjSHFTrr2U24AvFiknVdSamAtMsg8oMQEo",
+      "3T1Jk8miFkNDpANy8a8k62dFnuUbRfC8wCyGEd5fgF3s"
+    ],
+    "originChainTxHashes": [
+      {
+        "hash": "e32013e741a7bd39cbfb6fec1e479663d0a34b3b3d20e3748fd779463b5313d4",
+        "explorerUrl": "https://blockexplorer.one/zcash/testnet/tx/e32013e741a7bd39cbfb6fec1e479663d0a34b3b3d20e3748fd779463b5313d4"
+      }
+    ],
+    "destinationChainTxHashes": [
+      {
+        "hash": "3T1Jk8miFkNDpANy8a8k62dFnuUbRfC8wCyGEd5fgF3s",
+        "explorerUrl": "https://testnet.nearblocks.io/txns/3T1Jk8miFkNDpANy8a8k62dFnuUbRfC8wCyGEd5fgF3s"
+      },
+      {
+        "hash": "0xa9625e14e43a2fa189a8389e199d55a117f268156dd7e31f614e00fb06f3ec87",
+        "explorerUrl": "https://testnet.bscscan.com/tx/0xa9625e14e43a2fa189a8389e199d55a117f268156dd7e31f614e00fb06f3ec87"
+      }
+    ],
+    "amountIn": "400000",
+    "amountInFormatted": "0.004",
+    "amountInUsd": "4.0980",
+    "amountOut": "4075319",
+    "amountOutFormatted": "4.075319",
+    "amountOutUsd": "4.0796",
+    "slippage": 0.0004,
+    "depositedAmount": "400000",
+    "depositedAmountFormatted": "0.004",
+    "depositedAmountUsd": "4.0980",
+    "withdrawFee": "0"
+  },
+  "tidepool": {
+    "explorer": [
+      {
+        "label": "sweep deposit address into treasury (Zcash Testnet)",
+        "url": "https://blockexplorer.one/zcash/testnet/tx/26cd8660bcff6976ae724a0bc2edb4be6f9b67ec60f141ba41dfebc1f646f0d3"
+      },
+      {
+        "label": "mint bridged ZEC (Zcash Testnet deposit)",
+        "url": "https://testnet.nearblocks.io/txns/FhiADniUHdvFqHYT1vAofKM1ZmGGYd2e7Q6hsw3ixd7s"
+      },
+      {
+        "label": "credit deposit into verifier (ft_transfer_call)",
+        "url": "https://testnet.nearblocks.io/txns/943MquYX6fSjSHFTrr2U24AvFiknVdSamAtMsg8oMQEo"
+      },
+      {
+        "label": "swap (execute_intents)",
+        "url": "https://testnet.nearblocks.io/txns/3T1Jk8miFkNDpANy8a8k62dFnuUbRfC8wCyGEd5fgF3s"
+      },
+      {
+        "label": "swap payout on BSC Testnet",
+        "url": "https://testnet.bscscan.com/tx/0xa9625e14e43a2fa189a8389e199d55a117f268156dd7e31f614e00fb06f3ec87"
+      }
+    ],
+    "intentsAccount": "a0f6b4053ad6290940d38af3e76491d2fe31304b4f196005cc93e65ec46aabe8"
+  }
+}
