@@ -1,0 +1,109 @@
+{
+  "at": "2027-01-01T12:20:17.623Z",
+  "mode": "public-observation",
+  "tx": "0x61e6c25a78b6dc80cd82e14cc18586feb175bb3d3c5e1816df420f23a2c08fb1",
+  "reads": [
+    {
+      "url": "https://api.hinkal.io/supported-chains",
+      "status": 200,
+      "success": true,
+      "sha256": "0xa0452abfc8324ee4fcb2baa9262c66de60dd45903f6defcde908be5f24ffd1d4"
+    },
+    {
+      "url": "https://api.hinkal.io/contract-addresses",
+      "status": 200,
+      "success": true,
+      "sha256": "0x568ef796095bf60f3a6a84d1b6983484707cf9ff445a74c54e2e3aacb38c064c"
+    },
+    {
+      "url": "https://api.hinkal.io/supported-tokens?chainId=56",
+      "status": 200,
+      "success": true,
+      "sha256": "0x4a93608ba4d8d70df4f7e8848fc807c5d923d165b184bfc3b41241b556a60f60"
+    }
+  ],
+  "chain": {
+    "chainId": 56,
+    "name": "BNB Chain"
+  },
+  "core": "0x7cb60446d7635c68edf1c568cac74a1f98c1cfa4",
+  "helper": "0x22ec8949e47795e01a8e42d60f7681075071fd95",
+  "token": {
+    "address": "0x55d398326f99059ff775485246999027b3197955",
+    "chainId": 56,
+    "symbol": "USDT",
+    "decimals": 18
+  },
+  "providers": [
+    {
+      "host": "https://bsc-dataseed.binance.org",
+      "chain": 56,
+      "tx": "0x61e6c25a78b6dc80cd82e14cc18586feb175bb3d3c5e1816df420f23a2c08fb1",
+      "to": "0x7cb60446d7635c68edf1c568cac74a1f98c1cfa4",
+      "status": 1,
+      "block": 142744541,
+      "blockHash": "0xa65821cf5b954c8e352e72a713e8f1aa3c2d9882c5dc705150446d60f491ea04",
+      "included": true,
+      "canonical": true,
+      "logCount": 4,
+      "coreLogs": 2,
+      "finalized": 142750425,
+      "codeHeight": 142750425,
+      "codeBlock": "0x2605fe169dae33aa253b24d5ba19694657aab5861cb3df9c54b339b00a5644cc",
+      "code": [
+        {
+          "address": "0x7cb60446d7635c68edf1c568cac74a1f98c1cfa4",
+          "bytes": 22454,
+          "sha256": "0x9264b78e8cfda1614041e2e9711995e57a05cf3409a5f9ed58ed14d9b9d938ea"
+        },
+        {
+          "address": "0x22ec8949e47795e01a8e42d60f7681075071fd95",
+          "bytes": 14428,
+          "sha256": "0xcff3a29c6c3245834e7b29334eb87b7c8f9ee16ba94151514f73f16ae93f96df"
+        },
+        {
+          "address": "0x55d398326f99059ff775485246999027b3197955",
+          "bytes": 4413,
+          "sha256": "0xa5a6d887c581c25cba4104e4281a530044ba59d718e62cdaa80ef89900299d50"
+        }
+      ],
+      "tokenSymbol": "USDT",
+      "decimals": 18
+    },
+    {
+      "host": "https://bsc-rpc.publicnode.com",
+      "chain": 56,
+      "tx": "0x61e6c25a78b6dc80cd82e14cc18586feb175bb3d3c5e1816df420f23a2c08fb1",
+      "to": "0x7cb60446d7635c68edf1c568cac74a1f98c1cfa4",
+      "status": 1,
+      "block": 142744541,
+      "blockHash": "0xa65821cf5b954c8e352e72a713e8f1aa3c2d9882c5dc705150446d60f491ea04",
+      "included": true,
+      "canonical": true,
+      "logCount": 4,
+      "coreLogs": 2,
+      "finalized": 142750426,
+      "codeHeight": 142750425,
+      "codeBlock": "0x2605fe169dae33aa253b24d5ba19694657aab5861cb3df9c54b339b00a5644cc",
+      "code": [
+        {
+          "address": "0x7cb60446d7635c68edf1c568cac74a1f98c1cfa4",
+          "bytes": 22454,
+          "sha256": "0x9264b78e8cfda1614041e2e9711995e57a05cf3409a5f9ed58ed14d9b9d938ea"
+        },
+        {
+          "address": "0x22ec8949e47795e01a8e42d60f7681075071fd95",
+          "bytes": 14428,
+          "sha256": "0xcff3a29c6c3245834e7b29334eb87b7c8f9ee16ba94151514f73f16ae93f96df"
+        },
+        {
+          "address": "0x55d398326f99059ff775485246999027b3197955",
+          "bytes": 4413,
+          "sha256": "0xa5a6d887c581c25cba4104e4281a530044ba59d718e62cdaa80ef89900299d50"
+        }
+      ],
+      "tokenSymbol": "USDT",
+      "decimals": 18
+    }
+  ]
+}
