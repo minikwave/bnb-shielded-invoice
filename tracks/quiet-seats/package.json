@@ -1,0 +1,1 @@
+{"name":"quiet-seats","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test test.mjs","capture":"node capture.mjs","prove":"node prove.mjs"},"dependencies":{"@semaphore-protocol/group":"4.14.5","@semaphore-protocol/identity":"4.14.5","@semaphore-protocol/proof":"4.14.5","ethers":"6.13.4"}}
